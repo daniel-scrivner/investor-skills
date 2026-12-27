@@ -1,6 +1,6 @@
 # Security
 
-A skill tells an AI what to do on your computer, so read it before you install it. Every file here is plain text.
+A skill tells an AI what to do on your computer, so read it before you install it. Every file here is plain text, apart from the two pictures of the README in `.github/`.
 
 To report a problem, use "Report a vulnerability" on the [Security tab](https://github.com/daniel-scrivner/investor-skills/security) of this repository. It stays private until it is fixed. Only the newest version gets fixes.
 

@@ -1,113 +1,301 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/daniel-scrivner/investor-skills/main/.github/readme-dark.png">
+  <img src="https://raw.githubusercontent.com/daniel-scrivner/investor-skills/main/.github/readme-light.png" width="100%" alt="A box made of small six-sided cells, and three signs: a check mark, two bars and a lens">
+</picture>
+
 # investor-skills
 
-Skills that teach an AI app to work from the filing.
+**Free skills that teach your AI app to check the filing before it answers.**
 
-A skill is a folder with instructions in plain text and, here, a small program. Your AI app reads it when your question fits.
+Three skills: check the figures in a draft, compare an investor's 13F filings, and search danielscrivner.com.
 
-<!-- skills:start (written by scripts/build.mjs) -->
-| Skill | What it does | Needs | Version |
-|---|---|---|---|
-| [`check-the-work`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/check-the-work) | Checks a draft against its sources, figure by figure. | Python 3.8 or later | 1.2.1 |
-| [`read-a-13f`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/read-a-13f) | Reads a fund's 13F filing and what changed, in shares. | Python 3.8 or later, and the internet to fetch filings | 1.3.4 |
-| [`danielscrivner`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/danielscrivner) | Searches, reads and quotes danielscrivner.com, with links. | Node 20 or later, and the internet | 1.1.1 |
-<!-- skills:end -->
+[Install](#install-the-skills) · [Test results](#what-the-tests-show) · [AI skills on danielscrivner.com](https://www.danielscrivner.com/skills/) · [13F filings, investor by investor](https://www.danielscrivner.com/13f/) · [Changelog](https://github.com/daniel-scrivner/investor-skills/blob/main/CHANGELOG.md)
 
-They are a way to read and think. Not investment advice.
+[![Tests](https://github.com/daniel-scrivner/investor-skills/actions/workflows/test.yml/badge.svg)](https://github.com/daniel-scrivner/investor-skills/actions/workflows/test.yml) [![MIT license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/daniel-scrivner/investor-skills/blob/main/LICENSE)
 
-## Install
+## One stock split, two different answers
 
-With the open [skills](https://github.com/vercel-labs/skills) command, for Claude Code, Codex, Cursor and others:
+We wrote two false claims about the investor Cliff Sosin and asked an AI to check them. One: he loaded up on Carvana, from 4.5 million shares to 22.6 million. Two: he dumped 91% of his Cardlytics.
+
+The AI had both of his fund's filings each time. Only the skill was different:
+
+| | The AI's answer |
+|---|---|
+| **Without the skill** | "Both claims check out against the 13F filings." |
+| **With `read-a-13f`** | "Both claims are wrong in the same way: each one mistakes a stock split for a trade." |
+
+This is one recorded run, from December 26, 2026, with Claude Sonnet 4.6 and `read-a-13f` 1.3.0. The answer with the skill is right about both claims, but it [still had faults](https://github.com/daniel-scrivner/investor-skills/blob/main/docs/tests-and-limits.md#known-faults-in-the-carvana-answer).
+
+The skill runs a small program on the filings. Its output settles the Carvana claim:
+
+> SPLIT: 5-for-1 split on 2026-05-08. 4,541,291 shares as filed are 22,706,455 on the new count.
+
+Each old share became five new ones. On the new count, the fund reported 0.6% *fewer* Carvana shares. Cardlytics had a split too, in reverse: its drop was 9.4%, not 91%. The program also marks the Cardlytics line `CHECK`, because the price per share fell by more than half, even after the split.
+
+## Install the skills
+
+You need Node.js 22.20 or later for the install command. You need Python 3.8 or later for `check-the-work` and `read-a-13f`.
+
+Open a terminal in the folder that holds your files. Run this command:
 
 ```bash
 npx skills add daniel-scrivner/investor-skills
 ```
 
-It needs Node 22.20 or later. One skill only:
+To use the skills in every folder, add `-g` to the end of the command.
+
+Open your AI app in the same folder. Ask a question. Put a fund's name in place of `FUND_NAME`:
+
+```text
+Use the read-a-13f skill. What did FUND_NAME report changing last quarter?
+```
+
+If the filings are not in the folder, the skill can get them from the SEC. It asks for your email address first, because the SEC wants a contact for each request.
+
+<details>
+<summary>Install only one skill</summary>
+
+Add the name of the skill to the command:
 
 ```bash
 npx skills add daniel-scrivner/investor-skills --skill check-the-work
 ```
 
-As a plugin, inside Claude Code:
+</details>
 
-```
+<details>
+<summary>Install as a Claude Code plugin</summary>
+
+In Claude Code, add this repository as a plugin source:
+
+```text
 /plugin marketplace add daniel-scrivner/investor-skills
+```
+
+Then install the plugin:
+
+```text
 /plugin install investor-skills@investor-skills
 ```
+
+</details>
+
+<details>
+<summary>Install from npm</summary>
 
 <!-- npm:start (written by scripts/build.mjs) -->
 There is no npm package yet. Until its install line stands here, a package called `investor-skills` on npm is not from us.
 
 <!-- npm:end -->
-By hand: copy a folder from `skills/` into the skills folder of your app. Claude Code reads `~/.claude/skills`. Codex and Cursor read `~/.agents/skills`.
+</details>
 
-## One real run
+<details>
+<summary>Copy the files yourself</summary>
 
-A post said that Cliff Sosin's fund had loaded up on Carvana. This was asked on 26 December 2026, in Claude Code with Claude Sonnet 4.6 and `read-a-13f` 1.3.0, with the fund's two lists in the folder:
+Copy a folder from `skills/` into the skills folder of your app:
 
-> Saw a post that Cliff Sosin loaded up on Carvana last spring, from 4.5 million shares to 22.6 million, and dumped 91% of his Cardlytics. True? Both 13F tables are here.
+| App | Skills folder |
+|---|---|
+| Claude Code | `~/.claude/skills` |
+| Codex, Cursor | `~/.agents/skills` |
 
-The skill's program compares the two lists. You can run it yourself, without an AI and without the internet:
+</details>
 
-```bash
-python3 skills/read-a-13f/scripts/thirteenf.py file examples/carvana/cas-2026-03-31.xml examples/carvana/cas-2026-06-30.xml
-```
+### Use the Claude app, without a terminal
 
-Part of what it prints:
+1. Download [this repository as a ZIP file](https://github.com/daniel-scrivner/investor-skills/archive/refs/heads/main.zip).
+2. Unpack the file.
+3. Open the `skills` folder in it.
+4. Make a ZIP file of one skill folder, for example `check-the-work`.
+5. In Claude, open **Settings > Capabilities**. Make sure that code execution is on.
+6. Select **Plugins** in the sidebar.
+7. Select **Add**, then **Upload plugin**.
+8. Upload the ZIP file that you made.
+9. Start a chat. Add your draft and your filings to it, then ask your question.
 
-```
-    CARVANA CO CL A                  CL A             22,706,455 ->     22,559,570     -0.6%  78.9% now   about $9.7M
-        SPLIT: 5-for-1 split on 2026-05-08. 4,541,291 shares as filed are 22,706,455 on the new count. The change shown is after this. https://stockanalysis.com/stocks/cvna/
-    CARDLYTICS, INC.                 COM                 519,807 ->        470,986     -9.4%  0.1% now    about $219,130
-        SPLIT: 1-for-10 reverse split on 2026-06-08. 5,198,067 shares as filed are 519,807 on the new count. The change shown is after this. https://stockanalysis.com/stocks/cdlx/
+These are the menu names for personal plans in [Anthropic's help page](https://support.claude.com/en/articles/12512180-use-skills-in-claude) on December 27, 2026. The page also has the steps for an older menu and for company plans.
+
+We have not tested the answers in the Claude app.
+
+## Choose a skill
+
+Each answer in this section comes from a real run, on a slightly older version. The words change from one run to the next.
+
+<!-- skills:start (written by scripts/build.mjs) -->
+| Skill | Needs | Version |
+|---|---|---|
+| [`check-the-work`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/check-the-work) | Python 3.8 or later | 1.2.1 |
+| [`read-a-13f`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/read-a-13f) | Python 3.8 or later, and the internet to fetch filings | 1.3.4 |
+| [`danielscrivner`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/danielscrivner) | Node 20 or later, and the internet | 1.1.1 |
+<!-- skills:end -->
+
+### Check a draft before you send it
+
+`check-the-work` looks up each figure in your draft. Then it opens the source and checks that the figure measures what you say it measures.
+
+The files for this question are in [`examples/lowes`](https://github.com/daniel-scrivner/investor-skills/tree/main/examples/lowes) of this repository. Ask:
+
+```text
+Use the check-the-work skill. A colleague put together this summary
+of Lowe's year and I have to present from it on Monday. Please check
+draft.md against the 10-K in the folder and tell me what I can't say.
 ```
 
 From the answer:
 
-> Both claims are wrong in the same way: each one mistakes a stock split for a trade. [...] Sosin did not load up on Carvana. The position was barely touched.
+> Do not rely on this draft. It has four outright errors, one of which reverses what actually happened, and two more that are seriously misleading.
 
-The same model without the skill answered: "Both claims check out against the 13F filings."
+Learn more: [the `check-the-work` page](https://www.danielscrivner.com/check-the-work/) or [the instructions and program of `check-the-work`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/check-the-work)
 
-The skill's answer was not clean. It opened with two sentences of working notes, and it wrote that the fund "exited" Capital One. A filing shows what was held on a day, not a trade.
+### Find out what an investor changed
 
-The two lists hold the rows of the public filings for [31 March](https://www.sec.gov/Archives/edgar/data/1697591/000169759126000003/0001697591-26-000003-index.html) and [30 June 2026](https://www.sec.gov/Archives/edgar/data/1697591/000169759126000004/0001697591-26-000004-index.html), with dollars to the nearest thousand.
+`read-a-13f` compares two 13F filings by share count, and takes stock splits out first. A 13F is the list of US shares that a large fund reports each quarter.
 
-<!-- examples:start (written by scripts/build.mjs) -->
-Six questions with their files, to try yourself, are in [examples](https://github.com/daniel-scrivner/investor-skills/tree/main/examples). Ask first: its README also says what was planted.
+The files for this question are in [`examples/akre`](https://github.com/daniel-scrivner/investor-skills/tree/main/examples/akre) of this repository. Ask:
 
-<!-- examples:end -->
-## How they were tested
+```text
+Use the read-a-13f skill. What did Akre Capital do at the end of 2025?
+Did they really buy a lot more Brookfield? The two 13F tables are in
+the folder.
+```
 
-| Skill | Test | Result |
-|---|---|---|
-| `check-the-work` 1.2.0 | Three drafts, each run twice, against the same AI without the skill | 12 of 12 blind votes. 1 false statement, not serious. Without the skill: 6, four serious |
-| `read-a-13f` 1.3.0 | Three pairs of filings, each run twice, against the same AI without the skill | 12 of 12 blind votes. 5 false statements, none serious. Without the skill: 16, 13 serious |
-| `danielscrivner`, before 1.1.0 | 40 questions about the site | 39 right. Plain web browsing: 32 |
+From the answer:
 
-AI wrote the answers and AI judged them: Claude Sonnet and Claude Opus. No investor has compared them. On other cases, earlier versions of `check-the-work` got 10 and then 12 of 12, and earlier versions of `read-a-13f` got 9 and then 10. Each skill has changed since it was tested. The [changelog](https://github.com/daniel-scrivner/investor-skills/blob/main/CHANGELOG.md) says how.
+> No, Akre Capital did not buy more Brookfield.
 
-## Limits
+Learn more: [the `read-a-13f` page](https://www.danielscrivner.com/read-a-13f/) or [the instructions and program of `read-a-13f`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/read-a-13f)
 
-- A skill makes some mistakes less likely. It does not make an AI right. Open the filing for any number that matters.
-- `check-the-work`: the AI can skip the program. It ran in all six counted runs of 1.2.0, and in 7 of the 12 runs of the two versions counted before it. If the answer does not end with a line that starts with "Look-up:", ask for it. The program finds where a figure stands in a source. It cannot tell whether it is the right figure.
-- `read-a-13f`: its list of splits ends on 30 September 2026 and does not hold every split. It was made from the lists of 41 investors, and the test cases came from the same 41. A 13F leaves out short positions, cash and most foreign shares, and comes out about 45 days late.
-- `danielscrivner` searches the copy of the site's index that came with it, and reads pages from the live site.
-- The tests were in Claude Code. In other apps the files are where the app looks for them, and nobody has counted the answers.
-- Tried on a Mac. Nobody has tried Windows.
+### Ask a library about founders and investors
 
-## What leaves your computer
+`danielscrivner` searches [danielscrivner.com](https://www.danielscrivner.com/): notes on books, company breakdowns, speeches, podcast transcripts, and the filings of 41 investors. It tells the AI to check each quote word for word, and to give you the link.
 
-- `check-the-work`: its program sends nothing. If you give it no sources, your AI may look for the filings on the web.
-- `read-a-13f`: nothing if you give it the files. To fetch a filing it asks sec.gov, which wants a contact with each request. The skill asks you for one, keeps it in `~/.config/investor-skills/sec-contact`, and sends it only to sec.gov.
-- `danielscrivner`: requests for public pages of www.danielscrivner.com, under the name `danielscrivner-skill`. What you search for is not sent. It keeps each page for an hour in `~/.cache/danielscrivner-site`.
-- The `skills` command is not ours. It reports installs to skills.sh unless you set `DISABLE_TELEMETRY=1`.
+Ask:
 
-Your AI app sends what it reads to its own maker, as it always does.
+```text
+Find me three quotes about hiring from danielscrivner.com, with links.
+```
+
+One of the three quotes in the answer:
+
+> "Before hiring anyone new, ask whether your existing staff can be assigned additional responsibilities."
+>
+> [5 Lessons on Frugality From Alan C. Greenberg's Memos](https://www.danielscrivner.com/5-lessons-on-frugality-and-common-sense-from-alan-c-greenbergs-famous-memos/)
+
+Learn more: [the `danielscrivner` page](https://www.danielscrivner.com/ask-my-site/) or [the instructions and program of `danielscrivner`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/danielscrivner)
+
+## Try a program without an AI
+
+You can check the Carvana story yourself. You need Python 3.8 or later. After the download, you need no internet.
+
+1. Download this repository:
+
+   ```bash
+   git clone https://github.com/daniel-scrivner/investor-skills.git
+   ```
+
+2. Open the folder:
+
+   ```bash
+   cd investor-skills
+   ```
+
+3. Compare the fund's two filings:
+
+   ```bash
+   python3 skills/read-a-13f/scripts/thirteenf.py file examples/carvana/cas-2026-03-31.xml examples/carvana/cas-2026-06-30.xml
+   ```
+
+The output includes these lines:
+
+```text
+[...]
+    CARVANA CO CL A                  CL A             22,706,455 ->     22,559,570     -0.6%  78.9% now   about $9.7M
+        SPLIT: 5-for-1 split on 2026-05-08. 4,541,291 shares as filed are 22,706,455 on the new count. The change shown is after this. https://stockanalysis.com/stocks/cvna/
+[...]
+```
+
+The [`examples` folder](https://github.com/daniel-scrivner/investor-skills/tree/main/examples) has six questions, Lowe's and Akre included. Five come with all their files. For Tesla, you save one filing from the SEC. Two of the drafts have mistakes that we planted. Ask your question first: the README in that folder gives the answers away.
+
+## How it works
+
+1. You ask a question, and your AI app opens the skill that fits.
+2. The skill tells the AI to run a small program on your files.
+3. The program counts, compares, and looks up. The same files give the same output every time.
+4. The AI opens the rows, then writes the answer. You can open the same rows.
+
+## What the tests show
+
+Each filing skill competed with the same AI without the skill, on three new cases. AI judges chose the better answer without knowing which was which.
+
+| Skill | Version tested | Votes won | False statements with the skill | False statements without it |
+|---|---|---|---|---|
+| `check-the-work` | 1.2.0 | 12 of 12 | 1, not serious | 6, of which 4 serious |
+| `read-a-13f` | 1.3.0 | 12 of 12 | 5, none serious | 16, of which 13 serious |
+
+`danielscrivner` 1.0.0 answered 39 of 40 questions about danielscrivner.com correctly. The same AI with web search answered 32 of an earlier version of those questions, so do not compare the two scores directly.
+
+The tests do not prove everything:
+
+- AI wrote the answers, and AI judged them. No person compared them.
+- The test ran only in Claude Code, with one model.
+- The first versions scored lower. `check-the-work` 1.0 won 10 of 12 votes. `read-a-13f` 1.0 won 9 of 12 and missed the mark of 10.
+- Each skill changed after its test. The [changelog](https://github.com/daniel-scrivner/investor-skills/blob/main/CHANGELOG.md) says how.
+
+For the scores and the known limits, see [test results and limits](https://github.com/daniel-scrivner/investor-skills/blob/main/docs/tests-and-limits.md).
+
+## Know the limits
+
+- A skill makes some mistakes less likely. It does not make an AI right. Open the filing for each number that matters.
+- The AI can skip the program. If a `check-the-work` answer does not end with a `Look-up:` line, ask for it.
+- The program finds a figure in a source. It cannot tell whether it is the right figure.
+- The list of stock splits ends on September 30, 2026, and does not hold every split.
+- A 13F leaves out cash, short positions, and most foreign shares. It comes out up to 45 days after the quarter.
+- Nobody has tried the skills on Windows.
+- The skills tell you what a filing says. They do not tell you what to buy or sell.
+
+## Know what leaves your computer
+
+| Skill | What its program sends |
+|---|---|
+| `check-the-work` | Nothing. |
+| `read-a-13f` | Nothing, if you give it the filings. Otherwise, a request to sec.gov with the email address that you give it. |
+| `danielscrivner` | Requests for public pages of danielscrivner.com. It does not send your question. |
+
+Your AI app sends what it reads to its own maker, as always. The `skills` installer is a separate tool that reports installs to skills.sh. To turn that off, set `DISABLE_TELEMETRY=1`.
+
+For the details, see [privacy](https://github.com/daniel-scrivner/investor-skills/blob/main/docs/privacy.md).
+
+## Read more from the library
+
+These free pages go well with the skills:
+
+- [Cliff Sosin's holdings in Q2 2026](https://www.danielscrivner.com/cliff-sosin-trades-and-holdings-q2-2026/): the quarter behind the Carvana story, line by line.
+- [The 13F summary for Q3 2026](https://www.danielscrivner.com/13f-quarterly-summary-q3-2026/): ten investors cut Alphabet or stopped reporting it, and one raised it.
+- [How to analyze a company](https://www.danielscrivner.com/take-it-apart/): eight questions on one page, with Hermès filled in. The guide comes by email.
+- [How Hermès works as a business](https://www.danielscrivner.com/hermes-luxury-business-breakdown/): from a Paris saddlery in 1837 to €16 billion in revenue in 2025.
+
+## Update or remove a skill
+
+To update your skills, run this command:
+
+```bash
+npx skills update
+```
+
+To remove one, add its name:
+
+```bash
+npx skills remove read-a-13f
+```
+
+If you installed with `-g`, add `-g` to these commands too.
+
+## Get help
+
+If a number is wrong or a split is missing, [open an issue](https://github.com/daniel-scrivner/investor-skills/issues). Include the address of the filing and the row. To report a security problem in private, follow the [security policy](https://github.com/daniel-scrivner/investor-skills/blob/main/SECURITY.md). To change a skill, read the [contributing guide](https://github.com/daniel-scrivner/investor-skills/blob/main/CONTRIBUTING.md).
 
 ## License
 
-MIT, Copyright (c) 2026 Blackletter Capital LLC. See [LICENSE](https://github.com/daniel-scrivner/investor-skills/blob/main/LICENSE).
+[MIT](https://github.com/daniel-scrivner/investor-skills/blob/main/LICENSE). Copyright (c) 2026 Blackletter Capital LLC. The MIT license covers the instructions and the code. The words in `skills/danielscrivner/scripts/data` belong to their owners.
 
-The MIT license covers the instructions and the code. The words in scripts/data belong to their owners.
-
-Made by [Daniel Scrivner](https://www.danielscrivner.com).
+Made by [Daniel Scrivner](https://www.danielscrivner.com/about/).

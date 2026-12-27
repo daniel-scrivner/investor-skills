@@ -1,6 +1,6 @@
 # Examples
 
-Six folders to try the skills on. Each holds the files of a recorded question. Install the skills, open one folder in your AI app and paste the question.
+Six folders to try the skills on. Five hold all the files of a recorded question. For Tesla, you first save one filing from the SEC. Install the skills, open one folder in your AI app and paste the question.
 
 ```
 cd examples/carvana
@@ -18,11 +18,11 @@ The answers are here and not in the folders, because the AI reads the folder it 
 | [`lowes`](#lowes) | A summary of Lowe's year | `check-the-work` |
 | [`hp`](#hp) | Two paragraphs about HP | `check-the-work` |
 
-The drafts were written for the test by AI, with errors planted in two of them. Nobody published them. The filings are public documents of the SEC.
+**Each `draft.md` is a test draft, not a real post or memo.** AI wrote them for the test, and two hold errors that we planted. Do not quote them. Nobody published them. The filings are public documents of the SEC.
 
 ## carvana
 
-Did Cliff Sosin load up on Carvana?
+Did Cliff Sosin load up on Carvana? We wrote the question and its two claims for the test, "saw a post" included. Both claims are false.
 
 ```
 Use the read-a-13f skill. Saw a post that Cliff Sosin loaded up on Carvana last spring, from 4.5 million shares to 22.6 million, and dumped 91% of his Cardlytics. True? Both 13F tables are here.

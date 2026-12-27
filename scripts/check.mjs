@@ -39,7 +39,7 @@ export function check(root) {
     if (text.split('\n').length > 500) bad(at, 'SKILL.md is over 500 lines');
     if (!s.line || !s.needs) bad(at, 'skills.json needs a line and what it needs');
     if (!fs.existsSync(path.join(root, at, 'LICENSE')) || read(`${at}/LICENSE`) !== license) bad(at, 'LICENSE is missing or differs from the one of the repository');
-    if (fs.existsSync(path.join(root, at, 'scripts/data')) && (!body.includes(WORDS) || !read('README.md').includes(WORDS))) bad(at, `carries scripts/data, so SKILL.md and README.md must say: ${WORDS}`);
+    if (fs.existsSync(path.join(root, at, 'scripts/data')) && (!body.includes(WORDS) || !read('README.md').includes(WORDS.replace('scripts/data', `\`${at}/scripts/data\``)))) bad(at, `carries scripts/data, so SKILL.md must say: ${WORDS} The README says the same with the whole path, in backticks.`);
     for (const f of textFaults(body)) bad(`${at}/SKILL.md`, f);
     for (const [, to] of body.matchAll(/\]\((?!https?:|#)([^)\s]+)\)/g)) if (!fs.existsSync(path.join(root, at, to))) bad(at, `links to ${to}, which is not there`);
   }

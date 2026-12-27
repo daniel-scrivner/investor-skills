@@ -27,10 +27,27 @@ test('check-the-work: the program finds what is in a source and says what is not
   const missing = r.out.split('NOT FOUND.')[1].split('\n\n')[0]; assert.match(missing, /31%/); assert.doesNotMatch(missing, /412\.6 million/);
   assert.match(r.out, /FOUND\. Open the line[\s\S]*412\.6 million/); assert.match(r.out, /word for word in release\.txt/); assert.match(r.out, /NOT FOUND as written: “we expect every store/);
 });
-test('read-a-13f: the run in the README gives those very lines, without the network', () => {
-  const command = readme.match(/^python3 (skills\/read-a-13f\/.*)$/m)[1].split(' ').map((a) => (a.includes('/') ? at(a) : a)), r = program('python3', command, fresh()); assert.equal(r.code, 0, r.err); assert.ok(!r.network);
-  const shown = readme.split('Part of what it prints:\n\n```\n')[1].split('\n```')[0].split('\n'), printed = r.out.split('\n'); assert.equal(shown.length, 4); for (const line of shown) assert.ok(printed.includes(line), line);
-  assert.match(r.out, /COUNT, stock lines: 5 before, 6 after/);
+test('the runs in the README give those very lines, without the network', () => {
+  const runs = [...readme.matchAll(/```\w*\n *(?:\$ )?(python3 skills\/[^\n]+)\n([\s\S]*?)```(?:[\s\S]*?```\w*\n([\s\S]*?)```)?/g)]; assert.ok(runs.length);
+  for (const [, command, same, next] of runs) {
+    const [c, ...args] = command.split(' ').map((a) => (a.includes('/') ? at(a) : a)), r = program(c, args, fresh()); assert.equal(r.code, 0, r.err); assert.ok(!r.network);
+    const shown = (same.trim() ? same : next).split('\n').filter((l) => l.trim() && l.trim() !== '[...]'), printed = r.out.split('\n'); assert.ok(shown.length > 1, command); for (const line of shown) assert.ok(printed.includes(line), line);
+  }
+});
+test('links in the README are full addresses, and every link into the repository leads to a file and a heading', () => {
+  const ours = 'https://github.com/daniel-scrivner/investor-skills/', raw = 'https://raw.githubusercontent.com/daniel-scrivner/investor-skills/main/';
+  const pages = (dir = '') => fs.readdirSync(at(dir), { withFileTypes: true }).flatMap((e) => { const p = path.posix.join(dir, e.name); return ['.git', 'node_modules'].includes(e.name) ? [] : e.isDirectory() ? pages(p) : p.endsWith('.md') ? [p] : []; });
+  const headings = (f) => fs.readFileSync(at(f), 'utf8').split('\n').filter((l) => /^#+ /.test(l)).map((l) => l.replace(/^#+ /, '').toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, '').trim().replaceAll(' ', '-'));
+  const all = pages(); assert.ok(all.includes('examples/README.md') && all.includes('skills/read-a-13f/SKILL.md'));
+  for (const f of all) {
+    const whole = fs.readFileSync(at(f), 'utf8'), text = whole.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, 'x');
+    for (const [, a, b] of text.matchAll(/\]\(([^)\s]+)\)|(?:src|srcset|href)="([^"]+)"/g)) {
+      const [to, heading] = (a || b).split('#'), full = /^[a-z]+:/i.test(to); if (f === 'README.md' && to) assert.ok(full, `not a full address: ${to}`);
+      const local = !to ? f : to.startsWith(raw) ? to.slice(raw.length) : to.startsWith(ours) ? to.slice(ours.length).match(/^(?:tree|blob)\/main\/(.+)$/)?.[1] : full ? null : path.posix.join(path.posix.dirname(f), to);
+      if (!local) continue; assert.ok(fs.existsSync(at(local)), `${f}: ${a || b}`); if (heading && local.endsWith('.md')) assert.ok(headings(local).includes(heading), `${f}: no heading for ${a || b}`);
+    }
+    if (f !== 'README.md' && !JSON.parse(fs.readFileSync(at('skills.json'), 'utf8')).npm) assert.doesNotMatch(whole, /npx (-y )?investor-skills/, `${f}: the package is not on npm yet`);
+  }
 });
 test('read-a-13f: a name in a filing cannot pass for a line of the program, and a file with entities is refused', () => {
   const [a, b] = ['cas-2026-03-31.xml', 'cas-2026-06-30.xml'].map((f) => at('examples/carvana', f)), home = fresh(), run = (f) => program('python3', [at('skills/read-a-13f/scripts/thirteenf.py'), 'file', a, f], home), xml = fs.readFileSync(b, 'utf8'), one = xml.match(/<nameOfIssuer>[^<]+/)[0];
