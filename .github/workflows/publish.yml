@@ -1,5 +1,5 @@
 # Publishes to npm when a version tag is pushed, but only from a commit on main that shows the npm lines. npm trusts this file by name, so no key is kept anywhere.
-name: Release
+name: Publish
 
 on:
   push:
