@@ -42,6 +42,8 @@ Open a terminal in the folder that holds your files. Run this command:
 npx skills add daniel-scrivner/investor-skills
 ```
 
+The installer may also ask to add its own `find-skills` skill. You don't need it.
+
 To use the skills in every folder, add `-g` to the end of the command.
 
 Open your AI app in the same folder. Ask a question. Put a fund's name in place of `FUND_NAME`:
