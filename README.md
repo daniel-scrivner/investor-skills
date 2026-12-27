@@ -86,7 +86,16 @@ Then install the plugin:
 <summary>Install from npm</summary>
 
 <!-- npm:start (written by scripts/build.mjs) -->
-There is no npm package yet. Until its install line stands here, a package called `investor-skills` on npm is not from us.
+There is also a small installer on npm. It needs Node.js 22 or later. It has no dependencies, uses no network of its own, and names every file before it writes it. Run the command that you need:
+
+```bash
+npx investor-skills
+npx investor-skills add check-the-work --app claude
+npx investor-skills@latest update
+npx investor-skills remove check-the-work
+```
+
+`--app` takes `claude`, `codex`, `cursor`, `gemini`, `copilot` or `opencode`. `--dir <folder>` takes any other skills folder. `--dry-run` shows the files and writes nothing. If you edited a file, `update` asks before it replaces it. With nobody to ask, it keeps yours.
 
 <!-- npm:end -->
 </details>
@@ -293,6 +302,17 @@ npx skills remove read-a-13f
 ```
 
 If you installed with `-g`, add `-g` to these commands too.
+
+If you installed with the npm installer, use these commands instead:
+
+```bash
+npx investor-skills@latest update
+npx investor-skills remove read-a-13f
+```
+
+If you installed with `--dir`, add the same `--dir` to these commands.
+
+`npx skills update` does not find these copies. `npx skills remove -g` deletes them, together with any changes that you made.
 
 If you installed the Claude Code plugin, run these commands to update it. Then start Claude Code again:
 

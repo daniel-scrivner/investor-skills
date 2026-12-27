@@ -29,7 +29,9 @@ rm ~/.config/investor-skills/sec-contact
 - It does not send your question or your search words.
 - It keeps each page for one hour in `~/.cache/danielscrivner-site`.
 
-## The installer
+## The installers
+
+The `investor-skills` installer on npm is part of this project. It sends nothing. `npx` downloads it from the npm registry.
 
 The `skills` command comes from Vercel, not from this project. It reports installs to skills.sh. To turn the reports off, put a setting in front of the command:
 

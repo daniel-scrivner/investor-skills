@@ -10,7 +10,7 @@
   "author": { "name": "Daniel Scrivner", "url": "https://www.danielscrivner.com" },
   "type": "module",
   "bin": { "investor-skills": "cli/cli.mjs" },
-  "files": ["cli/", "skills/", "skills.json", "CHANGELOG.md"],
+  "files": ["cli/", "skills/", "docs/", "skills.json", "CHANGELOG.md"],
   "engines": { "node": ">=22" },
   "scripts": {
     "build": "node scripts/build.mjs",

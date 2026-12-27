@@ -1,5 +1,5 @@
 {
-  "npm": false,
+  "npm": true,
   "skills": [
     {"name":"check-the-work","line":"Checks a draft against its sources, figure by figure.","needs":"Python 3.8 or later"},
     {"name":"read-a-13f","line":"Reads a fund's 13F filing and what changed, in shares.","needs":"Python 3.8 or later, and the internet to fetch filings"},
