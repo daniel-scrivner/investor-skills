@@ -115,7 +115,7 @@ Copy a folder from `skills/` into the skills folder of your app:
 
 These are the menu names for personal plans in [Anthropic's help page](https://support.claude.com/en/articles/12512180-use-skills-in-claude) on December 27, 2026. The page also has the steps for an older menu, and the settings for company plans.
 
-We have not tested the answers in the Claude app.
+We have not tested these steps or the answers in the Claude app. The menu names can differ.
 
 ## Choose a skill
 

@@ -1,4 +1,4 @@
-# Publishes to npm when a version tag is pushed. npm trusts this file by name, so no key is kept anywhere.
+# Publishes to npm when a version tag is pushed, but only from a commit on main that shows the npm lines. npm trusts this file by name, so no key is kept anywhere.
 name: Release
 
 on:
@@ -18,6 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -26,5 +27,10 @@ jobs:
           package-manager-cache: false
       - name: The tag and the package must name the same version
         run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+      - name: Only a commit on main, with the npm lines shown, is published
+        run: |
+          git fetch --quiet origin +refs/heads/main:refs/remotes/origin/main
+          git merge-base --is-ancestor HEAD origin/main || { echo "This commit is not on main."; exit 1; }
+          test "$(node -p 'require("./skills.json").npm')" = true || { echo "skills.json does not say that the package is on npm."; exit 1; }
       - run: npm test
       - run: npm publish --access public
