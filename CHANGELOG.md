@@ -4,6 +4,55 @@ This file lists the changes that you notice when you use the skills.
 
 The package has one version. Each skill also has its own version, which stands in its `SKILL.md` file. Dates are in US Mountain Time.
 
+## 1.0.1 (December 27, 2026)
+
+This release repairs `read-a-13f`. The other two skills did not change.
+
+### Should you update?
+
+Yes, if you use `read-a-13f` with filings that you saved yourself.
+
+- **What was wrong:** the program could compare two saved filings in the wrong order, or miss a stock split. It gave no warning. An increase could look like a cut, and a split could look like a large change in shares.
+- **Who it affected:** anyone who gave the program two saved files with the newer file first, or with the day of filing in the file name. Every version before 1.3.5 has this fault. If the program got both filings from the SEC, the order was correct.
+- **What to do:** update the skill with [these steps](README.md#update-or-remove-a-skill). Then repeat each comparison that you made with two saved files, before you use its numbers.
+
+If you downloaded the skill from danielscrivner.com, that copy may still be version 1.3.4. Replace it with the copy from this repository.
+
+### `read-a-13f` 1.3.5
+
+Replaces version 1.3.4.
+
+**Added**
+
+- `--keep-order` keeps the two files in the order that you give. The first line tells you which file is the older list. Use it also to compare a filing with its amendment for the same quarter.
+
+**Changed**
+
+- If a file contains the day of its list, the program uses that day.
+- If the program does not know the two days, it tells you which file it used as the older list.
+- If the two files are for the same day, the program stops. It tells you that there is nothing to compare over time.
+- `--dates` accepts only the last day of a quarter.
+- The program stops if you give it more than two files.
+
+**Fixed**
+
+- The program compares two saved files in the correct order. If the program knows both days and you give the newer file first, it changes the order and tells you in the first line.
+- The program uses only the last day of a quarter as the day of a list. Before, it could use the day of filing from a file name. Then it could miss a stock split and show a wrong change.
+- If the program does not know the two days, it tells you that a stock split can hide in the numbers.
+- The same two files always give the same text. Before, lines of equal size could change places from one run to the next.
+
+**Security**
+
+- A file name cannot look like a message from the program.
+
+**Known limit**
+
+- The program does not notice when the two files come from different funds. Make sure that both files are from the same fund.
+
+**Tested**
+
+- This version did not take the test. Version 1.3.0 still does not count as passed: see [why](docs/tests-and-limits.md#why-read-a-13f-does-not-count-as-passed).
+
 ## Correction to the test results (December 27, 2026)
 
 Corrected: Read a 13F is no longer listed as passed. Its test cases were not independent of the skill.

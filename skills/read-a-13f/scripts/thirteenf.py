@@ -9,7 +9,10 @@
   thirteenf.py file before.xml after.xml          what changed between two saved tables (the .xml files, not PDF or text)
 
 Splits listed in splits.csv, beside this program, are taken out before shares are compared.
-With saved tables, name the files by date (fund-2026-06-30.xml) or add --dates 2026-06-30 2026-09-30.
+With saved tables, name the files by the day held (fund-2026-06-30.xml or fund-2026Q2.xml), which is always the last day of a quarter,
+or add --dates 2026-06-30 2026-09-30, in the order of the files. The day of filing is not used. A report day inside the file wins.
+If both dates are known, the older table comes first, whatever the order you give. If not, the first file is taken as the older one.
+--keep-order leaves the two in the order you give, whatever the dates say. It also sets a filing beside its amendment for the same quarter.
 Add --json for data instead of tables, --top N to change how many rows print (default 25).
 First run, once: --contact <your email>      Then --who shows it, --forget deletes it
 The SEC wants every program to say who it is. That is you, so your own contact goes with each request, to
@@ -530,7 +533,8 @@ def compare(name, a, b, top):
     ta = sum(h["value"] for h in split(A)[0])
     tb = sum(h["value"] for h in split(B)[0])
     out = []
-    for k in set(A) | set(B):
+    who = lambda k: ((B.get(k) or A[k])["issuer"], *k)   # by name, CUSIP, put or call: lines of equal size keep this order, so the same two files always print the same text
+    for k in sorted(set(A) | set(B), key=who):
         x, y = A.get(k), B.get(k)
         ref = y or x
         s0, s1 = (x or {}).get("amount", 0), (y or {}).get("amount", 0)
@@ -737,8 +741,64 @@ def saved_tables(where=None):
         p = os.path.join(where, f)
         if f.lower().endswith((".xml", ".txt", ".htm", ".html")) and os.path.isfile(p):
             with open(p, encoding="utf-8", errors="replace") as h:
-                if re.search(r"<(\w+:)?informationTable\b", h.read(20000), re.I): out.append(f if where == "." else p)
+                if re.search(r"<(\w+:)?informationTable\b", h.read(20000), re.I): out.append(plain(f if where == "." else p))
     return out
+
+
+ENDS = ("03-31", "06-30", "09-30", "12-31")
+
+
+def plain(path):
+    """A file name as one line of letters a reader can see. Somebody else may have chosen it."""
+    return " ".join("".join(c if c.isprintable() else " " for c in path).split())
+
+
+def day_named(name):
+    """The day in a file name, if it can only mean one, and a line on each day that was not used. A 13F is always for the
+    last day of a quarter. Any other day is the day of filing or of saving, or part of a name."""
+    found, said = set(), []
+    for y, m, d in re.findall(r"(?<![0-9])(20[0-9]{2})[-_]?([0-9]{2})[-_]?([0-9]{2})(?![0-9])", name):
+        try:
+            day = date(int(y), int(m), int(d)).isoformat()
+        except ValueError:
+            continue
+        if day[5:] in ENDS:
+            found.add(day)
+        elif day not in " ".join(said):
+            said.append(f"{day} is not the end of a quarter, so it was not used.")
+    found |= {f"{y}-{ENDS[int(q) - 1]}" for y, q in re.findall(r"(?<![0-9])(?=(20[0-9]{2})[-_ ]?[Qq]([1-4])(?![0-9]))", name)}
+    found |= {f"{y}-{ENDS[int(q) - 1]}" for q, y in re.findall(r"(?=[Qq]([1-4])[-_ ]?(20[0-9]{2})(?![0-9]))", name)}
+    if len(found) > 1:
+        said.append("The name fits more than one quarter, so none was used.")
+    elif found and max(found) > date.today().isoformat():
+        said.append(f"{max(found)} is still to come, so it was not used.")
+    else:
+        return (found.pop() if found else None), said
+    return None, said
+
+
+def day_inside(raw):
+    """The report day, where the file itself gives it. An information table on its own does not."""
+    found = set()
+    for s in re.findall(rb"<(?:[A-Za-z_][A-Za-z0-9_.-]*:)?(?:periodOfReport|reportCalendarOrQuarter)>[ \t\r\n]*([0-9/-]+)", raw):
+        m = re.fullmatch(r"([0-9]{2})[-/]([0-9]{2})[-/](20[0-9]{2})|(20[0-9]{2})-([0-9]{2})-([0-9]{2})", s.decode())
+        found.add(m and (f"{m[3]}-{m[1]}-{m[2]}" if m[3] else m[0]))
+    day = found.pop() if len(found) == 1 else None
+    return day if day and day[5:] in ENDS and day <= date.today().isoformat() else None
+
+
+def one_day(s):
+    """A day for --dates. The order of the two tables hangs on it, so only a real day will do."""
+    m = re.fullmatch(r"(\d{4})-(\d\d?)-(\d\d?)", s.strip())
+    try:
+        day = date(*map(int, m.groups())).isoformat()
+        if day[5:] not in ENDS:
+            raise argparse.ArgumentTypeError(f"{day} is not the last day of a quarter, and a 13F always is. It may be the day of filing. The day held is on the cover page")
+        if day > date.today().isoformat():
+            raise argparse.ArgumentTypeError(f"{day} is still to come, so no list can be from that day")
+        return day
+    except (AttributeError, ValueError):
+        raise argparse.ArgumentTypeError(f"{s!r} is not a day. Write it as 2026-06-30")
 
 
 def main():
@@ -748,7 +808,8 @@ def main():
     p.add_argument("--contact", metavar="EMAIL", help="only one the reader gave for this")
     p.add_argument("--who", action="store_true", help="show the saved contact. Sends nothing")
     p.add_argument("--forget", action="store_true", help="remove the kept contact")
-    p.add_argument("--dates", nargs=2, metavar=("FIRST", "SECOND"), help="the day each saved table was held, as 2026-06-30")
+    p.add_argument("--dates", nargs=2, type=one_day, metavar=("FIRST", "SECOND"), help="the day each saved table was held, not filed, as 2026-06-30")
+    p.add_argument("--keep-order", action="store_true", help="with two saved tables: take the first as the older one, whatever the dates say. Also for a filing and its amendment for the same quarter")
     p.add_argument("--top", type=int, default=25)
     p.add_argument("--json", action="store_true")
     p.add_argument("--thousands", action="store_true")
@@ -771,33 +832,64 @@ def main():
     if o.command == "find":
         return find(" ".join(a))
     if o.command == "file":
-        def saved(path):
+        def saved(path, given=None):
             with open(path, "rb") as fh:
-                by = merge(parse_table(fh.read(), o.thousands))
+                raw = fh.read()
+            by = merge(parse_table(raw, o.thousands))
             if not by:
-                sys.exit(f"No holdings found in {path}. It should be the file marked INFORMATION TABLE, in XML.")
+                sys.exit(f"No holdings found in {plain(path)}. It should be the file marked INFORMATION TABLE, in XML.")
             day = date.today().isoformat()
-            m = re.search(r"(20\d\d)[-_]?(0[1-9]|1[0-2])[-_]?([0-3]\d)", os.path.basename(path))
-            q = re.search(r"(20\d\d)[-_ ]?[Qq]([1-4])|[Qq]([1-4])[-_ ]?(20\d\d)", os.path.basename(path))
-            held = "-".join(m.groups()) if m else f"{q[1] or q[4]}-{('03-31', '06-30', '09-30', '12-31')[int(q[2] or q[3]) - 1]}" if q else None
-            sent = o.dates[a.index(path)] if o.dates and len(o.dates) == len(a) else held
-            sent = sent if sent and sent < "2022-10-01" else None   # a list held on 31 December 2022 was sent in 2023, in dollars
+            held, said = day_named(plain(os.path.basename(path)))
+            if given:
+                held, said = given, []
+            inside = day_inside(raw)
+            if inside:
+                held, said = inside, [f"The file itself gives {inside} as the day held, so that was used."]
+            sent = held if held and held < "2022-10-01" else None   # a list held on 31 December 2022 was sent in 2023, in dollars
             notes = (["You said this list is in thousands, but its prices only make sense in dollars. Leave out --thousands."] if unit({k: dict(h, value=h["value"] / 1000) for k, h in by.items()}) == "dollars" else []) if o.thousands else whole_dollars(by, sent, True)
-            return {"quarter": os.path.basename(path), "period": day, "day": held, "filed": day, "sources": [], "other_managers": [], "notes": notes, "holdings": by}
+            return {"quarter": os.path.basename(path), "period": day, "day": held, "filed": day, "sources": [], "other_managers": [], "notes": notes, "holdings": by, "said": said}
+        if len(a) > 2:
+            sys.exit("file takes one or two saved tables. Run it again for each pair.")
         if len(a) > 1:
             import contextlib, io
-            x, y = saved(a[0]), saved(a[1])
-            if o.dates:
-                x["day"], y["day"] = o.dates
+            x, y = map(saved, a, o.dates or (None, None))
+            a = [plain(f) for f in a]
+            turned = older = hidden = ""
+            unknown = "The dates are not known, so no split was taken out. Find both on the cover pages and add --dates."
+            if o.keep_order:
+                turned = f"The order was kept as given. The older list is {a[0]}."
+                if x["day"] and y["day"] and x["day"] >= y["day"]:
+                    unknown = ("Both files have the same date" if x["day"] == y["day"] else "The two dates say the opposite of this order") + ", so no split was taken out. Check both on the cover pages."
+                    x["day"] = y["day"] = None
+            elif not (x["day"] and y["day"]):
+                older = f" Taken as the older list: {a[0]}. If the other file is older, change the order of the two files."
+            elif x["day"] == y["day"]:
+                sys.exit(f"The files {a[0]} and {a[1]} are both dated {x['day']}, so there is nothing to compare over time. Give two lists from different days. If a date is wrong, correct it in the file name or add --dates. To set a filing beside its amendment, add --keep-order.")
+            elif x["day"] > y["day"]:
+                a, x, y = [a[1], a[0]], y, x
+                turned = f"By their dates, the newer file was given first, so the two were swapped. The older list is {a[0]}."
+            if not (x["day"] and y["day"]) and not unknown.startswith("Both"):
+                hidden = "CHECK: a split can hide in these numbers and look like a purchase or a sale. Do not quote a change in shares until both days are known."
+            said = [f"File {f}: {s}" for f, d in zip(a, (x, y)) for s in d["said"]] + ([hidden] if hidden else [])
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
                 rows = compare("Saved table", x, y, o.top)
             if o.json:
+                if turned or older:
+                    print(turned or older.strip(), file=sys.stderr)
+                if not (x["day"] and y["day"]):
+                    print(unknown, file=sys.stderr)
+                for s in said:
+                    print(s, file=sys.stderr)
                 for f, d in zip(a, (x, y)):
                     for n in d["notes"]:
                         print(f"CHECK: {f}: {n}", file=sys.stderr)
                 return print(json.dumps(rows, indent=1))
-            print(f"Read from two files: {a[0]}, then {a[1]}. " + (f"Taken as held on {x['day']} and {y['day']}. Check both on the cover pages." if x["day"] and y["day"] else "The dates are not known, so no split was taken out. Find both on the cover pages and add --dates."))
+            if turned:
+                print(turned)
+            print(f"Read from two files: {a[0]}, then {a[1]}. " + (f"Taken as held on {x['day']} and {y['day']}. Check both on the cover pages." if x["day"] and y["day"] else unknown + older))
+            for s in said:
+                print(s)
             for f, d in zip(a, (x, y)):
                 for n in d["notes"]:
                     print(f"CHECK: {f}: {n}")
@@ -812,8 +904,8 @@ def main():
         import contextlib, io
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            show(a[0], d, o.top)
-        print(f"Read from {a[0]}. Take the date from the cover page.")
+            show(plain(a[0]), d, o.top)
+        print(f"Read from {plain(a[0])}. Take the date from the cover page.")
         for n in d["notes"]:
             print("CHECK: " + n)
         return print("\nShares: " + out.getvalue().split("Shares: ", 1)[1])

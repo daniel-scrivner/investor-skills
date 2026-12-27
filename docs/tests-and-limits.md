@@ -87,6 +87,7 @@ The two filings are for [March 31, 2026](https://www.sec.gov/Archives/edgar/data
 - **A 13F leaves things out.** It has no cash, no short positions, and no private companies. It leaves out most foreign shares. It comes out up to 45 days after the quarter.
 - **Two lists do not show a trade.** Shares can also move to another account or to a client.
 - **A 13F shows an option at the value of the shares it covers.** The filing gives no price paid, strike, or end date.
+- **It does not notice two different funds.** If you give it lists from two funds, it compares them and gives no warning. Check the name of the fund on both cover pages.
 
 ## Limits of `danielscrivner`
 

@@ -125,7 +125,7 @@ Each answer in this section comes from a real run, on a slightly older version. 
 | Skill | Needs | Version |
 |---|---|---|
 | [`check-the-work`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/check-the-work) | Python 3.8 or later | 1.2.1 |
-| [`read-a-13f`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/read-a-13f) | Python 3.8 or later, and the internet to fetch filings | 1.3.4 |
+| [`read-a-13f`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/read-a-13f) | Python 3.8 or later, and the internet to fetch filings | 1.3.5 |
 | [`danielscrivner`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/danielscrivner) | Node 20 or later, and the internet | 1.1.1 |
 <!-- skills:end -->
 
@@ -291,6 +291,15 @@ npx skills remove read-a-13f
 ```
 
 If you installed with `-g`, add `-g` to these commands too.
+
+If you installed the Claude Code plugin, run these commands to update it. Then start Claude Code again:
+
+```bash
+claude plugin marketplace update investor-skills
+claude plugin update investor-skills@investor-skills
+```
+
+If you copied a folder yourself, replace it with the new folder. In the Claude app, delete the old skill. Then [upload the new one](#use-the-claude-app-without-a-terminal).
 
 ## Get help
 

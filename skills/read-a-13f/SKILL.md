@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.8+. Works offline from two saved filings. To fetch them, the program needs sec.gov and data.sec.gov. The assistant may also look up a stock split on the web, if it has web access.
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "1.3.4"
+  version: "1.3.5"
   date: "2026-12-27"
 ---
 
@@ -38,7 +38,11 @@ If one was saved earlier, tell the user before you go on: "I will give the SEC t
 
 If the newest list is over two quarters old, say so first: the firm may have stopped filing. If it now files only notices, its holdings are in other managers' lists, which the script names. Use those, and say whose list each figure comes from. One of several lists is not the firm. `find` puts the largest first, so start there. Open them all before you say who holds the most, or that a figure the reader gave is wrong, and name any you did not open. If you have no filing at all, say so and stop. Old holdings read exactly like new ones, so memory will not do.
 
-**Splits.** The script holds a dated list of splits, `scripts/splits.csv`, and takes each one out before it compares. A line marked SPLIT is already corrected. Give its ratio and date, both counts on the same footing ("201,900 before the split, the same as 2,019,000 after it"), the real change, and the source the script prints. The list ends on 30 September 2026 and does not hold every split. With saved files the script needs the two dates: it reads them from file names such as `fund-2026-06-30.xml`, or add `--dates 2026-06-30 2026-09-30`.
+**Splits.** The script holds a dated list of splits, `scripts/splits.csv`, and takes each one out before it compares. A line marked SPLIT is already corrected. Give its ratio and date, both counts on the same footing ("201,900 before the split, the same as 2,019,000 after it"), the real change, and the source the script prints. The list ends on 30 September 2026 and does not hold every split.
+
+**Two saved files.** The script needs the day each list was held. That is always the last day of a quarter, and never the day of filing. It reads the day from a file name such as `fund-2026-06-30.xml` or `fund-2026Q2.xml`. A report day inside the file wins over its name. If neither shows it, take both days from the cover pages and add `--dates 2026-06-30 2026-09-30`, in the order of the files.
+
+Read the first line it prints, every time. It says which list it took as the older one, or that it swapped the two. Compare that with the cover pages before you write, because the wrong order turns every change around. If a day is not known, a split can pass for a purchase, so do not quote a change in shares yet. If the user tells you which list is the older one and the script swaps them, add `--keep-order`. Use that also for a filing and its amendment for the same quarter.
 
 **Settle each CHECK before you write.** *A split the list does not have:* look up the ratio. If you cannot, do not choose one, and never the one that leaves the smallest change. Say it looks like a split and give the change under each common ratio the script lists. *Another CUSIP:* usually a merger or an exchanged share, not a trade. *A later filing for the same quarter:* open both.
 
