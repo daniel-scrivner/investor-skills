@@ -24,7 +24,7 @@ The AI had both of his fund's filings each time. Only the skill was different:
 | **Without the skill** | "Both claims check out against the 13F filings." |
 | **With `read-a-13f`** | "Both claims are wrong in the same way: each one mistakes a stock split for a trade." |
 
-This is one recorded run, from December 26, 2026, with Claude Sonnet 4.6 and `read-a-13f` 1.3.0. The answer with the skill is right about both claims, but it [still had faults](https://github.com/daniel-scrivner/investor-skills/blob/main/docs/tests-and-limits.md#known-faults-in-the-carvana-answer).
+This is one recorded run, from December 26, 2026, with Claude Sonnet 4.6 and `read-a-13f` 1.3.0. The answer with the skill is right about both claims, but it [still had faults](https://github.com/daniel-scrivner/investor-skills/blob/main/docs/tests-and-limits.md#known-faults-in-the-carvana-answer). The skill's list of splits already held both splits.
 
 The skill runs a small program on the filings. Its output settles the Carvana claim:
 
@@ -113,7 +113,7 @@ Copy a folder from `skills/` into the skills folder of your app:
 8. Upload the ZIP file that you made.
 9. Start a chat. Add your draft and your filings to it, then ask your question.
 
-These are the menu names for personal plans in [Anthropic's help page](https://support.claude.com/en/articles/12512180-use-skills-in-claude) on December 27, 2026. The page also has the steps for an older menu and for company plans.
+These are the menu names for personal plans in [Anthropic's help page](https://support.claude.com/en/articles/12512180-use-skills-in-claude) on December 27, 2026. The page also has the steps for an older menu, and the settings for company plans.
 
 We have not tested the answers in the Claude app.
 
@@ -225,12 +225,14 @@ The [`examples` folder](https://github.com/daniel-scrivner/investor-skills/tree/
 
 ## What the tests show
 
-Each filing skill competed with the same AI without the skill, on three new cases. AI judges chose the better answer without knowing which was which.
+**Eight skills took the test, and one passed.** `read-a-13f` got 12 of 12, but we do not count it as passed, because [its test cases were not independent of the skill](https://github.com/daniel-scrivner/investor-skills/blob/main/docs/tests-and-limits.md#why-read-a-13f-does-not-count-as-passed).
 
-| Skill | Version tested | Votes won | False statements with the skill | False statements without it |
+Each skill competed with the same AI without the skill, on three cases. AI judges chose the better answer without knowing which was which.
+
+| Skill | Version tested | Votes | False statements with the skill | False statements without it |
 |---|---|---|---|---|
-| `check-the-work` | 1.2.0 | 12 of 12 | 1, not serious | 6, of which 4 serious |
-| `read-a-13f` | 1.3.0 | 12 of 12 | 5, none serious | 16, of which 13 serious |
+| `check-the-work` | 1.2.0 | 12 of 12. Passed. | 1, not serious | 6, of which 4 serious |
+| `read-a-13f` | 1.3.0 | 12 of 12, but not a clean test. Not counted as passed. | 5, none serious | 16, of which 13 serious |
 
 `danielscrivner` 1.0.0 answered 39 of 40 questions about danielscrivner.com correctly. The same AI with web search answered 32 of an earlier version of those questions, so do not compare the two scores directly.
 

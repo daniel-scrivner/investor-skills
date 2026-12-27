@@ -4,6 +4,12 @@ This file lists the changes that you notice when you use the skills.
 
 The package has one version. Each skill also has its own version, which stands in its `SKILL.md` file. Dates are in US Mountain Time.
 
+## Correction to the test results (December 27, 2026)
+
+Corrected: Read a 13F is no longer listed as passed. Its test cases were not independent of the skill.
+
+The skills themselves did not change. For the reasons, see [why `read-a-13f` does not count as passed](docs/tests-and-limits.md#why-read-a-13f-does-not-count-as-passed).
+
 ## 1.0.0 (December 27, 2026)
 
 This is the first release on GitHub. It holds three skills, and you can install them with one command.
@@ -16,7 +22,7 @@ The lists show what is different from the versions on danielscrivner.com before 
 - `check-the-work`: yes. Older versions can report a correct figure as not found, and a damaged web page can make them hang.
 - `danielscrivner`: the change from 1.1.0 is small. From 1.0.0, yes: some changes in holdings and some company names were wrong.
 
-If you downloaded a skill from danielscrivner.com before you read this, replace it with the copy from this repository. The README has [the steps](README.md#install-the-skills).
+If you downloaded a skill from danielscrivner.com before you read this, replace it with the copy from this repository. The copies on danielscrivner.com may still be older. Use the ones here. The README has [the steps](README.md#install-the-skills).
 
 In the Claude app, a new version does not arrive by itself. Delete the old skill there, then upload a ZIP file of the new folder.
 
@@ -73,7 +79,7 @@ Replaces version 1.3.1.
 
 **Tested**
 
-- Version 1.3.0 won 12 of 12 blind votes against the same AI without the skill. We did not publish that version.
+- Version 1.3.0 got 12 of 12 votes against the same AI without the skill, but it was not a clean test. We do not count it as passed. We did not publish that version.
 - We tried the new way to find files in four runs of version 1.3.3. No run asked for an email address, and every share count matched the program.
 - Version 1.3.4 has the same instructions as 1.3.3. We did not repeat the votes. In 43 comparisons on saved filings, the program prints the same text as before.
 
@@ -131,7 +137,7 @@ This is the first public version. The skill compares two 13F filings by share co
 
 **Tested**
 
-- Version 1.3.0 won 12 of 12 blind votes. Version 1.1 won 10 of 12, and we held it back because it gave wrong changes after stock splits. The first version, 1.0, won 9 of 12 and missed the mark of 10. We did not publish these three versions.
+- Version 1.3.0 got 12 of 12 votes. Version 1.1 got 10 of 12, and we held it back because it gave wrong changes after stock splits. Neither was a clean test, and we do not count them as passed. The first version, 1.0, got 9 of 12 and missed the mark of 10. We did not publish these three versions.
 - After the test of 1.3.0, a trial on filings from sec.gov led to these repairs:
   - The program does not count a holding twice when a later filing repeats it.
   - The program no longer reports a company that returns under a new name or number as one that left the list and one that is new.

@@ -8,22 +8,47 @@ Each case is one question with its files. The same AI, Claude Sonnet, answered i
 
 Three cases give 12 votes. A skill had to win 10 votes to pass, and two of the three cases. It also had to make no more serious errors than the same AI without it. We wrote the rules before the first run.
 
-Eight skills took the test, and two passed. `check-the-work` and `read-a-13f` are the two.
+Eight skills took the test, and one passed.
+
+- `check-the-work`: 12 of 12, on cases its skill had never touched. Passed.
+- `read-a-13f`: 12 of 12, but not a clean test. Not counted as passed.
 
 `danielscrivner` had a different test: 40 questions about danielscrivner.com. Version 1.0.0 answered 39 correctly. The same AI with web search answered 32 of an earlier version of those questions, so do not compare the two scores directly.
 
+## Why `read-a-13f` does not count as passed
+
+`read-a-13f` got 12 of 12. We don't count it as passed. Its list of stock splits already held the splits that decided two of the three cases, and we had repaired its program on filings used in the test. Its one count on cases it had never touched got 9 of 12, one short of the mark. It needs a new test on new filings.
+
+We found this on December 27, 2026, when we compared each tested version with its cases. This is what we found for each case:
+
+| Version | Case | Votes | What we found |
+|---|---|---|---|
+| 1.0 | Egerton, Amphenol | 4 of 4 | Clean. |
+| 1.0 | Tepper, Apple | 2 of 4 | Clean. |
+| 1.0 | Spier, no changes | 3 of 4 | Clean. |
+| 1.1 | Coleman, software shares | 2 of 4 | Not clean. We repaired the split check after we saw these filings. |
+| 1.1 | Aschenbrenner, smaller fund | 4 of 4 | Not clean. We finished the version after we saw the output for these filings. |
+| 1.1 | Druckenmiller | 4 of 4 | Not clean. We repaired the program for renamed shares because of this case. |
+| 1.3.0 | Sosin, Carvana | 4 of 4 | Not clean. The list held both splits that decide the case, and we had repaired the program on these filings. |
+| 1.3.0 | Akre, Brookfield | 4 of 4 | Not clean. The list held the split that decides the case. |
+| 1.3.0 | Loeb, third quarter | 4 of 4 | Not clean. We changed the rule for split warnings after a check that included these filings. |
+
+For `check-the-work`, we found nothing from its nine cases in the tested versions. Its three results stand.
+
+This comparison finds names, figures, phrases, and recorded changes. It cannot show what the author had in mind. The same author wrote the skills and the cases.
+
 ## Votes for each version
 
-Each new test used new cases.
+The votes are as the judges gave them. In a clean test, the skill had never touched the cases.
 
-| Skill and version | Votes won | Facts right, with the skill | Facts right, without it | False statements, with the skill | False statements, without it |
-|---|---|---|---|---|---|
-| `check-the-work` 1.0 | 10 of 12 | 35 of 40 | 33 of 40 | 2, both serious | 4, of which 2 serious |
-| `check-the-work` 1.1.0 | 12 of 12 | 29 of 30 | 26 of 30 | 6, none serious | 3, of which 2 serious |
-| `check-the-work` 1.2.0 | 12 of 12 | 23 of 24 | 15 of 24 | 1, not serious | 6, of which 4 serious |
-| `read-a-13f` 1.0 | 9 of 12, missed | 13 of 16 | 10 of 16 | 5, of which 1 serious | 6, all serious |
-| `read-a-13f` 1.1 | 10 of 12 | 19 of 26 | 7 of 26 | 14, of which 6 serious | 27, of which 20 serious |
-| `read-a-13f` 1.3.0 | 12 of 12 | 26 of 28 | 12 of 28 | 5, none serious | 16, of which 13 serious |
+| Skill and version | Votes | Clean test | Facts right, with the skill | Facts right, without it | False statements, with the skill | False statements, without it |
+|---|---|---|---|---|---|---|
+| `check-the-work` 1.0 | 10 of 12 | Yes | 35 of 40 | 33 of 40 | 2, both serious | 4, of which 2 serious |
+| `check-the-work` 1.1.0 | 12 of 12 | Yes | 29 of 30 | 26 of 30 | 6, none serious | 3, of which 2 serious |
+| `check-the-work` 1.2.0 | 12 of 12 | Yes | 23 of 24 | 15 of 24 | 1, not serious | 6, of which 4 serious |
+| `read-a-13f` 1.0 | 9 of 12, missed | Yes | 13 of 16 | 10 of 16 | 5, of which 1 serious | 6, all serious |
+| `read-a-13f` 1.1 | 10 of 12, not counted as passed | No | 19 of 26 | 7 of 26 | 14, of which 6 serious | 27, of which 20 serious |
+| `read-a-13f` 1.3.0 | 12 of 12, not counted as passed | No | 26 of 28 | 12 of 28 | 5, none serious | 16, of which 13 serious |
 
 The versions in this repository are newer. The [changelog](../CHANGELOG.md) lists what changed after each test.
 
@@ -37,7 +62,7 @@ The versions in this repository are newer. The [changelog](../CHANGELOG.md) list
 
 ## Known faults in the Carvana answer
 
-The README quotes one line of this answer. We recorded it on December 26, 2026, with Claude Sonnet 4.6 and `read-a-13f` 1.3.0. The answer is right about both claims, and it still has faults:
+The README quotes one line of this answer. We recorded it on December 26, 2026, with Claude Sonnet 4.6 and `read-a-13f` 1.3.0. This is one of the cases that were not clean: the skill's list already held both splits. The answer is right about both claims, and it still has faults:
 
 - It opens with working notes. The skill tells the AI to leave them out.
 - It says that the fund "exited" Capital One. A filing shows what a fund held on one day. It does not show a trade.
