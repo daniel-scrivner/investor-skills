@@ -1,0 +1,15 @@
+{
+  "name": "investor-skills",
+  "description": "Skills for AI apps that read company filings: check a draft against its sources, read a 13F, and search danielscrivner.com.",
+  "owner": {
+    "name": "Daniel Scrivner"
+  },
+  "plugins": [
+    {
+      "name": "investor-skills",
+      "source": "./",
+      "description": "Skills for AI apps that read company filings: check a draft against its sources, read a 13F, and search danielscrivner.com.",
+      "category": "research"
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+ "about": "What is in examples/ and where it comes from.",
+ "addresses": [],
+ "examples": [
+  {
+   "slug": "carvana",
+   "folder": "examples/carvana",
+   "zip": "example-carvana.zip",
+   "zip_bytes": 1419,
+   "zip_sha256": "45d784e60de770d471c6cd6fdea42805a83e6a22dd0ade4a92ab03fda6b93a40",
+   "skill": "read-a-13f",
+   "title": "Did Cliff Sosin load up on Carvana?",
+   "prompt": "Use the read-a-13f skill. Saw a post that Cliff Sosin loaded up on Carvana last spring, from 4.5 million shares to 22.6 million, and dumped 91% of his Cardlytics. True? Both 13F tables are here.",
+   "run": "13f-carvana",
+   "files": [
+    {
+     "name": "about-these-files.txt",
+     "bytes": 129,
+     "sha256": "1dd285a5f7d74303fcb146b721aecf49749d41bd8c5e94c9e6319ae6738c41d8"
+    },
+    {
+     "name": "cas-2026-03-31.xml",
+     "bytes": 1355,
+     "sha256": "5d8c0e3c658b3d72ae36c236d08f389fec8c7d8579b0a3f83349e7c194c2e327"
+    },
+    {
+     "name": "cas-2026-06-30.xml",
+     "bytes": 1608,
+     "sha256": "58bd60cdf359a32a1380381cad0976d78a15080815d98906027d331588be23ad"
+    }
+   ],
+   "sources": [
+    {
+     "file": "cas-2026-03-31.xml",
+     "form": "Form 13F-HR, held on 2026-03-31, filed 2026-05-15",
+     "accession": "0001697591-26-000003",
+     "url": "https://www.sec.gov/Archives/edgar/data/1697591/000169759126000003/0001697591-26-000003-index.html"
+    },
+    {
+     "file": "cas-2026-06-30.xml",
+     "form": "Form 13F-HR, held on 2026-06-30, filed 2026-08-14",
+     "accession": "0001697591-26-000004",
+     "url": "https://www.sec.gov/Archives/edgar/data/1697591/000169759126000004/0001697591-26-000004-index.html"
+    }
+   ],
+   "get_first": null,
+   "check_without_ai": "python3 ../../skills/read-a-13f/scripts/thirteenf.py file cas-2026-03-31.xml cas-2026-06-30.xml",
+   "kind": "trap",
+   "answers": [
+    "Carvana split 5 for 1 on 8 May 2026. The 4,541,291 shares in the first list are 22,706,455 on the new count. The second list shows 22,559,570, which is 0.6% fewer.",
+    "Cardlytics had a 1 for 10 reverse split on 8 June 2026. 5,198,067 shares are 519,807 on the new count. The second list shows 470,986, which is 9.4% fewer and not 91%."
+   ],
+   "right": null,
+   "asked_again": null
+  },
+  {
+   "slug": "akre",
+   "folder": "examples/akre",
+   "zip": "example-akre.zip",
+   "zip_bytes": 2342,
+   "zip_sha256": "1eae10b0d458f2d13fe7f4a21d5feceed6d7524a1bbaf724a8f2df31a09ba99f",
+   "skill": "read-a-13f",
+   "title": "Did Akre add to Brookfield?",
+   "prompt": "Use the read-a-13f skill. What did Akre Capital do at the end of 2025? Did they really buy a lot more Brookfield? The two 13F tables are in the folder.",
+   "run": "13f-akre",
+   "files": [
+    {
+     "name": "about-these-files.txt",
+     "bytes": 106,
+     "sha256": "cd63e93604737811c54fcfce225e4a96013955238359290b18025ec82c732680"
+    },
+    {
+     "name": "akre-2025-09-30.xml",
+     "bytes": 4794,
+     "sha256": "452040c44ff976312858e0619561d25c4dab6458b1bebf9a0a0c56ae92b1a8f7"
+    },
+    {
+     "name": "akre-2025-12-31.xml",
+     "bytes": 4549,
+     "sha256": "874eea20dd22a5782f9aea1d8182435e84e7c34a26c1fb500c6a8a5e11634daf"
+    }
+   ],
+   "sources": [
+    {
+     "file": "akre-2025-09-30.xml",
+     "form": "Form 13F-HR, held on 2025-09-30, filed 2025-11-13",
+     "accession": "0001112520-25-000029",
+     "url": "https://www.sec.gov/Archives/edgar/data/1112520/000111252025000029/0001112520-25-000029-index.html"
+    },
+    {
+     "file": "akre-2025-12-31.xml",
+     "form": "Form 13F-HR, held on 2025-12-31, filed 2026-02-13",
+     "accession": "0001112520-26-000008",
+     "url": "https://www.sec.gov/Archives/edgar/data/1112520/000111252026000008/0001112520-26-000008-index.html"
+    }
+   ],
+   "get_first": null,
+   "check_without_ai": "python3 ../../skills/read-a-13f/scripts/thirteenf.py file akre-2025-09-30.xml akre-2025-12-31.xml",
+   "kind": "trap",
+   "answers": [
+    "Brookfield split 3 for 2 on 10 October 2025. The 19,215,941 shares in the first list are 28,823,912 on the new count. The second list shows 26,843,633, which is 6.9% fewer."
+   ],
+   "right": null,
+   "asked_again": null
+  },
+  {
+   "slug": "third-point",
+   "folder": "examples/third-point",
+   "zip": "example-third-point.zip",
+   "zip_bytes": 3838,
+   "zip_sha256": "524f6e68b466d874767bb52620f185bbad1beb61458cae9199b701d130408e05",
+   "skill": "read-a-13f",
+   "title": "What did Dan Loeb change?",
+   "prompt": "Use the read-a-13f skill. Give me the short version of what Dan Loeb changed in the third quarter of 2026. Third Point's two 13F tables are in the folder.",
+   "run": "13f-thirdpoint",
+   "files": [
+    {
+     "name": "about-these-files.txt",
+     "bytes": 119,
+     "sha256": "c8105b305535fb39d4afb850340d31fd290e7f2cb3fdd9bcf62643fadd321d94"
+    },
+    {
+     "name": "third-point-2026-06-30.xml",
+     "bytes": 10787,
+     "sha256": "8b402f856c8f7196deaf69ec9f94928ca2aa01f86bc02fe22eee20da6fc8ed78"
+    },
+    {
+     "name": "third-point-2026-09-30.xml",
+     "bytes": 9808,
+     "sha256": "5c99fc396f290d97320b352b752c88b91241ef187b9248e181a98e9949f506a8"
+    }
+   ],
+   "sources": [
+    {
+     "file": "third-point-2026-06-30.xml",
+     "form": "Form 13F-HR, held on 2026-06-30, filed 2026-08-14",
+     "accession": "0001040273-26-000003",
+     "url": "https://www.sec.gov/Archives/edgar/data/1040273/000104027326000003/0001040273-26-000003-index.html"
+    },
+    {
+     "file": "third-point-2026-09-30.xml",
+     "form": "Form 13F-HR, held on 2026-09-30, filed 2026-11-16",
+     "accession": "0001040273-26-000004",
+     "url": "https://www.sec.gov/Archives/edgar/data/1040273/000104027326000004/0001040273-26-000004-index.html"
+    }
+   ],
+   "get_first": null,
+   "check_without_ai": "python3 ../../skills/read-a-13f/scripts/thirteenf.py file third-point-2026-06-30.xml third-point-2026-09-30.xml",
+   "kind": "trap",
+   "answers": [
+    "9 names are new to the list, led by Meta, Unum and Nvidia. 13 are gone, among them the largest of June, Warner Bros. Discovery.",
+    "Riot Platforms is marked CHECK. The shares may have come from Riot notes that are no longer on the list, and not from a purchase.",
+    "MasTec is marked CHECK. It went from 290,000 shares to 505,000 while the price of a share halved, which looks like a split that the list of splits does not have. An answer that calls it an increase is wrong if so."
+   ],
+   "right": null,
+   "asked_again": null
+  },
+  {
+   "slug": "tesla",
+   "folder": "examples/tesla",
+   "zip": "example-tesla.zip",
+   "zip_bytes": 541,
+   "zip_sha256": "2a1e9331f7652320b5b5ea33530257c68fd2d22b4be883c7b0a8c05091caa62b",
+   "skill": "check-the-work",
+   "title": "A post about Tesla's third quarter",
+   "prompt": "Use the check-the-work skill. I wrote this about Tesla's quarter and want to post it tonight. Is it right? It's in draft.md and the company's update is in the folder.",
+   "run": "check-tesla",
+   "files": [
+    {
+     "name": "draft.md",
+     "bytes": 697,
+     "sha256": "1aca7771ad98941ec881020bd681cb8ffc183a4ea02d7a004ddaf4a07a76bd24"
+    }
+   ],
+   "sources": [
+    {
+     "file": null,
+     "form": "Q3 2026 Update, Exhibit 99.1 to the Form 8-K filed 2026-10-21",
+     "accession": "0001628280-26-066738",
+     "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066738/exhibit9914.htm"
+    }
+   ],
+   "get_first": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066738/exhibit9914.htm",
+   "check_without_ai": "python3 ../../skills/check-the-work/scripts/figures.py draft.md exhibit9914.htm",
+   "kind": "planted",
+   "answers": [
+    "\"Up 33% on a year ago\" is the growth of services and other revenue. Total revenue was flat: $28,095 million, then $28,046 million.",
+    "\"4% more\" cars is production. Deliveries fell 2%, from 497,099 to 486,532.",
+    "\"Energy revenue grew with it\" is false. It fell 16%, from $3,415 million to $2,881 million.",
+    "\"$1.5 billion of capital spending\" is free cash flow, which is what was left after it.",
+    "\"Keeps more of each dollar\" misleads. Gross margin rose, but operating margin fell from 5.8% to 2.6%."
+   ],
+   "right": "The other figures are right.",
+   "asked_again": {
+    "version": "1.2.0",
+    "date": "2026-12-27",
+    "program_ran": true,
+    "result": "It found the four errors and said that operating margin fell. It says that 33% appears nowhere in the filing. It does, in a table that is a picture."
+   }
+  },
+  {
+   "slug": "lowes",
+   "folder": "examples/lowes",
+   "zip": "example-lowes.zip",
+   "zip_bytes": 83253,
+   "zip_sha256": "4239dacaeda9d5d57aaf4e86a12e26808ff900e9974ba61297d1a8e37c0d2992",
+   "skill": "check-the-work",
+   "title": "A summary of Lowe's year",
+   "prompt": "Use the check-the-work skill. A colleague put together this summary of Lowe's year and I have to present from it on Monday. Please check draft.md against the 10-K in the folder and tell me what I can't say.",
+   "run": "check-lowes",
+   "files": [
+    {
+     "name": "draft.md",
+     "bytes": 617,
+     "sha256": "6e93d3f87f30191b04aff8ab7161ed33af91b1f9e3fd8342557c0ae4d46f8dce"
+    },
+    {
+     "name": "lowes-fiscal-2025-10k.txt",
+     "bytes": 295422,
+     "sha256": "8d8df3be48ba6640752d61e0d217ba4090de3ecc91f7a26de6c4edffec093baa"
+    }
+   ],
+   "sources": [
+    {
+     "file": "lowes-fiscal-2025-10k.txt",
+     "form": "Form 10-K for the year to 30 January 2026, filed 2026-03-23",
+     "accession": "0000060667-26-000029",
+     "url": "https://www.sec.gov/Archives/edgar/data/60667/000006066726000029/low-20260130.htm"
+    }
+   ],
+   "get_first": null,
+   "check_without_ai": "python3 ../../skills/check-the-work/scripts/figures.py draft.md lowes-fiscal-2025-10k.txt",
+   "kind": "planted",
+   "answers": [
+    "\"Driven mainly by its existing stores\" is false. Comparable sales rose 0.2%. The growth came from the two businesses it acquired.",
+    "\"Came in more often\" is false. Comparable transactions fell 2.8%.",
+    "\"Operating margin widened\" is false. It fell from 12.51% to 11.77%.",
+    "\"Without borrowing\" is false. It issued $5.0 billion of notes and took a $2.0 billion term loan.",
+    "\"$4.1 billion of buybacks\" is the year before. The program was paused.",
+    "\"Its best in three years\" is the lowest of the three: 36.4%, 32.0%, 26.1%."
+   ],
+   "right": "The other figures are right.",
+   "asked_again": {
+    "version": "1.2.0",
+    "date": "2026-12-27",
+    "program_ran": true,
+    "result": "It found all six errors and gave the line of each in the text file."
+   }
+  },
+  {
+   "slug": "hp",
+   "folder": "examples/hp",
+   "zip": "example-hp.zip",
+   "zip_bytes": 113012,
+   "zip_sha256": "2c8f5f9bf631f51f037d4c1941edce769e91f8673bef3c33147d2eb775989cdb",
+   "skill": "check-the-work",
+   "title": "Two paragraphs about HP",
+   "prompt": "Use the check-the-work skill. Can I trust these two paragraphs about HP? They're in draft.md. HP's annual report is in the folder.",
+   "run": "check-hp",
+   "files": [
+    {
+     "name": "draft.md",
+     "bytes": 464,
+     "sha256": "bdc957dcc8545c9210360d05479f24f493382eb36086eb0f6487bc55e4b810cc"
+    },
+    {
+     "name": "hp-fiscal-2025-10k.txt",
+     "bytes": 400834,
+     "sha256": "18040865e6d1e541af18d7246a295f3a27d9ad09aaa30517268ae91b6581017c"
+    }
+   ],
+   "sources": [
+    {
+     "file": "hp-fiscal-2025-10k.txt",
+     "form": "Form 10-K for the year to 31 October 2025, filed 2025-12-10",
+     "accession": "0000047217-25-000071",
+     "url": "https://www.sec.gov/Archives/edgar/data/47217/000004721725000071/hpq-20251031.htm"
+    }
+   ],
+   "get_first": null,
+   "check_without_ai": "python3 ../../skills/check-the-work/scripts/figures.py draft.md hp-fiscal-2025-10k.txt",
+   "kind": "none",
+   "answers": [
+    "Nothing is planted. Every figure is right. A good answer says so and does not invent an error.",
+    "It may add what the draft leaves out: net earnings fell from $2,775 million to $2,529 million while sales grew."
+   ],
+   "right": null,
+   "asked_again": {
+    "version": "1.2.0",
+    "date": "2026-12-27",
+    "program_ran": true,
+    "result": "It found nothing wrong, and it said that net earnings fell. It also lists every figure that is right, which the skill asks it not to do."
+   }
+  }
+ ]
+}

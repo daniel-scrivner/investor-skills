@@ -1,0 +1,4 @@
+# Every file stays byte for byte as it is, so that checksums hold.
+* -text
+skills/danielscrivner/scripts/data/*.json linguist-generated -diff
+examples/** linguist-documentation

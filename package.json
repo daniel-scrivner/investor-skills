@@ -1,0 +1,21 @@
+{
+  "name": "investor-skills",
+  "version": "1.0.0",
+  "description": "Skills for AI apps that read company filings: check a draft against its sources, read a 13F, and search danielscrivner.com.",
+  "keywords": ["agent-skills", "skills", "claude-code", "codex", "cursor", "investing", "13f", "sec-filings", "fact-checking"],
+  "homepage": "https://www.danielscrivner.com/skills/",
+  "repository": { "type": "git", "url": "git+https://github.com/daniel-scrivner/investor-skills.git" },
+  "bugs": "https://github.com/daniel-scrivner/investor-skills/issues",
+  "license": "MIT",
+  "author": { "name": "Daniel Scrivner", "url": "https://www.danielscrivner.com" },
+  "type": "module",
+  "bin": { "investor-skills": "cli/cli.mjs" },
+  "files": ["cli/", "skills/", "skills.json", "CHANGELOG.md"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/check.mjs && node --test tests/*.test.mjs",
+    "prepack": "node scripts/check.mjs"
+  }
+}

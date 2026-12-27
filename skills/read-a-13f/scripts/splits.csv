@@ -1,0 +1,116 @@
+# Splits, reverse splits, renamed and exchanged shares, 1 January 2024 to 30 September 2026. Found by looking up odd moves in the lists of 41 well-known filers, so it does not hold every split.
+cusip,old_cusip,company,effective,what,shares_for_each_old_share,source
+443320106,,"Hub Group, Inc.",2024-01-29,split,2,https://stockanalysis.com/stocks/hubg/
+92918V307,92918V109 92918V208,Vroom,2024-02-13,reverse split,0.0125,https://www.sec.gov/Archives/edgar/data/1580864/000095017024014928/vrm-20240213.htm
+216648501,216648402,Cooper Companies (The),2024-02-20,split,4,https://stockanalysis.com/stocks/coo/
+931142103,,Walmart,2024-02-26,split,3,https://stockanalysis.com/stocks/wmt/
+M7S64L123,M7S64L115,Pagaya,2024-03-08,reverse split,0.083333333,https://investor.pagaya.com/news-releases/news-release-details/pagaya-announces-effective-date-reverse-stock-split
+219948106,339041105,Corpay,2024-03-25,renamed,1,https://www.businesswire.com/news/home/20240325638436/en/FLEETCOR-Announces-Rebranding-to-Corpay
+88262P102,,Texas Pacific Land,2024-03-26,split,3,https://www.businesswire.com/news/home/20240307485320/en/Texas-Pacific-Land-Corporation-Announces-Three-for-One-Stock-Split/
+679580100,,Old Dominion,2024-03-28,split,2,https://stockanalysis.com/stocks/odfl/
+30292L107,,FRP Holdings Inc.,2024-04-15,split,2,https://stockanalysis.com/stocks/frph/
+16934Q802,16934Q208,Chimera Investment Corporation,2024-05-22,reverse split,0.333333,https://stockanalysis.com/stocks/cim/
+67066G104,,Nvidia,2024-06-10,split,10,https://stockanalysis.com/stocks/nvda/
+032095101,,Amphenol,2024-06-11,split,2,https://www.sec.gov/Archives/edgar/data/820313/000155837024010011/aph-20240724xex99d1.htm
+136385101,,Canadian Nat Res Med Ter,2024-06-11,split,2,https://stockanalysis.com/stocks/cnq/
+068463108,,Barrett Business Services Inc.,2024-06-24,split,4,https://stockanalysis.com/stocks/bbsi/
+654110303,654110105,Nikola,2024-06-24,reverse split,0.033333333,https://www.sec.gov/Archives/edgar/data/1731289/000173128924000195/nkla-20240620.htm
+169656105,,Chipotle,2024-06-26,split,50,https://stockanalysis.com/stocks/cmg/
+969904101,,"Williams-Sonoma, Inc.",2024-07-09,split,2,https://stockanalysis.com/stocks/wsm/
+649445400,649445103,Flagstar,2024-07-11,reverse split,0.33333333,https://ir.flagstar.com/news-and-events/news-releases/press-release-details/2024/NEW-YORK-COMMUNITY-BANCORP-INC.-ANNOUNCES-EFFECTIVENESS-OF-ONE-FOR-THREE-REVERSE-STOCK-SPLIT/default.aspx
+084423102,,W.R. Berkley,2024-07-11,split,1.5,https://stockanalysis.com/stocks/wrb/
+11135F101,,Broadcom,2024-07-15,split,10,https://stockanalysis.com/stocks/avgo/
+911922102,,"United States Lime & Minerals, Inc.",2024-07-15,split,5,https://stockanalysis.com/stocks/uslm/
+594972408,,Microstrategy,2024-08-08,split,10,https://stockanalysis.com/stocks/mstr/
+82981J851,82981J109,SITE Centers,2024-08-19,reverse split,0.25,https://www.businesswire.com/news/home/20240715002177/en
+37611X209,37611X100,Ginkgo Bioworks,2024-08-20,reverse split,0.025,https://stockanalysis.com/stocks/dna/
+G17434104,G16250105,Brookfield Wealth Solutions,2024-09-04,renamed,1,https://www.sec.gov/Archives/edgar/data/1837429/000183742925000009/bnt-20241231.htm
+G17434104,G16250204,Brookfield Wealth Solutions,2024-09-04,renamed,1,https://www.sec.gov/Archives/edgar/data/1837429/000183742925000009/bnt-20241231.htm
+829933100,531229813,Liberty SiriusXM series A,2024-09-09,exchange,0.8375,https://www.libertymedia.com/news/detail/542/liberty-media-and-sirius-xm-announce-final-exchange-ratio
+829933100,531229789,Liberty SiriusXM series C,2024-09-09,exchange,0.8375,https://www.libertymedia.com/news/detail/542/liberty-media-and-sirius-xm-announce-final-exchange-ratio
+829933100,82968B103,Sirius XM (old shares),2024-09-09,exchange,0.1,https://www.libertymedia.com/news/detail/542/liberty-media-and-sirius-xm-announce-final-exchange-ratio
+88162G103,,Tetra Tech,2024-09-09,split,5,https://stockanalysis.com/stocks/ttek/
+172908105,,Cintas,2024-09-12,split,4,https://stockanalysis.com/stocks/ctas/
+243537107,,Deckers Brands,2024-09-17,split,6,https://stockanalysis.com/stocks/deck/
+86800U302,86800U104,Supermicro,2024-10-01,split,10,https://stockanalysis.com/stocks/smci/
+512807306,512807108,Lam Research,2024-10-02,split,10,https://www.sec.gov/Archives/edgar/data/707549/000070754924000123/lrcx-20241002.htm
+835699307,,Sony Group Corporation,2024-10-09,split,5,https://stockanalysis.com/stocks/sony/
+62945V109,,NV5 GLOBAL INC,2024-10-11,split,4,https://stockanalysis.com/stocks/nvee/
+389930207,389930108,Grayscale Bitcoin Mini Trust,2024-11-19,reverse split,0.2,https://www.sec.gov/Archives/edgar/data/2015034/000095017024129217/btc-ex99_1.htm
+38964R203,38964R104,Grayscale Ethereum Mini Trust,2024-11-19,reverse split,0.1,https://www.barchart.com/story/news/29665565/grayscale-investments-announces-completion-of-reverse-share-splits-for-grayscale-bitcoin-mini-trust-etf-ticker-btc-and-grayscale-ethereum-mini-trust-etf-ticker-eth
+040413205,040413106,Arista Networks,2024-12-04,split,4,https://stockanalysis.com/stocks/anet/
+29364G103,,Entergy,2024-12-13,split,2,https://stockanalysis.com/stocks/etr/
+697435105,,Palo Alto Networks,2024-12-16,split,2,https://stockanalysis.com/stocks/panw/
+703343103,,"Patrick Industries, Inc.",2024-12-16,split,1.5,https://stockanalysis.com/stocks/patk/
+892356106,,Tractor Supply,2024-12-20,split,5,https://stockanalysis.com/stocks/tsco/
+221006109,,CorVel Corporation,2024-12-26,split,3,https://stockanalysis.com/stocks/crvl/
+22284P105,,Covenant Logistics Group Inc.,2025-01-02,split,2,https://stockanalysis.com/stocks/cvlg/
+59001A102,,Meritage Homes Corporation,2025-01-03,split,2,https://stockanalysis.com/stocks/mth/
+92918V307,92918V109 92918V208,Vroom,2025-01-14,reverse split,0.2,https://www.nasdaq.com/press-release/vroom-completes-recapitalization-2025-01-14
+749607107,,RLI,2025-01-16,split,2,https://stockanalysis.com/stocks/rli/
+33817P405,33817P306,FitLife Brands Inc.,2025-02-07,split,2,https://stockanalysis.com/stocks/ftlf/
+378973507,378973408,Globalstar Inc.,2025-02-11,reverse split,0.066667,https://stockanalysis.com/stocks/gsat/
+92189K105,,VanEck Bitcoin ETF,2025-02-14,split,4,https://www.vaneck.com/us/en/press-releases/vaneck-announces-hodl-share-split
+78435P105,,Sezzle,2025-03-31,split,6,https://stockanalysis.com/stocks/sezl/
+27616P301,27616P103,"Easterly Government Properties, Inc.",2025-04-28,reverse split,0.4,https://stockanalysis.com/stocks/dea/
+06849F108,067901108,Barrick Mining,2025-05-09,renamed,1,https://www.barrick.com/English/news/news-details/2025/barrick-Is-now-B-on-the-NYSE/default.aspx
+68390D106,68827L101,OR Royalties,2025-05-13,renamed,1,https://www.tipranks.com/news/company-announcements/osisko-gold-royalties-rebrands-to-or-royalties-inc
+311900104,,Fastenal,2025-05-22,split,2,https://stockanalysis.com/stocks/fast/
+191098102,,Coca-Cola Consolidated,2025-05-27,split,10,https://stockanalysis.com/stocks/coke/
+67103H107,,O'Reilly Automotive,2025-06-10,split,15,https://stockanalysis.com/stocks/orly/
+45841N107,,Interactive Brokers Group,2025-06-18,split,4,https://stockanalysis.com/stocks/ibkr/
+00187Y100,,APi,2025-07-01,split,1.5,https://stockanalysis.com/stocks/apg/
+15961R303,15961R105,ChargePoint Holdings Inc.,2025-07-28,reverse split,0.05,https://stockanalysis.com/stocks/chpt/
+912932100,91325V108,Uniti Group,2025-08-04,reverse split,0.60241,https://stockanalysis.com/stocks/unit/
+549498202,549498103,Lucid Group Inc.,2025-09-02,reverse split,0.1,https://stockanalysis.com/stocks/lcid/
+761624105,,REX American Resources Corporation,2025-09-16,split,2,https://stockanalysis.com/stocks/rex/
+37954A303,37954A204,Global Medical REIT (now Chiron Real Estate),2025-09-19,reverse split,0.2,https://www.businesswire.com/news/home/20250919438662/en/Global-Medical-REIT-Inc.-Completes-One-for-Five-Reverse-Stock-Split
+11271J107,,Brookfield,2025-10-10,split,1.5,https://stockanalysis.com/stocks/bn/
+G17434104,,Brookfield Wealth Solutions,2025-10-10,split,1.5,https://stockanalysis.com/stocks/bnt/statistics/
+529043408,529043101,LXP INDUSTRIAL TRUST,2025-11-11,reverse split,0.2,https://stockanalysis.com/stocks/lxp/
+64110L106,,Netflix,2025-11-17,split,10,https://stockanalysis.com/stocks/nflx/
+444097406,444097109,Hudson Pacific Properties,2025-12-02,reverse split,0.142857,https://stockanalysis.com/stocks/hpp/
+88688T209,88688T100,Tilray Brands Inc.,2025-12-02,reverse split,0.1,https://stockanalysis.com/stocks/tlry/
+81369Y100,,Select Sector SPDR XLB,2025-12-05,split,2,https://www.ssga.com/library-content/products/fund-docs/etfs/us/information-schedules/select-sector-spdr-fund-share-splits-faq.pdf
+81369Y506,,Select Sector SPDR XLE,2025-12-05,split,2,https://www.ssga.com/library-content/products/fund-docs/etfs/us/information-schedules/select-sector-spdr-fund-share-splits-faq.pdf
+81369Y803,,Select Sector SPDR XLK,2025-12-05,split,2,https://www.ssga.com/library-content/products/fund-docs/etfs/us/information-schedules/select-sector-spdr-fund-share-splits-faq.pdf
+81369Y886,,Select Sector SPDR XLU,2025-12-05,split,2,https://www.ssga.com/library-content/products/fund-docs/etfs/us/information-schedules/select-sector-spdr-fund-share-splits-faq.pdf
+81369Y407,,Select Sector SPDR XLY,2025-12-05,split,2,https://www.ssga.com/library-content/products/fund-docs/etfs/us/information-schedules/select-sector-spdr-fund-share-splits-faq.pdf
+731105409,731105201,Polestar Automotive Holding UK PLC,2025-12-09,reverse split,0.033333,https://stockanalysis.com/stocks/psny/
+81762P102,,ServiceNow,2025-12-18,split,5,https://stockanalysis.com/stocks/now/
+88262P102,,Texas Pacific Land,2025-12-23,split,3,https://stockanalysis.com/stocks/tpl/
+G0250X149,G0250X107,Amcor,2026-01-15,reverse split,0.2,https://stockanalysis.com/stocks/amcr/
+45579U109,G4766E116,Indivior,2026-01-26,renamed,1,https://www.indivior.com/latest/news/2026/indivior-announces-completion-of-redomiciliation-to-the-united-states
+G0593M107,046353108,AstraZeneca,2026-02-02,exchange,0.5,https://www.astrazeneca.com/media-centre/press-releases/2026/astrazeneca-begins-trading-on-NYSE.html
+860630102,,Stifel,2026-02-27,split,1.5,https://stockanalysis.com/stocks/sf/
+35953D401,35953D104,FuboTV Inc.,2026-03-24,reverse split,0.083333,https://stockanalysis.com/stocks/fubo/
+724078209,724078100,Piper Sandler Companies,2026-03-24,split,4,https://stockanalysis.com/stocks/pipr/
+486917107,09173B107,Keel Infrastructure,2026-04-01,renamed,1,https://www.barchart.com/story/news/1090535/bitfarms-officially-rebrands-as-keel-infrastructure-completes-u-s-redomiciliation
+09857L108,,Booking,2026-04-06,split,25,https://stockanalysis.com/stocks/bkng/
+739128106,,"Powell Industries, Inc.",2026-04-06,split,3,https://stockanalysis.com/stocks/powl/
+921910816,,Vanguard MGK,2026-04-21,split,5,https://corporate.vanguard.com/content/corporatesite/us/en/corp/who-we-are/pressroom/press-release-vanguard-announces-share-splits-for-five-equity-index-etfs-032426.html
+92204A702,,Vanguard VGT,2026-04-21,split,8,https://corporate.vanguard.com/content/corporatesite/us/en/corp/who-we-are/pressroom/press-release-vanguard-announces-share-splits-for-five-equity-index-etfs-032426.html
+922908629,,Vanguard VO,2026-04-21,split,4,https://corporate.vanguard.com/content/corporatesite/us/en/corp/who-we-are/pressroom/press-release-vanguard-announces-share-splits-for-five-equity-index-etfs-032426.html
+921932505,,Vanguard VOOG,2026-04-21,split,6,https://corporate.vanguard.com/content/corporatesite/us/en/corp/who-we-are/pressroom/press-release-vanguard-announces-share-splits-for-five-equity-index-etfs-032426.html
+922908736,,Vanguard VUG,2026-04-21,split,6,https://corporate.vanguard.com/content/corporatesite/us/en/corp/who-we-are/pressroom/press-release-vanguard-announces-share-splits-for-five-equity-index-etfs-032426.html
+42727R302,42727R203,IP Strategy Holdings Inc.,2026-04-23,reverse split,0.05,https://stockanalysis.com/stocks/ipst/
+46429B663,,iShares Core High Dividend ETF,2026-04-29,split,5,https://www.digrin.com/stocks/detail/HDV/stock_split
+464287614,,iShares Russell 1000 Growth ETF,2026-04-29,split,4,https://boxexchange.com/assets/BOXOnnMemo207666.pdf
+146869102,,Carvana,2026-05-08,split,5,https://stockanalysis.com/stocks/cvna/
+14161W303,14161W105,Cardlytics,2026-06-08,reverse split,0.1,https://stockanalysis.com/stocks/cdlx/
+482480100,,KLA,2026-06-12,split,10,https://stockanalysis.com/stocks/klac/
+26614N201,26614N102,DuPont,2026-06-24,reverse split,0.333333,https://stockanalysis.com/stocks/dd/
+438516205,438516106,Honeywell,2026-06-29,reverse split,0.5,https://stockanalysis.com/stocks/hon/statistics/
+57142B203,57142B104,Marqeta Inc.,2026-07-01,reverse split,0.25,https://stockanalysis.com/stocks/mq/
+624756102,,Mueller Industries,2026-07-01,split,2,https://stockanalysis.com/stocks/mli/
+22788C105,,CrowdStrike Holdings,2026-07-02,split,4,https://stockanalysis.com/stocks/crwd/
+81761L201,81761L102,Service Properties Trust,2026-07-07,reverse split,0.2,https://stockanalysis.com/stocks/svc/
+861896108,,StoneX Group Inc.,2026-07-20,split,1.5,https://stockanalysis.com/stocks/snex/
+197914104,197641103,Columbia Financial Inc.,2026-07-21,split,2.2,https://stockanalysis.com/stocks/clbk/
+970646105,,Willis Lease Finance Corporation,2026-07-21,split,3,https://stockanalysis.com/stocks/wlfc/
+61174X109,,Monster Beverage,2026-08-11,split,2,https://stockanalysis.com/stocks/mnst/
+81768T108,,"ServisFirst Bancshares, Inc.",2026-08-21,split,2,https://stockanalysis.com/stocks/sfbs/
+44951W106,,IES Holdings,2026-08-24,split,2,https://stockanalysis.com/stocks/iesc/
+781846209,,Rush Enterprises (Class A),2026-09-01,split,1.5,https://stockanalysis.com/stocks/rusha/
+781846308,,Rush Enterprises (Class B),2026-09-01,split,1.5,https://stockanalysis.com/stocks/rushb/
+032095101,,Amphenol,2026-09-03,split,2,https://stockanalysis.com/stocks/aph/

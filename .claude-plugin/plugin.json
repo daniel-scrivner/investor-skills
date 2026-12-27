@@ -1,0 +1,23 @@
+{
+  "name": "investor-skills",
+  "version": "1.0.0",
+  "description": "Skills for AI apps that read company filings: check a draft against its sources, read a 13F, and search danielscrivner.com.",
+  "author": {
+    "name": "Daniel Scrivner",
+    "url": "https://www.danielscrivner.com"
+  },
+  "homepage": "https://www.danielscrivner.com/skills/",
+  "repository": "https://github.com/daniel-scrivner/investor-skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "investing",
+    "13f",
+    "sec-filings",
+    "fact-checking"
+  ]
+}
