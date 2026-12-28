@@ -4,6 +4,18 @@ This file lists the changes that you notice when you use the skills.
 
 The package has one version. Each skill also has its own version, which stands in its `SKILL.md` file. Dates are in US Mountain Time.
 
+## 1.0.2 (December 28, 2026)
+
+The skills did not change.
+
+**Added**
+
+- You can install the skills from npm. The README has [the commands](README.md#install-the-skills).
+
+**Changed**
+
+- danielscrivner.com now has the same versions of `check-the-work` and `read-a-13f` as this repository. This file no longer says that the copies there may be older.
+
 ## 1.0.1 (December 27, 2026)
 
 This release repairs `read-a-13f`. The other two skills did not change.
@@ -16,7 +28,7 @@ Yes, if you use `read-a-13f` with filings that you saved yourself.
 - **Who it affected:** anyone who gave the program two saved files with the newer file first, or with the day of filing in the file name. Every version before 1.3.5 has this fault. If the program got both filings from the SEC, the order was correct.
 - **What to do:** update the skill with [these steps](README.md#update-or-remove-a-skill). Then repeat each comparison that you made with two saved files, before you use its numbers.
 
-If you downloaded the skill from danielscrivner.com, that copy may still be version 1.3.4. Replace it with the copy from this repository.
+If you downloaded a version before 1.3.5 from danielscrivner.com, replace it.
 
 ### `read-a-13f` 1.3.5
 
@@ -71,7 +83,7 @@ The lists show what is different from the versions on danielscrivner.com before 
 - `check-the-work`: yes. Older versions can report a correct figure as not found, and a damaged web page can make them hang.
 - `danielscrivner`: the change from 1.1.0 is small. From 1.0.0, yes: some changes in holdings and some company names were wrong.
 
-If you downloaded a skill from danielscrivner.com before you read this, replace it with the copy from this repository. The copies on danielscrivner.com may still be older. Use the ones here. The README has [the steps](README.md#install-the-skills).
+If you downloaded a skill from danielscrivner.com before you read this, replace it with the copy from this repository. The README has [the steps](README.md#install-the-skills).
 
 In the Claude app, a new version does not arrive by itself. Delete the old skill there, then upload a ZIP file of the new folder.
 
