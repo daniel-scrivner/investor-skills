@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
-"""Independent figure-ledger verifier for check-the-work v2.0.0. Python 3.8+, standard library only, no network.
+"""Check a draft against its figure ledger. It does not open the filings, so a wrong ledger row passes. Python 3.8+, standard library only, no network.
 
   ledger.py draft.md ledger.json
 
 Checks:
 1. Every ledger row carries required provenance fields: id, label, value, source, tag_or_series, period, url.
-2. Every derived row (with 'formula' and 'inputs') is recomputed independently using a safe AST evaluator.
+2. Every derived row (with 'formula' and 'inputs') is recomputed using a safe AST evaluator.
    - <= 1% gap: AGREE
    - > 1% and <= 5% gap: DISAGREE (show both)
    - > 5% gap: CRITICAL (>5% flag at top)
-3. Every numeric figure printed in draft.md is checked against the ledger values (allowing standard rounding/unit scaling).
+3. Every numeric figure printed in draft.md is checked against the ledger: value times "unit" (million, USD billions, $M, %).
+   No unit means the value is in full, and a rate is a fraction (0.101 for 10.1%). In a row of a Markdown table a figure
+   with no unit of its own may also match the value as the ledger writes it, because the heading holds the unit.
 4. Exits 0 on pass (no critical/missing/schema errors), 1 on failure. Never modifies files.
 """
 import ast, json, operator, re, sys
 
 REQUIRED = ("id", "label", "value", "source", "tag_or_series", "period", "url")
-UNIT = {"thousand": 1e3, "k": 1e3, "million": 1e6, "mn": 1e6, "m": 1e6, "billion": 1e9, "bn": 1e9, "b": 1e9, "trillion": 1e12}
-NUM = re.compile(r"(?<![\w.,/-])(?:[$€£])?\s?(?P<neg>[-−])?\s?(?P<n>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?:\s?(?P<u>thousand|million|billion|trillion|mn|bn|[kKmMbB])\b)?\s?(?P<pct>%)?")
+UNIT = {"thousand": 1e3, "k": 1e3, "million": 1e6, "mn": 1e6, "m": 1e6, "billion": 1e9, "bn": 1e9, "b": 1e9, "trillion": 1e12, "tn": 1e12, "t": 1e12}
+PCT = r"%|percent\b|per cent\b|percentage points?\b|pct\b"
+SCALE = re.compile(r"(?<![a-z/])(?:usd|eur|gbp|jpy|sek)?(thousand|million|billion|trillion|mn|bn|tn|k|m|b|t)s?(?![a-z])", re.I)
+NUM = re.compile(r"(?<![\w.,/-])(?:[$€£])?\s?(?P<neg>[-−])?\s?(?P<n>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?:\s?(?P<u>thousand|million|billion|trillion|mn|bn|tn|[kKmMbBtT])\b)?\s?(?P<pct>" + PCT + r")?", re.I)
 
 OPS = {
     ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
@@ -43,6 +47,12 @@ def rel_gap(a, b):
     denom = abs(b) if abs(b) > 1e-12 else (abs(a) if abs(a) > 1e-12 else 1.0)
     return abs(a - b) / denom
 
+def unit_of(unit):
+    """What the unit of a ledger row stands for: (is it a rate, what to multiply the value by)."""
+    if re.search(PCT, unit, re.I): return True, 0.01
+    m = SCALE.search(unit)
+    return False, UNIT[m.group(1).lower()] if m else 1.0
+
 def extract_draft_numbers(text):
     clean = re.sub(r"\]\([^)]*\)|https?://\S+|\x60[^\x60]*\x60", " ", text)
     out = []
@@ -54,8 +64,11 @@ def extract_draft_numbers(text):
                 continue
             if m.group("neg"): v = -v
             u = (m.group("u") or "").lower()
-            scaled = v * UNIT[u] if u in UNIT else v
-            out.append((i, m.group(0).strip(), v, scaled))
+            rate = bool(m.group("pct"))
+            scale = 0.01 if rate else UNIT.get(u, 1.0)
+            slack = min(0.05, 0.5 * 10 ** -(len(raw.split(".")[1]) if "." in raw else 0))   # rounding, in the last digit printed
+            bare = not u and not rate and line.lstrip().startswith("|")
+            out.append((i, m.group(0).strip(), v, rate, scale, slack, bare))
     return out
 
 def verify(draft_path, ledger_path):
@@ -74,7 +87,7 @@ def verify(draft_path, ledger_path):
                 schema_err.append(f"Row {idx} ({row.get('id', '?')}): missing required field '{k}'")
         if isinstance(row.get("value"), (int, float)):
             by_id[str(row.get("id", idx))] = float(row["value"])
-            vals.append(float(row["value"]))
+            vals.append((float(row["value"]), *unit_of(str(row.get("unit") or "")), bool(row.get("unit"))))
 
     for row in rows:
         if row.get("formula"):
@@ -101,16 +114,14 @@ def verify(draft_path, ledger_path):
                 warnings.append(f"1-5% FILING DISAGREE on {row['id']} ({row['label']}): draft={row['value']}, filing={row['filing_value']} (gap={gap*100:.2f}%)")
 
     missing = []
-    for line_no, token, raw_v, scaled_v in extract_draft_numbers(draft):
-        matched = False
-        for lv in vals:
-            for cand in (raw_v, scaled_v, raw_v / 100.0):
-                if rel_gap(cand, lv) <= 0.01 or abs(cand - lv) <= 0.05:
-                    matched = True
-                    break
-            if matched: break
-        if not matched:
-            missing.append(f"Line {line_no}: '{token}' not found in ledger")
+    for line_no, token, v, rate, scale, slack, bare in extract_draft_numbers(draft):
+        def agrees(value, lv_rate, lv_scale, has_unit):
+            near = lambda a, b, room: rel_gap(a, b) <= 0.01 or abs(a - b) <= room + 1e-12
+            if bare and near(v, value, slack): return True
+            if has_unit and rate != lv_rate and (lv_rate or lv_scale != 1.0): return False   # 10.1% is not 10.1 billion
+            return near(v * scale, value * lv_scale, slack * scale)
+        if not any(agrees(*lv) for lv in vals):
+            missing.append(f"Line {line_no}: '{token}' not found in ledger in that unit")
 
     if critical:
         print("CRITICAL (>5% OR RECOMPUTATION FAILURE):")

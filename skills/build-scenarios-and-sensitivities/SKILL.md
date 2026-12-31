@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.8+ with optional openpyxl (pip install openpyxl). Optional LibreOffice for recalculation.
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "1.0.0"
+  version: "1.0.1"
   date: "2026-12-31"
 ---
 
@@ -18,6 +18,8 @@ Generate a `BASELINE_STANDARD` v1.0 scenario and sensitivity workbook (`scenario
 ```bash
 python3 scripts/scenarios_xlsx.py --out scenarios-and-sensitivities.xlsx
 ```
+
+**The generator takes no company data.** The workbook holds invented sample figures, labeled as such on every tab, until you replace them.
 
 Every scenario output is labeled `[forecast]` and emits a sidecar `.manifest.json`. Audit with `audit-a-model` before delivery.
 

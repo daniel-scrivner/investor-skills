@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.1.1] - 2026-12-31
+
+### Fixed
+- **`check-the-work` 2.1.1:** `figures.py` read the figure ledger as a source, so an invented figure that stood in `ledger.json` was reported as found. It now leaves out a ledger and the `.manifest.json` of a model, and says so. If you kept a ledger beside your sources, run the look-up again.
+- **`check-the-work` 2.1.1:** `ledger.py` passed a figure in the wrong unit, such as billions against a row in millions. It now compares the value times `unit`. A row with no `unit` is read as the full amount, and a rate as a fraction. The skill now says that the ledger check does not open the filings.
+- **`check-the-work` 2.1.1:** the warnings that version 2 dropped are back, among them "A piece with no sources is not wrong. It is unchecked."
+- **`model-from-filings` 2.0.1:** run without your own figures, `historicals_xlsx.py` wrote invented ones labeled as SEC filing data. It now needs `--fixture`, or `--sample` for the layout. The skill shows the shape of the file it reads and no longer says that `company-first-look --json` can be passed in.
+- **Sample figures in seven more generators and nine templates:** every tab now says "Invented sample data", and no row names a filing. The SOTP sample named Costco and its 10-K beside made-up segments. Changed: `build-scenarios-and-sensitivities`, `build-five-year-forecast`, `build-returns-model`, `build-earnings-model`, `build-valuation-comps`, `build-portfolio-tracker` (1.0.1 each) and `extract-company-segments` 1.1.1. `model-to-memo` 1.0.1 no longer calls such rows cited filing data.
+- **`reverse-dcf` 2.0.1 and `model-from-filings` 2.0.1** run when installed alone. Each used a script in the folder of another skill, and now has its own copy.
+- **`reverse-dcf` 2.0.1 and `build-three-statement-model` 2.0.1:** with no contact from you they sent a placeholder address to the SEC. They now stop and ask for yours. They also start on Python 3.8 and 3.9, and finish without LibreOffice, as the skills say. Open the workbook in Excel or LibreOffice to calculate it.
+- **`annual-five-year-sector-model` 1.0.1:** the link to the template is a web address, because the file is not in the skill.
+- **`factor-exposure-and-return-decomposition` 1.0.1 and `us-macro-regime-brief` 1.0.1** name the services that they contact. The first did not name Yahoo Finance, and the second named FRED, which it does not use.
+
 ## [3.1.0] - 2026-12-31
 
 ### Added

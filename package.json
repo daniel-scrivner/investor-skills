@@ -1,6 +1,6 @@
 {
   "name": "investor-skills",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "description": "41 open-source Agent Skills for public-equity investors: SEC EDGAR filings, international issuers, macro, factors, screening, notebooks, portfolio analysis, 10 BASELINE_STANDARD Excel models, Bloomberg-grade editing, and fact-checking.",
   "keywords": [
     "agent-skills",

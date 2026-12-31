@@ -1,6 +1,6 @@
 {
   "name": "investor-skills",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "homepage": "https://www.danielscrivner.com/skills/",
   "repository": "https://github.com/daniel-scrivner/investor-skills",
   "packs": {
@@ -118,7 +118,7 @@
     },
     {
       "name": "extract-company-segments",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "layer": "workflow",
       "packs": [
         "filings-and-data"
@@ -198,7 +198,7 @@
     },
     {
       "name": "reverse-dcf",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "layer": "model",
       "packs": [
         "reference",
@@ -209,7 +209,7 @@
     },
     {
       "name": "build-valuation-comps",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "layer": "model",
       "packs": [
         "reference",
@@ -260,7 +260,7 @@
     },
     {
       "name": "model-from-filings",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "layer": "model",
       "packs": [
         "models"
@@ -270,7 +270,7 @@
     },
     {
       "name": "build-three-statement-model",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "layer": "model",
       "packs": [
         "models"
@@ -301,7 +301,7 @@
     },
     {
       "name": "check-the-work",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "layer": "gate",
       "packs": [
         "core",
@@ -333,7 +333,7 @@
     },
     {
       "name": "factor-exposure-and-return-decomposition",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "layer": "data",
       "packs": [
         "filings-and-data"
@@ -343,7 +343,7 @@
     },
     {
       "name": "us-macro-regime-brief",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "layer": "data",
       "packs": [
         "filings-and-data"
@@ -413,7 +413,7 @@
     },
     {
       "name": "build-scenarios-and-sensitivities",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "layer": "model",
       "packs": [
         "models"
@@ -423,7 +423,7 @@
     },
     {
       "name": "build-returns-model",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "layer": "model",
       "packs": [
         "models"
@@ -433,7 +433,7 @@
     },
     {
       "name": "build-earnings-model",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "layer": "model",
       "packs": [
         "models"
@@ -443,7 +443,7 @@
     },
     {
       "name": "build-five-year-forecast",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "layer": "model",
       "packs": [
         "models"
@@ -453,7 +453,7 @@
     },
     {
       "name": "build-portfolio-tracker",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "layer": "model",
       "packs": [
         "models"
@@ -463,7 +463,7 @@
     },
     {
       "name": "model-to-memo",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "layer": "model",
       "packs": [
         "models"
@@ -473,7 +473,7 @@
     },
     {
       "name": "annual-five-year-sector-model",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "layer": "model",
       "packs": [
         "models"

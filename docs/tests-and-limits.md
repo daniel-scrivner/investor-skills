@@ -1,5 +1,11 @@
 # Test results and limits
 
+## v3.1.1 (repairs, 41 skills, December 31, 2026)
+
+- **New tests (`tests/v311.test.mjs`):** 10, one or more for each repair in the [changelog](../CHANGELOG.md). All 10 failed on 3.1.0 and pass on 3.1.1. The whole suite is 54 tests, and all pass.
+- **No live requests:** the programs that read SEC data ran on made-up company facts in the SEC's format. Yahoo Finance and the macro services were not called.
+- **Templates:** only labels changed in the nine sample workbooks. The calculated values are those of 3.1.0, and the workbooks were not calculated again.
+
 ## v3.1.0 (annual-five-year-sector-model, 41 skills, December 31, 2026)
 
 - Added `annual-five-year-sector-model` and `templates/models/five-year-sector-model.xlsx` (+ manifest), LibreOffice-recalculated with `ALL_CHECKS_PASS = TRUE` (9 of 9) and `audit_model.py` PASS (0 critical, 0 warnings).

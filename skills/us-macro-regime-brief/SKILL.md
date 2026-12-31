@@ -2,18 +2,18 @@
 name: us-macro-regime-brief
 description: Use when building a US macro regime brief from free official FRED/Treasury/BLS series — yield curve, real rates, inflation (CPI/PCE), labor market, credit spreads, and GDP growth. Not for single-stock filings.
 license: MIT
-compatibility: Python 3.8+ (standard library only). Requires network access to fred.stlouisfed.org (CSV endpoints, zero API key required).
+compatibility: Python 3.8+ (standard library only). Requires network access to api.bls.gov, markets.newyorkfed.org, home.treasury.gov and api.worldbank.org (no API key).
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "1.0.0"
+  version: "1.0.1"
   date: "2026-12-31"
 ---
 
 # US Macro Regime Brief
 
-Pull official US macroeconomic time series directly from free FRED CSV endpoints (no API key required) to classify the current growth, inflation, rates, and credit regime.
+Pull official US macroeconomic time series directly from the free public services of the BLS (`api.bls.gov`), the New York Fed (`markets.newyorkfed.org`), the US Treasury (`home.treasury.gov`) and the World Bank (`api.worldbank.org`), with no API key, to classify the current growth, inflation, rates, and credit regime.
 
-## Step 1: Pull Live FRED Series
+## Step 1: Pull Live Series
 
 ```bash
 python3 scripts/macro_regime.py

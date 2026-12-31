@@ -35,7 +35,10 @@ def render(xlsx_path):
         print(f"| {name} | {ref} | {val} |")
     if "Sources" in wb.sheetnames:
         n_src = max(0, wb["Sources"].max_row - 4)
-        print(f"\n## Primary Sources Ledger [reported]\n- {n_src} cited primary-filing input rows recorded on the Sources tab.")
+        if any(isinstance(c, str) and c.startswith(("Invented sample data", "EXAMPLE")) for r in wb["Sources"].iter_rows(values_only=True) for c in r):
+            print(f"\n## Sources Ledger\n- **Invented sample data.** Some or all of the {n_src} input rows on the Sources tab are still sample figures from the template, not from any filing.")
+        else:
+            print(f"\n## Primary Sources Ledger [reported]\n- {n_src} cited primary-filing input rows recorded on the Sources tab.")
     print("\n## What We Could Not Verify")
     print("- Forecast assumptions reflect user/template scenarios ([forecast]), not guaranteed outcomes.")
     print("- Run audit-a-model and check-the-work before external distribution. Not investment advice.")

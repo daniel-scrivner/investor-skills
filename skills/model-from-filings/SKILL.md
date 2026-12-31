@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.8+ with optional openpyxl (pip install openpyxl). Optional LibreOffice for formula recalculation.
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "2.0.0"
+  version: "2.0.1"
   date: "2026-12-31"
 ---
 
@@ -15,19 +15,33 @@ Build a clean, auditable five-year GAAP historicals Excel workbook (`historicals
 
 ## Step 1: Extract Filing Inputs & Generate Workbook
 
-Pull five years of GAAP actuals using `company-first-look` (with `--json`) or supply a verified JSON fixture, then run:
+Take five years of GAAP actuals from the filings and write them to a JSON file in this shape, in millions, with one value for each period in every row. The figures here only show the shape. The output of `company-first-look --json` has another shape and cannot be passed in as it is: copy the figures over, and look up in the filing the ones it does not give, such as operating expenses.
+
+```json
+{
+  "company": "Example Co", "ticker": "EXMP", "currency": "USD",
+  "source": "Form 10-K, accession number and address",
+  "periods": ["FY2025A", "FY2026A"],
+  "rows": {
+    "Revenue": [100, 110], "Cost of Revenue": [60, 65], "Operating Expenses": [20, 22], "Net Income": [15, 17],
+    "Operating Cash Flow": [18, 20], "Capital Expenditures": [5, 6], "Cash & Equivalents": [10, 12],
+    "Total Debt": [8, 7], "Shareholders Equity": [50, 60]
+  },
+  "tags": { "Revenue": "us-gaap:Revenues", "Net Income": "us-gaap:NetIncomeLoss" }
+}
+```
 
 ```bash
-python3 scripts/historicals_xlsx.py --out historicals-from-filings.xlsx
-# Or with your company's JSON fixture:
-python3 scripts/historicals_xlsx.py --fixture company-facts.json --out company-historicals.xlsx
+python3 scripts/historicals_xlsx.py --fixture company-facts.json --out historicals-from-filings.xlsx
 ```
+
+Without `--fixture` the program stops. To see the layout only, pass `--sample`: that workbook holds invented sample figures and says so on every tab.
 
 ## Step 2: Recalculate & Audit
 
 ```bash
 libreoffice --headless --convert-to xlsx --outdir /tmp historicals-from-filings.xlsx
-python3 ../audit-a-model/scripts/audit_model.py /tmp/historicals-from-filings.xlsx
+python3 scripts/audit_model.py /tmp/historicals-from-filings.xlsx
 ```
 
 ## Workbook Architecture
@@ -63,4 +77,4 @@ Follow `model-formatting-standard` (FAST + Wall Street visual standard):
 <!-- /partial -->
 
 
-**Template Gate:** Running without `--fixture` generates demonstration sample financials only. Replace every sample input and source entry with verified primary-filing data (and insert a `Drivers` tab after `Sources` when expanding to a forecast) before analysis or delivery.
+**Template Gate:** `--sample` generates invented sample financials only. Replace every sample input and source entry with verified primary-filing data (and insert a `Drivers` tab after `Sources` when expanding to a forecast) before analysis or delivery.

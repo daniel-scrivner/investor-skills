@@ -2,10 +2,10 @@
 name: factor-exposure-and-return-decomposition
 description: Use when decomposing a stock or portfolio's return into Fama-French factors (market, size, value, profitability, investment, momentum), alpha, beta, Sharpe, and drawdowns. Not for fundamental DCF valuation.
 license: MIT
-compatibility: Python 3.8+ (standard library only). Fetches public Ken French factor data and user-supplied or public price series.
+compatibility: Python 3.8+ (standard library only). Requires network access to mba.tuck.dartmouth.edu (Ken French factor data) and query1.finance.yahoo.com (Yahoo Finance daily prices).
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "1.0.0"
+  version: "1.0.1"
   date: "2026-12-31"
 ---
 
@@ -18,6 +18,8 @@ Run time-series Fama-French factor regressions (FF3 / FF5 + Momentum) on a publi
 ```bash
 python3 scripts/factor_decomp.py COST --days 1260
 ```
+
+The script sends the ticker to Yahoo Finance (`query1.finance.yahoo.com`) for five years of daily prices, and downloads the factor returns from the Ken French library (`mba.tuck.dartmouth.edu`).
 
 ## Key Method & Limits
 

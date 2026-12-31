@@ -33,6 +33,9 @@ if openpyxl is not None:
     FMT_MULT = '0.0"x"'
     FMT_PS = '$#,##0.00;($#,##0.00);"-"'
 
+SAMPLE = "Invented sample data"
+NO_SOURCE = (SAMPLE, "n/a", "Replace with your own input and its source")
+
 def add_banner(ws, title, subtitle, ncols=7):
     ws.views.sheetView[0].showGridLines = True
     for c in range(1, ncols + 1):
@@ -85,7 +88,7 @@ def finalize(wb, out_path, manifest_extra):
 
 SAMPLE_DATA = {
     "company": "Sample Industrial Corp (Template)", "ticker": "SAMPLE", "currency": "USD",
-    "source": "SEC Form 10-K XBRL template", "periods": ["FY2022A", "FY2023A", "FY2024A", "FY2025A", "FY2026A"],
+    "source": SAMPLE, "periods": ["FY2022A", "FY2023A", "FY2024A", "FY2025A", "FY2026A"],
     "rows": {
         "Revenue": [10000.0, 11200.0, 12544.0, 13924.0, 15456.0],
         "Cost of Revenue": [5800.0, 6440.0, 7150.0, 7867.0, 8655.0],
@@ -110,10 +113,10 @@ SAMPLE_DATA = {
 def build_workbook(data, out_path):
     if openpyxl is None: raise SystemExit("openpyxl is required: pip install openpyxl")
     wb = openpyxl.Workbook()
-    periods = data["periods"]
-    src_rows = [(k, periods[-1], v[-1], data["tags"].get(k, "XBRL"), dt.date.today().isoformat(), data["source"]) for k, v in data["rows"].items()]
+    periods, sample = data["periods"], data is SAMPLE_DATA
+    src_rows = [(k, periods[-1], v[-1], *NO_SOURCE) if sample else (k, periods[-1], v[-1], data["tags"].get(k, "XBRL"), dt.date.today().isoformat(), data["source"]) for k, v in data["rows"].items()]
     add_cover_and_sources(wb, f"{data['company']} ({data['ticker']}) — 5-Year GAAP Historicals",
-                          "Auditable 5-year historicals extracted from primary SEC filings with XBRL tag provenance.", data["ticker"], src_rows)
+                          "Layout sample for a 5-year GAAP historicals workbook." if sample else "Auditable 5-year historicals extracted from primary SEC filings with XBRL tag provenance.", data["ticker"], src_rows)
 
     ws = wb.create_sheet("Historicals")
     add_banner(ws, f"{data['company']} ({data['ticker']}) — 5-Year Historicals", f"Units: {data.get('currency','USD')} millions (except %) | Blue = Reported Input, Black = Formula", 2 + len(periods))
@@ -170,11 +173,16 @@ def build_workbook(data, out_path):
     ws_chk.cell(6, 1, "Positive Revenue All Periods").font = F_LBL; ws_chk.cell(6, 3, f"=MIN(Historicals!C{row_idx['Revenue']}:{last_col}{row_idx['Revenue']})>0").font = F_FM_B
     ws_chk.cell(7, 1, "Positive Equity All Periods").font = F_LBL; ws_chk.cell(7, 3, f"=MIN(Historicals!C{row_idx['Shareholders Equity']}:{last_col}{row_idx['Shareholders Equity']})>0").font = F_FM_B
     ws_chk.column_dimensions["A"].width = 36; ws_chk.column_dimensions["C"].width = 16
+    if sample:
+        wb["Sources"]["A2"] = "Replace every row with your own input and the filing or source it comes from."
+        for ws in wb: ws["A2"] = f"{SAMPLE}: replace every input before use | {ws['A2'].value}"
     finalize(wb, out_path, {"template": "historicals-from-filings", "ticker": data["ticker"]})
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description="Build 5-year historicals Excel workbook (BASELINE_STANDARD v1.0)")
     p.add_argument("--out", default="historicals-from-filings.xlsx")
-    p.add_argument("--fixture", help="Optional JSON fixture path")
+    given = p.add_mutually_exclusive_group(required=True)
+    given.add_argument("--fixture", help="JSON file with the company's figures, in the shape that SKILL.md shows")
+    given.add_argument("--sample", action="store_true", help="Write the layout with invented sample data, labeled as such")
     args = p.parse_args()
     build_workbook(json.load(open(args.fixture)) if args.fixture else SAMPLE_DATA, args.out)

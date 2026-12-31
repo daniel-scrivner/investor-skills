@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """build_dcf_rdcf.py: Zero-key SEC XBRL -> FAST-compliant DCF + Reverse DCF Model (.xlsx)."""
+from __future__ import annotations
 import sys
 sys.dont_write_bytecode = True
 import argparse, datetime as dt, json, shutil, subprocess, sys, tempfile
@@ -13,7 +14,7 @@ except ImportError:
     openpyxl = None
 
 import os
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "build-three-statement-model" / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import three_statement_xlsx as _ts
 if openpyxl is not None:
     from three_statement_xlsx import (
@@ -326,11 +327,12 @@ def build_dcf(ticker: str, share_price: float, price_date: str, out_path: Path, 
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(out_path)
-    tmp = Path(tempfile.mkdtemp(prefix="lo_dcf_"))
-    subprocess.run(["soffice", "--headless", "--convert-to", "xlsx", "--outdir", str(tmp), str(out_path)],
-                   check=True, capture_output=True, timeout=60)
-    shutil.copy2(tmp / out_path.name, out_path)
-    shutil.rmtree(tmp, ignore_errors=True)
+    if shutil.which("soffice"):
+        tmp = Path(tempfile.mkdtemp(prefix="lo_dcf_"))
+        subprocess.run(["soffice", "--headless", "--convert-to", "xlsx", "--outdir", str(tmp), str(out_path)],
+                       check=True, capture_output=True, timeout=60)
+        shutil.copy2(tmp / out_path.name, out_path)
+        shutil.rmtree(tmp, ignore_errors=True)
 
     wb_v = openpyxl.load_workbook(out_path, data_only=True)
     manifest = {

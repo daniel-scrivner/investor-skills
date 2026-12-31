@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """build_3stmt.py: Prototype zero-key SEC XBRL -> FAST-compliant 3-Statement Model (.xlsx)."""
+from __future__ import annotations
 import argparse, datetime as dt, json, shutil, subprocess, tempfile, time, urllib.request
 from pathlib import Path
 try:
@@ -12,7 +13,7 @@ except ImportError:
     openpyxl = None
 
 import os
-UA = os.environ.get("SEC_USER_AGENT", "InvestorSkills/3.0 contact@example.com")
+UA = os.environ.get("SEC_USER_AGENT", "")
 
 if openpyxl is not None:
     FONT_NAME = "Arial"
@@ -74,6 +75,8 @@ if openpyxl is not None:
 
 
 def sec_get(url: str) -> dict:
+    if "@" not in UA:
+        raise SystemExit("Provide --user-agent 'Name you@example.com' or set SEC_USER_AGENT.")
     time.sleep(0.15)
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "identity"})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -477,11 +480,12 @@ def build_workbook(ticker: str, out_path: Path, cache_dir: Path | None = None):
     out_path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(out_path)
 
-    tmp = Path(tempfile.mkdtemp(prefix="lo_3s_"))
-    subprocess.run(["soffice", "--headless", "--convert-to", "xlsx", "--outdir", str(tmp), str(out_path)],
-                   check=True, capture_output=True, timeout=60)
-    shutil.copy2(tmp / out_path.name, out_path)
-    shutil.rmtree(tmp, ignore_errors=True)
+    if shutil.which("soffice"):
+        tmp = Path(tempfile.mkdtemp(prefix="lo_3s_"))
+        subprocess.run(["soffice", "--headless", "--convert-to", "xlsx", "--outdir", str(tmp), str(out_path)],
+                       check=True, capture_output=True, timeout=60)
+        shutil.copy2(tmp / out_path.name, out_path)
+        shutil.rmtree(tmp, ignore_errors=True)
 
     wb_v = openpyxl.load_workbook(out_path, data_only=True)
     manifest = {
