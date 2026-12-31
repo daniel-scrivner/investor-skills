@@ -138,3 +138,72 @@ test('a skill that reaches a data service other than the SEC names it in SKILL.m
     assert.doesNotMatch(text('skills', skill, 'SKILL.md'), /fred\.stlouisfed\.org/);
   }
 });
+
+test('figures.py: a ledger is left out whatever its type, by its name or by its tag_or_series column', () => {
+  const dir = fresh(), put = (f, t) => fs.writeFileSync(path.join(dir, f), t); put('draft.md', 'Revenue was $987.6 billion.\n'); put('source.txt', 'Revenue was $120.0 billion.\n');
+  const run = () => program('python3', [at('skills/check-the-work/scripts/figures.py'), 'draft.md', '.'], dir);
+  for (const [f, t] of [['LedgerV2.json', '[987600000000]'], ['ledger.csv', 'id,value\nx,987600000000\n'], ['figure_ledger.md', '| x | $987.6 billion |\n'], ['Q3 Ledger.txt', '$987.6 billion\n'], ['ledger-v2.json', '[{"value": 987600000000}]'], ['FigureLedger.json', '[987600000000]'],
+    ['rows.csv', 'id,value,tag_or_series\nx,987600000000,Revenues\n'], ['rows.md', '| value | tag_or_series |\n|---|---|\n| $987.6 billion | Revenues |\n'], ['rows.txt', 'tag_or_series: Revenues, $987.6 billion\n']]) {
+    put(f, t); const r = run(); assert.equal(r.code, 0, r.err); assert.match(r.out, /0 have a match in the sources, 1 do not/, f); assert.ok(r.out.split('\n').some((l) => l.startsWith('NOT A SOURCE') && l.includes(f)), f); fs.rmSync(path.join(dir, f));
+  }
+  put('pledgers.txt', 'Revenue was $987.6 billion.\n'); assert.match(run().out, /1 have a match in the sources, 0 do not/);   // "ledger" has to be a word
+});
+
+// A draft and the rows of a ledger, through ledger.py.
+const against = (draft, ...rows) => {
+  const dir = fresh(); fs.writeFileSync(path.join(dir, 'draft.md'), draft + '\n'); fs.writeFileSync(path.join(dir, 'ledger.json'), JSON.stringify({ figures: rows }));
+  return program('python3', [at('skills/check-the-work/scripts/ledger.py'), 'draft.md', 'ledger.json'], dir);
+};
+test('ledger.py: a table figure takes its scale from the row label or the column heading', () => {
+  const table = (head, cells) => `| ${head.join(' | ')} |\n|${head.map(() => '---|').join('')}\n| ${cells.join(' | ')} |`;
+  for (const [draft, value, unit, why] of [
+    ['| Revenue ($ billions) | 987.6 |', 987.6, 'million'], ['| Revenue | $987.6 |', 987.6, 'million', /no unit/], ['| Revenue | 987.6 |', 987.6, 'USD millions', /no unit/],
+    [table(['Metric', 'FY2026 ($B)'], ['Revenue', '987.6']), 987.6, 'million'], [table(['Metric ($M)', 'FY2026'], ['Margin (%)', '987.6']), 987.6, 'million'], [table(['Metric', 'Result'], ['Margin', '10.1']), 10.1, '%', /no unit/],
+    [table(['Metric', 'YoY %'], ['Revenue ($M)', '10.1']), 10.1, 'million'],
+  ]) { const r = against(draft, row('x', value, unit)); assert.equal(r.code, 1, `${draft} against ${value} ${unit}`); if (why) assert.match(r.out, why); }
+  for (const [draft, value, unit] of [
+    ['| Revenue ($ billions) | 987.6 |', 987.6, 'USD bn'], ['| Revenue, in millions | 297,200 |', 297200, 'million'], [table(['Metric', 'Result ($M)'], ['Revenue', '$297,200']), 297.2, 'USD billion'], [table(['Metric ($M unless noted)', 'Result'], ['Revenue', '297,200.0']), 297200, 'million'],
+    [table(['Metric ($M)', 'Result'], ['Diluted EPS ($)', '4.64']), 4.64, 'USD per share'], [table(['Metric', 'YoY %'], ['Revenue ($M)', '10.1']), 10.1, '%'], [table(['Metric', 'Result'], ['Margin (%)', '10.1']), 0.101, 'ratio'],
+    [table(['Metric', 'Result'], ['Revenue', '$987.6 million']), 987.6, 'million'], ['Metric | Result ($M)\n---|---\nRevenue | 297,200', 297200, 'million'], ['| Diluted EPS | $4.64 |', 4.64, 'USD per share'], ['| Diluted shares (M) | 444.8 |', 444.8, 'million shares'], [table(['Growth %', 'Revenue ($M)'], ['FY2026', '987.6']), 987.6, 'million'],
+  ]) { const r = against(draft, row('x', value, unit)); assert.equal(r.code, 0, `${draft} against ${value} ${unit}: ${r.out}`); }
+});
+test('ledger.py: the short forms of a scale are read, an unknown unit is named, and a rate is not money', () => {
+  for (const [draft, value, unit] of [
+    ['$987.6 million', 987.6, 'USD mm'], ['$987.6 million', 987.6, '$MM'], ['987.6 million', 987.6, 'CHFm'], ['$987.6MM', 987.6, 'USD millions'], ['$987.6bln', 987.6, 'USD bn'], ['a $987.6-billion year', 987.6, 'USD billion'], ['$987.6 mil', 987.6, 'USD mil'],
+    ['CHF987.6 million', 987.6, 'CHF millions'], ['€987.6 million', 987.6, 'EURm'], ['$987.6 million', 987600, "USD '000"], ['444.8 million shares', 444.8, 'million shares'], ['50 basis points', 50, 'bps'], ['914 stores', 914, 'count'], ['$61.20', 61.2, 'USD/b'], ['12.5%', 12.5, '% of revenue'], ['12.5%', 12.5, '% YoY'],
+  ]) { const r = against(draft + '.', row('x', value, unit)); assert.equal(r.code, 0, `${draft} against ${value} ${unit}: ${r.out}`); }
+  for (const [draft, value, unit] of [
+    ['$987.6', 987.6, 'USD mm'], ['$987.6bln', 987.6, 'USD'], ['a $987.6-billion year', 987.6, 'USD'], ['$987.6MM', 987.6, 'USD'], ['$987.6 mil', 987.6, 'USD'], ['CHF987.6 million', 987.6, 'CHF'], ['25%', 0.25, 'USD per share'], ['25%', 0.25, 'x'], ['€987.6 million', 987.6, 'USD millions'], ['$2,000', 987.6, 'USD'], ['USD$987.6', 5, 'USD'],
+  ]) assert.equal(against(draft + '.', row('x', value, unit)).code, 1, `${draft} against ${value} ${unit}`);
+  for (const unit of ['USD zillions', 'USD crore']) { const r = against('$987.6.', row('x', 987.6, unit)); assert.equal(r.code, 1); assert.match(r.out, new RegExp(`unit '${unit}' is not known`)); }
+  assert.match(against('$987.6zn.', row('x', 987.6, 'USD')).out, /'zn' is not a known unit/);
+});
+
+test('model-from-filings: a workbook from your own figures claims no tag, date or filing that you did not give', { skip: !openpyxl }, () => {
+  const dir = fresh(), shape = JSON.parse(text('skills/model-from-filings/SKILL.md').match(/```json\n([\s\S]*?)```/)[1]);
+  const make = (data) => { fs.writeFileSync(path.join(dir, 'f.json'), JSON.stringify(data)); const r = program('python3', [at('skills/model-from-filings/scripts/historicals_xlsx.py'), '--fixture', 'f.json', '--out', 'o.xlsx'], dir); assert.equal(r.code, 0, r.err); return cells(path.join(dir, 'o.xlsx')); };
+  const { tags, source, date, ...bare } = shape, out = make(bare), n = Object.keys(shape.rows).length;
+  assert.equal(out.match(/^Sources\|D\d+\|no tag given$/gm)?.length, n); assert.equal(out.match(/^Historicals\|B\d+\|no tag given$/gm)?.length, n); assert.equal(out.match(/^Sources\|F\d+\|no source given$/gm)?.length, n);
+  assert.doesNotMatch(out, /^Sources\|E(?!4\|)/m); assert.doesNotMatch(out, /XBRL tag provenance|primary SEC filings|traced to its filing|\|XBRL$|Reported Input/m);
+  const full = make({ ...shape, date: '2026-10-07' }); assert.match(full, /^Sources\|E5\|2026-10-07$/m); assert.match(full, /^Sources\|D5\|us-gaap:Revenues$/m);
+  const memo = () => program('python3', [at('skills/model-to-memo/scripts/model_to_memo.py'), 'o.xlsx'], dir).out; make(bare); assert.doesNotMatch(memo(), /cited primary-filing/);
+});
+
+test('us-macro-regime-brief is described everywhere by what its program fetches', () => {
+  const never = /\bFRED\b|stlouisfed|\bPCE\b|\bOAS\b|high.yield|credit spread|jobless|\bTIPS\b|industrial production|real (yield|rate)s?\b|DGS10|T10Y2Y/i, name = 'us-macro-regime-brief';
+  const said = [text('skills', name, 'agents/openai.yaml'), JSON.stringify(JSON.parse(text('skills.json')).skills.find((s) => s.name === name)), JSON.stringify(JSON.parse(text('skills.sh.json')).skills.find((s) => s.name === name)), text('llms.txt').split('\n').find((l) => l.includes(name)),
+    text('skills/investor-research-router/SKILL.md').match(/`us-macro-regime-brief` \([^)]*\)/)[0], JSON.stringify(JSON.parse(text('evals/routing.json')).filter?.((c) => c.expected === name) ?? ''), text('scripts/eval-routing.mjs').split('\n').find((l) => l.includes(name))];
+  const md = text('skills', name, 'SKILL.md'), [body, gap] = [md.replace(/^\*\*Not fetched:\*\*.*$/m, ''), md.match(/^\*\*Not fetched:\*\*.*$/m)]; assert.ok(gap); said.push(body);
+  for (const s of said) assert.doesNotMatch(s, never);
+  const py = text('skills', name, 'scripts/macro_regime.py'), ids = [...py.matchAll(/add_bls\("([^"]+)"|"id": "([^"]+)"/g)].map((m) => m[1] || m[2]); assert.equal(ids.length, 10); for (const id of ids) assert.ok(body.includes('`' + id + '`'), id);
+});
+
+test('reverse-dcf and build-three-statement-model: an assumption that stands in for missing data says so', { skip: !openpyxl }, () => {
+  const spoil = (home, change) => { facts(home); const f = path.join(home, 'TEST_companyfacts.json'), j = JSON.parse(fs.readFileSync(f, 'utf8')); change(j.facts['us-gaap']); fs.writeFileSync(f, JSON.stringify(j)); };
+  const make = ([skill, script, ...more], change) => { const home = fresh(); spoil(home, change); const r = program('python3', [at('skills', skill, 'scripts', script), 'TEST', ...more, '--cache-dir', home, '-o', 'o.xlsx'], home); assert.equal(r.code, 0, r.err); return cells(path.join(home, 'o.xlsx')).split('\n').filter((l) => /^(Drivers|ReverseDCF)\|/.test(l)).join('\n'); };
+  const lossy = (g) => { g.NetCashProvidedByUsedInOperatingActivities.units.USD[0].val = 1; };
+  assert.match(make(live[0], () => {}), /historical XBRL FCF CAGR/); const dcf = make(live[0], lossy); assert.match(dcf, /Drivers\|F7\|Default assumption/); assert.doesNotMatch(dcf, /Anchored|Reported XBRL FCF CAGR/);
+  const full = make(live[1], () => {}); assert.doesNotMatch(full, /Default assumption/);
+  const thin = make(live[1], (g) => { for (const k of ['CostOfRevenue', 'DepreciationDepletionAndAmortization', 'PaymentsToAcquirePropertyPlantAndEquipment', 'IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest', 'LongTermDebtNoncurrent', 'LongTermDebtCurrent', 'NetIncomeLoss']) delete g[k]; });
+  assert.ok(thin.match(/Default assumption/g)?.length >= 6, thin);
+});

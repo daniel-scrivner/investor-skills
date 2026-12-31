@@ -10,17 +10,26 @@ Checks:
    - > 1% and <= 5% gap: DISAGREE (show both)
    - > 5% gap: CRITICAL (>5% flag at top)
 3. Every numeric figure printed in draft.md is checked against the ledger: value times "unit" (million, USD billions, $M, %).
-   No unit means the value is in full, and a rate is a fraction (0.101 for 10.1%). In a row of a Markdown table a figure
-   with no unit of its own may also match the value as the ledger writes it, because the heading holds the unit.
+   No unit means the value is in full, and a rate is a fraction (0.101 for 10.1%). An unknown unit is an error.
+   A figure in a Markdown table with no unit of its own takes it from the row label or the column heading. With none
+   there, it is read as the full amount, and the message says so when that fails.
 4. Exits 0 on pass (no critical/missing/schema errors), 1 on failure. Never modifies files.
 """
 import ast, json, operator, re, sys
 
 REQUIRED = ("id", "label", "value", "source", "tag_or_series", "period", "url")
-UNIT = {"thousand": 1e3, "k": 1e3, "million": 1e6, "mn": 1e6, "m": 1e6, "billion": 1e9, "bn": 1e9, "b": 1e9, "trillion": 1e12, "tn": 1e12, "t": 1e12}
-PCT = r"%|percent\b|per cent\b|percentage points?\b|pct\b"
-SCALE = re.compile(r"(?<![a-z/])(?:usd|eur|gbp|jpy|sek)?(thousand|million|billion|trillion|mn|bn|tn|k|m|b|t)s?(?![a-z])", re.I)
-NUM = re.compile(r"(?<![\w.,/-])(?:[$€£])?\s?(?P<neg>[-−])?\s?(?P<n>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?:\s?(?P<u>thousand|million|billion|trillion|mn|bn|tn|[kKmMbBtT])\b)?\s?(?P<pct>" + PCT + r")?", re.I)
+SCALES = {1e3: "k thousand thousands", 1e6: "m mm mn mil mln million millions", 1e9: "b bn bln bil billion billions", 1e12: "t tn tln trn trillion trillions"}
+UNIT = {w: n for n, words in SCALES.items() for w in words.split()}
+CODES = "usd eur gbp jpy chf cny rmb hkd sgd aud cad nzd sek nok dkk inr krw twd brl mxn zar ils pln huf czk thb idr myr php sar aed".split()
+MONEY = {**{c: c for c in CODES}, "$": "$", "€": "eur", "£": "gbp", "¥": "¥", "dollar": "$", "dollars": "$", "euro": "eur", "euros": "eur", "pounds": "gbp", "sterling": "gbp", "yen": "jpy", "yuan": "cny"}
+DOLLARS = ("usd", "cad", "aud", "nzd", "hkd", "sgd", "twd", "brl", "mxn")
+RATES = {"%": 0.01, "percent": 0.01, "percentage": 0.01, "pct": 0.01, "pp": 0.01, "ppt": 0.01, "ppts": 0.01, "bp": 1e-4, "bps": 1e-4}
+COUNTS = set("count number shares share x times multiple turns points point index days weeks months quarters years hours employees people customers members subscribers users units stores warehouses locations filings holders barrels tons tonnes".split())
+FILLER = set("in us of and reported diluted basic common".split())
+PCT = r"%|percent\b|per cent\b|percentage[ -]points?\b|pct\b|ppts?\b|pp\b|basis[ -]points?\b|bps?\b"
+CUR = r"(?:[A-Z]{1,2}\$|[$€£¥]|\b(?-i:" + "|".join(CODES).upper() + r")\s?)"
+WORDS = "|".join(sorted((w for w in UNIT if len(w) > 1), key=len, reverse=True))
+NUM = re.compile(r"(?<![\w.,/-])(?P<cur>" + CUR + r")?\s?(?P<neg>[-−])?\s?(?P<n>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?:[\s-]?(?P<u>" + WORDS + r")\b|\s?(?P<u1>[kmbt])\b)?(?:[\s-]?(?P<pct>" + PCT + r"))?(?P<odd>[a-z]+)?", re.I)
 
 OPS = {
     ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
@@ -47,29 +56,77 @@ def rel_gap(a, b):
     denom = abs(b) if abs(b) > 1e-12 else (abs(a) if abs(a) > 1e-12 else 1.0)
     return abs(a - b) / denom
 
-def unit_of(unit):
-    """What the unit of a ledger row stands for: (is it a rate, what to multiply the value by)."""
-    if re.search(PCT, unit, re.I): return True, 0.01
-    m = SCALE.search(unit)
-    return False, UNIT[m.group(1).lower()] if m else 1.0
+def unit_of(text, label=False):
+    """What a unit stands for: kind (rate, money, count, fraction or scale), what to multiply by, currency, and the words not known.
+    A label is a row label or column heading: words that are not units are passed over, and a lone letter counts only beside a currency or as a capital in brackets."""
+    s = re.sub(r"\bper\s?cent\b", "percent", re.sub(r"basis[ -]points?", "bps", text, flags=re.I), flags=re.I)
+    s = re.sub(r"'?\b000'?s?\b", " thousand ", s)
+    s = re.sub(r"(?:/|\bper\b).*", " count ", s, flags=re.I) if not label else re.sub(r"/\s?\w+|\bper \w+|\b\w*\d[\w-]*", " ", s, flags=re.I)
+    rate = scale = money = None; kind = None; odd = []
+    for m in re.finditer(r"%|[$€£¥]|[A-Za-z]+", s):
+        raw, w = m.group(), m.group().lower()
+        if w[:3] in CODES and w[3:] in UNIT: money, w = w[:3], w[3:]
+        elif label and len(w) == 1 and w in UNIT and not (s[m.start() - 1:m.start()] in tuple("$€£¥") or raw.isupper() and re.search(r"\(\s*(?:[A-Z]{3}\s?)?$", s[:m.start()])): continue
+        if w in RATES: rate = RATES[w]
+        elif w in UNIT:
+            if scale not in (None, UNIT[w]): odd.append(raw)
+            scale = UNIT[w]
+        elif w in MONEY: money = MONEY[w]
+        elif w in ("ratio", "fraction", "decimal"): kind = "fraction"
+        elif w in COUNTS: kind = kind or "count"
+        elif w not in FILLER: odd.append(raw)
+    if rate: return "rate", rate, None, []   # "% of revenue", "% YoY"
+    return "money" if money else kind or ("scale" if scale else None), scale or 1.0, money, odd
+
+def same_money(a, b):
+    if a == b or not a or not b: return True
+    if "$" in (a, b): return (b if a == "$" else a) in DOLLARS
+    return "¥" in (a, b) and (b if a == "¥" else a) in ("jpy", "cny", "rmb")
+
+def heading_unit(row_label, heading, corner):
+    """The unit of a table figure that has none of its own. A rate in either place wins, then the row, the column, and the heading of the first column."""
+    row, column, first = (u if u[0] in ("rate", "money", "scale") or u[1] != 1.0 else None for u in (unit_of(x, label=True) for x in (row_label, heading, corner)))
+    return next((u for u in (row, column) if u and u[0] == "rate"), row or column or first)
+
+def cells_of(line):
+    return [c.strip() for c in line.strip().strip("|").split("|")]
 
 def extract_draft_numbers(text):
     clean = re.sub(r"\]\([^)]*\)|https?://\S+|\x60[^\x60]*\x60", " ", text)
-    out = []
-    for i, line in enumerate(clean.splitlines(), 1):
+    out, lines, head = [], clean.splitlines(), None
+    rule = [bool(re.fullmatch(r"\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*", x)) and "|" in x for x in lines]
+    for i, line in enumerate(lines, 1):
+        if rule[i - 1] and i > 1: head = cells_of(lines[i - 2]); continue
+        in_table = line.lstrip().startswith("|") or head is not None and "|" in line
+        if not in_table: head = None
         for m in NUM.finditer(line):
             raw = m.group("n").replace(",", "")
-            v = float(raw)
-            if not m.group("u") and not m.group("pct") and 1900 <= v <= 2100 and "." not in raw:
+            v, word, cur = float(raw), (m.group("u") or m.group("u1") or "").lower(), (m.group("cur") or "").strip().lower()
+            if not word and not m.group("pct") and not cur and 1900 <= v <= 2100 and raw == m.group("n") and "." not in raw:
                 continue
             if m.group("neg"): v = -v
-            u = (m.group("u") or "").lower()
-            rate = bool(m.group("pct"))
-            scale = 0.01 if rate else UNIT.get(u, 1.0)
+            money = MONEY.get(cur) or MONEY.get(cur[-1:]) if cur else None
+            kind, scale, note = "money" if money else "plain", UNIT.get(word, 1.0), ""
+            if m.group("pct"): kind, scale = "rate", unit_of(m.group("pct"))[1]
+            elif m.group("odd") and money: note = f"'{m.group('odd')}' is not a known unit"
+            elif not word and in_table:
+                k = line.strip().strip("|")[:max(0, m.start() - len(line) + len(line.lstrip().lstrip("|")))].count("|")
+                if k:   # the first cell is the row label itself
+                    at = heading_unit(cells_of(line)[0], head[k] if head and k < len(head) else "", head[0] if head else "")
+                    if at: kind, scale, money = at[0] if at[0] in ("rate", "money") else "money" if money else "plain", at[1], money or at[2]
+                    else: note = "no unit in the row label or the column heading, so it was read as the full amount"
             slack = min(0.05, 0.5 * 10 ** -(len(raw.split(".")[1]) if "." in raw else 0))   # rounding, in the last digit printed
-            bare = not u and not rate and line.lstrip().startswith("|")
-            out.append((i, m.group(0).strip(), v, rate, scale, slack, bare))
+            out.append((i, m.group(0).strip(), v, kind, scale, money, slack, note))
     return out
+
+def agrees(figure, row):
+    _, _, v, kind, scale, money, slack, note = figure
+    value, r_kind, r_scale, r_money = row
+    if "not a known unit" in note: return False
+    fits = {"rate": ("rate", "fraction", None), "money": ("money", "scale", None)}.get(kind, ("money", "count", "fraction", "scale", None))
+    if r_kind not in fits or not same_money(money, r_money): return False
+    a, b = v * scale, value * r_scale
+    return rel_gap(a, b) <= 0.01 or abs(a - b) <= slack * scale + 1e-12
 
 def verify(draft_path, ledger_path):
     draft = open(draft_path, encoding="utf-8", errors="replace").read()
@@ -87,7 +144,9 @@ def verify(draft_path, ledger_path):
                 schema_err.append(f"Row {idx} ({row.get('id', '?')}): missing required field '{k}'")
         if isinstance(row.get("value"), (int, float)):
             by_id[str(row.get("id", idx))] = float(row["value"])
-            vals.append((float(row["value"]), *unit_of(str(row.get("unit") or "")), bool(row.get("unit"))))
+            kind, scale, money, odd = unit_of(str(row.get("unit") or ""))
+            if odd: schema_err.append(f"Row {idx} ({row.get('id', '?')}): unit '{row['unit']}' is not known ({', '.join(odd)}). Use a currency, a scale such as million, %, bps, x, ratio, count or per share")
+            else: vals.append((float(row["value"]), kind, scale, money))
 
     for row in rows:
         if row.get("formula"):
@@ -114,14 +173,9 @@ def verify(draft_path, ledger_path):
                 warnings.append(f"1-5% FILING DISAGREE on {row['id']} ({row['label']}): draft={row['value']}, filing={row['filing_value']} (gap={gap*100:.2f}%)")
 
     missing = []
-    for line_no, token, v, rate, scale, slack, bare in extract_draft_numbers(draft):
-        def agrees(value, lv_rate, lv_scale, has_unit):
-            near = lambda a, b, room: rel_gap(a, b) <= 0.01 or abs(a - b) <= room + 1e-12
-            if bare and near(v, value, slack): return True
-            if has_unit and rate != lv_rate and (lv_rate or lv_scale != 1.0): return False   # 10.1% is not 10.1 billion
-            return near(v * scale, value * lv_scale, slack * scale)
-        if not any(agrees(*lv) for lv in vals):
-            missing.append(f"Line {line_no}: '{token}' not found in ledger in that unit")
+    for figure in extract_draft_numbers(draft):
+        if not any(agrees(figure, r) for r in vals):
+            missing.append(f"Line {figure[0]}: '{figure[1]}' not found in ledger in that unit" + (f" ({figure[7]})" if figure[7] else ""))
 
     if critical:
         print("CRITICAL (>5% OR RECOMPUTATION FAILURE):")

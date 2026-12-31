@@ -20,7 +20,7 @@ Take five years of GAAP actuals from the filings and write them to a JSON file i
 ```json
 {
   "company": "Example Co", "ticker": "EXMP", "currency": "USD",
-  "source": "Form 10-K, accession number and address",
+  "source": "Form 10-K, accession number and address", "date": "2026-10-07",
   "periods": ["FY2025A", "FY2026A"],
   "rows": {
     "Revenue": [100, 110], "Cost of Revenue": [60, 65], "Operating Expenses": [20, 22], "Net Income": [15, 17],
@@ -34,6 +34,8 @@ Take five years of GAAP actuals from the filings and write them to a JSON file i
 ```bash
 python3 scripts/historicals_xlsx.py --fixture company-facts.json --out historicals-from-filings.xlsx
 ```
+
+`source`, `date` (the filing date) and `tags` are what the `Sources` tab shows. Leave out what you do not have: the workbook then says that none was given.
 
 Without `--fixture` the program stops. To see the layout only, pass `--sample`: that workbook holds invented sample figures and says so on every tab.
 

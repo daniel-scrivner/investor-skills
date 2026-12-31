@@ -1,6 +1,6 @@
 ---
 name: us-macro-regime-brief
-description: Use when building a US macro regime brief from free official FRED/Treasury/BLS series — yield curve, real rates, inflation (CPI/PCE), labor market, credit spreads, and GDP growth. Not for single-stock filings.
+description: Use when building a US macro regime brief from free official BLS, New York Fed, US Treasury and World Bank series: CPI, core CPI, producer prices, unemployment, payrolls, fed funds rate, 2Y and 10Y Treasury yields, the 10Y-2Y yield curve and annual GDP growth. Not for single-stock filings.
 license: MIT
 compatibility: Python 3.8+ (standard library only). Requires network access to api.bls.gov, markets.newyorkfed.org, home.treasury.gov and api.worldbank.org (no API key).
 metadata:
@@ -11,7 +11,7 @@ metadata:
 
 # US Macro Regime Brief
 
-Pull official US macroeconomic time series directly from the free public services of the BLS (`api.bls.gov`), the New York Fed (`markets.newyorkfed.org`), the US Treasury (`home.treasury.gov`) and the World Bank (`api.worldbank.org`), with no API key, to classify the current growth, inflation, rates, and credit regime.
+Pull official US macroeconomic time series directly from the free public services of the BLS (`api.bls.gov`), the New York Fed (`markets.newyorkfed.org`), the US Treasury (`home.treasury.gov`) and the World Bank (`api.worldbank.org`), with no API key, to classify the current growth, inflation and rates regime.
 
 ## Step 1: Pull Live Series
 
@@ -21,15 +21,17 @@ python3 scripts/macro_regime.py
 
 ## Core Official Series Tracked
 
-- **Rates & Curve:** 2Y and 10Y Treasury yields (`DGS2`, `DGS10`), 10Y-2Y spread (`T10Y2Y`), Fed Funds (`FEDFUNDS`), 10Y TIPS real yield (`DFII10`).
-- **Inflation & Labor:** CPI YoY (`CPIAUCSL`), Core PCE (`PCEPILFE`), Unemployment Rate (`UNRATE`), Initial Jobless Claims (`ICSA`).
-- **Credit & Activity:** High-Yield OAS (`BAMLH0A0HYM2`), Industrial Production (`INDPRO`), Real GDP (`GDPC1`).
+- **Rates & Curve:** 2Y and 10Y Treasury yields (`US2Y`, `US10Y`), 10Y-2Y spread (`10Y-2Y`, calculated), effective fed funds rate (`EFFR`, New York Fed).
+- **Inflation & Labor (BLS):** headline CPI (`CUSR0000SA0`), core CPI (`CUSR0000SA0L1E`), final-demand PPI (`WPSFD4`), unemployment rate (`LNS14000000`), nonfarm payrolls (`CES0000000001`).
+- **Activity:** real GDP, annual growth (`NY.GDP.MKTP.KD.ZG`, World Bank).
+
+**Not fetched:** PCE inflation, jobless claims, TIPS real yields, credit spreads and industrial production. If the brief needs one, get it from its official source and cite it, or list it under "What we could not verify".
 
 ## Output Structure
 
-1. **Regime Verdict (Answer First):** Growth / inflation / financial-conditions regime in two sentences with exact observation dates.
-2. **Official Macro Dashboard (`[reported]` / `[calculated]`):** Latest value, observation date, 3M/12M change, and FRED series ID.
-3. **Equity & Credit Implications (`[inferred]`):** How current rates and spreads bear on duration, leverage, and refinancing risk.
+1. **Regime Verdict (Answer First):** Growth / inflation / rates regime in two sentences with exact observation dates.
+2. **Official Macro Dashboard (`[reported]` / `[calculated]`):** Latest value, observation date, the year-on-year or 6-month change where the script gives one, series ID and source.
+3. **Equity & Credit Implications (`[inferred]`):** How current rates and the yield curve bear on duration, leverage, and refinancing risk.
 4. **What We Could Not Verify:** Revision risk in preliminary GDP/payroll prints or non-US central-bank policy.
 
 ## Shared Rules

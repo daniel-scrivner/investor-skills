@@ -140,7 +140,7 @@ Each answer in this section comes from a real run, on a slightly older version. 
 <!-- skills:start (written by scripts/build.mjs) -->
 | Skill | Layer | Needs | Version |
 |---|---|---|---|
-| [`investor-research-router`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/investor-research-router) | router | No runtime dependencies | 2.1.0 |
+| [`investor-research-router`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/investor-research-router) | router | No runtime dependencies | 2.1.1 |
 | [`company-first-look`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/company-first-look) | workflow | Python 3.8 or later, and the internet to fetch SEC filings | 1.0.0 |
 | [`read-a-quarter`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/read-a-quarter) | workflow | No runtime dependencies | 1.0.0 |
 | [`investigate-filing-footnotes`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/investigate-filing-footnotes) | workflow | Python 3.8 or later, and the internet to fetch SEC filings | 1.0.0 |

@@ -66,7 +66,7 @@
   "skills": [
     {
       "name": "investor-research-router",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "layer": "router",
       "packs": [
         "core"
@@ -349,7 +349,7 @@
         "filings-and-data"
       ],
       "path": "skills/us-macro-regime-brief",
-      "description": "Use when building a US macro regime brief from free official FRED/Treasury/BLS series — yield curve, real rates, inflation (CPI/PCE), labor market, credit spreads, and GDP growth. Not for single-stock filings."
+      "description": "Use when building a US macro regime brief from free official BLS, New York Fed, US Treasury and World Bank series: CPI, core CPI, producer prices, unemployment, payrolls, fed funds rate, 2Y and 10Y Treasury yields, the 10Y-2Y yield curve and annual GDP growth. Not for single-stock filings."
     },
     {
       "name": "screen-wide-for-ideas",

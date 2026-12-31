@@ -23,7 +23,7 @@ python3 scripts/figures.py draft.md .
 
 *Not found* needs work. *Found* means go and look: it does not mean right.
 
-The program leaves out a figure ledger (`ledger.json`) and the `.manifest.json` of a model. They hold your own figures, so they are not sources.
+The program leaves out a figure ledger (any file with the word "ledger" in its name, or with `tag_or_series` in it) and the `.manifest.json` of a model. They hold your own figures, so they are not sources.
 
 No sources? Find the filings the draft names. If you cannot, say no figure was checked. A piece with no sources is not wrong. It is unchecked.
 
@@ -42,7 +42,7 @@ For any substantial memo or brief, log every printed figure in a JSON figure led
 python3 scripts/ledger.py draft.md ledger.json
 ```
 
-The script checks the draft against the ledger. **It does not open the filings:** a wrong row in the ledger passes, so check each row against its source yourself. It checks that every printed number in `draft.md` appears in the ledger in the same unit (`value` times `unit`, such as `million`, `USD billions` or `%`; with no `unit` the value is in full and a rate is a fraction), recomputes derived rows from raw inputs, applies the **1% / 5% tolerance rules** (within 1% agrees; 1% to 5% disagrees and both figures are shown; above 5% is flagged at the top), and exits non-zero on failure. **If verification fails, stop and report the failure; never hand-edit numbers to pass.**
+The script checks the draft against the ledger. **It does not open the filings:** a wrong row in the ledger passes, so check each row against its source yourself. It checks that every printed number in `draft.md` appears in the ledger in the same unit (`value` times `unit`, such as `million`, `USD billions` or `%`; with no `unit` the value is in full and a rate is a fraction; use `count` for a number of things). A figure in a table takes its unit from the row label or the column heading, so write it there, such as `Revenue ($M)`. It recomputes derived rows from raw inputs, applies the **1% / 5% tolerance rules** (within 1% agrees; 1% to 5% disagrees and both figures are shown; above 5% is flagged at the top), and exits non-zero on failure. **If verification fails, stop and report the failure; never hand-edit numbers to pass.**
 
 ## Audit Sequence
 

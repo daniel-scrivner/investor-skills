@@ -9,7 +9,8 @@
 For each figure in the draft it says whether the same figure is in a source, allowing for rounding and for units
 ($23.8 billion, 23,804 in millions, $23,804,000,000). It cannot tell whether the figure is about the right thing,
 year or company: FOUND means "go and look here", not "correct". NOT FOUND is often a sum: work it out again.
-A figure ledger and the .manifest.json of a model hold your own figures, so they are never read as sources.
+A figure ledger ("ledger" in the file name, or tag_or_series in the text) and the .manifest.json of a model hold your own
+figures, so they are never read as sources.
 """
 import argparse, bisect, html, os, re, sys
 
@@ -41,8 +42,9 @@ def load(path):
 
 def own(path):
     """A figure ledger, or the summary beside a model: written by whoever wrote the draft, so finding a figure there proves nothing."""
-    name = os.path.basename(path).lower()
-    return name == "ledger.json" or name.endswith(".manifest.json") or name.endswith(".json") and '"tag_or_series"' in open(path, encoding="utf-8", errors="replace").read()
+    name = os.path.basename(path)
+    if re.search(r"(?<![A-Za-z])[Ll]edgers?(?![a-z])|(?<=[a-z])Ledgers?(?![a-z])|(?<![A-Za-z])LEDGERS?(?![A-Za-z])", name) or name.lower().endswith(".manifest.json"): return True
+    return name.lower().endswith(READS) and re.search(r"\btag_or_series\b", open(path, encoding="utf-8", errors="replace").read()) is not None
 
 
 def two(m):

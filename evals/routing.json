@@ -432,11 +432,11 @@
     "expected": "factor-exposure-and-return-decomposition"
   },
   {
-    "prompt": "Give me a US macro regime brief from official FRED series: 10Y-2Y yield curve, Core PCE inflation, unemployment, and HY OAS.",
+    "prompt": "Give me a US macro regime brief from official series: 10Y-2Y yield curve, core CPI inflation, unemployment, and the fed funds rate.",
     "expected": "us-macro-regime-brief"
   },
   {
-    "prompt": "Pull current Treasury yields, TIPS real rates, CPI, and high-yield credit spreads from FRED.",
+    "prompt": "Pull current Treasury yields, CPI, payrolls, and the effective fed funds rate from the official sources.",
     "expected": "us-macro-regime-brief"
   },
   {
