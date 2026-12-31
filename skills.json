@@ -4,24 +4,43 @@
     "core": [
       "investor-research-router",
       "company-first-look",
+      "read-a-quarter",
       "write-like-bloomberg",
       "check-the-work",
       "review-investment-draft"
     ],
     "filings-and-data": [
       "company-first-look",
+      "read-a-quarter",
       "investigate-filing-footnotes",
+      "read-a-proxy",
+      "extract-company-segments",
+      "check-dilution-and-capital-structure",
+      "monitor-sec-events-and-special-situations",
       "track-insiders-and-ownership",
       "read-a-13f",
       "check-the-work"
     ],
     "reference": [
+      "check-data-sources",
       "financial-ratios",
       "valuation-methods",
+      "reverse-dcf",
+      "build-valuation-comps",
       "accounting-red-flags",
+      "investing-glossary",
+      "investing-mental-models",
       "write-like-bloomberg",
       "review-investment-draft",
       "danielscrivner"
+    ],
+    "models": [
+      "model-formatting-standard",
+      "model-from-filings",
+      "build-three-statement-model",
+      "audit-a-model",
+      "reverse-dcf",
+      "build-valuation-comps"
     ]
   },
   "skills": [
@@ -32,7 +51,7 @@
         "core"
       ],
       "status": "stable",
-      "line": "Routes any investing question to the right skill or ordered skill chain.",
+      "line": "Routes any investing or modeling question to the right skill or skill chain.",
       "needs": "No runtime dependencies"
     },
     {
@@ -43,8 +62,19 @@
         "filings-and-data"
       ],
       "status": "stable",
-      "line": "Builds a 5-year GAAP XBRL company brief and qualitative primer from SEC filings.",
+      "line": "Builds a 5-year GAAP/IFRS XBRL company brief and qualitative primer from SEC filings.",
       "needs": "Python 3.8 or later, and the internet to fetch SEC filings"
+    },
+    {
+      "name": "read-a-quarter",
+      "layer": "workflow",
+      "packs": [
+        "core",
+        "filings-and-data"
+      ],
+      "status": "stable",
+      "line": "Dissects a 10-Q/6-K or earnings release with GAAP bridges, cash conversion, and guidance tracking.",
+      "needs": "No runtime dependencies"
     },
     {
       "name": "investigate-filing-footnotes",
@@ -57,13 +87,53 @@
       "needs": "Python 3.8 or later, and the internet to fetch SEC filings"
     },
     {
+      "name": "read-a-proxy",
+      "layer": "workflow",
+      "packs": [
+        "filings-and-data"
+      ],
+      "status": "stable",
+      "line": "Extracts DEF 14A executive compensation, pay-vs-performance, SBC overhang, and governance flags.",
+      "needs": "Python 3.8 or later, and the internet to fetch SEC filings"
+    },
+    {
+      "name": "extract-company-segments",
+      "layer": "workflow",
+      "packs": [
+        "filings-and-data"
+      ],
+      "status": "stable",
+      "line": "Extracts ASC 280 / IFRS 8 reportable operating segments and geographic revenue mix.",
+      "needs": "Python 3.8 or later, and the internet to fetch SEC filings"
+    },
+    {
+      "name": "check-dilution-and-capital-structure",
+      "layer": "workflow",
+      "packs": [
+        "filings-and-data"
+      ],
+      "status": "stable",
+      "line": "Audits share dilution, SBC, debt maturity wall, covenants, rate sensitivity, and SEC shelves.",
+      "needs": "Python 3.8 or later, and the internet to fetch SEC filings"
+    },
+    {
+      "name": "monitor-sec-events-and-special-situations",
+      "layer": "data",
+      "packs": [
+        "filings-and-data"
+      ],
+      "status": "stable",
+      "line": "Scans 8-K governance events and market-wide spin-offs, tenders, mergers, and restructurings.",
+      "needs": "Python 3.8 or later, and the internet to fetch SEC filings"
+    },
+    {
       "name": "track-insiders-and-ownership",
       "layer": "data",
       "packs": [
         "filings-and-data"
       ],
       "status": "stable",
-      "line": "Parses raw SEC Form 4 XML insider trades and lists Schedule 13D/13G holders.",
+      "line": "Parses raw SEC Form 4 XML insider trades, cluster buys, and Schedule 13D/13G holders.",
       "needs": "Python 3.8 or later, and the internet to fetch SEC filings"
     },
     {
@@ -73,8 +143,18 @@
         "filings-and-data"
       ],
       "status": "stable",
-      "line": "Reads a fund's 13F filing and what changed, in shares.",
+      "line": "Reads a fund's 13F filing, share changes, split adjustments, and multi-manager overlap.",
       "needs": "Python 3.8 or later, and the internet to fetch filings"
+    },
+    {
+      "name": "check-data-sources",
+      "layer": "reference",
+      "packs": [
+        "reference"
+      ],
+      "status": "stable",
+      "line": "Audits data provenance, free-data limits, survivorship, splits, and currency hygiene.",
+      "needs": "No runtime dependencies"
     },
     {
       "name": "financial-ratios",
@@ -93,8 +173,30 @@
         "reference"
       ],
       "status": "stable",
-      "line": "DCF, WACC, reverse DCF, owner earnings, NAV/SOTP, and multiples with price-blind assessment.",
+      "line": "DCF, WACC, owner earnings, NAV/SOTP, and multiples with price-blind assessment.",
       "needs": "No runtime dependencies"
+    },
+    {
+      "name": "reverse-dcf",
+      "layer": "model",
+      "packs": [
+        "reference",
+        "models"
+      ],
+      "status": "stable",
+      "line": "Solves for market-implied growth and margin expectations and builds dcf-and-reverse-dcf.xlsx.",
+      "needs": "Optional Python 3.8+ with openpyxl for Excel output"
+    },
+    {
+      "name": "build-valuation-comps",
+      "layer": "model",
+      "packs": [
+        "reference",
+        "models"
+      ],
+      "status": "stable",
+      "line": "Builds normalized peer valuation comps with GAAP/IFRS adjustments and comps.xlsx.",
+      "needs": "Optional Python 3.8+ with openpyxl for Excel output"
     },
     {
       "name": "accounting-red-flags",
@@ -105,6 +207,66 @@
       "status": "stable",
       "line": "Forensic accounting checklist, accruals, Beneish M-Score, Piotroski F-Score, Altman Z-Score.",
       "needs": "No runtime dependencies"
+    },
+    {
+      "name": "investing-glossary",
+      "layer": "reference",
+      "packs": [
+        "reference"
+      ],
+      "status": "stable",
+      "line": "Plain-English reference for statements, SEC filings, corporate actions, factors, and macro.",
+      "needs": "No runtime dependencies"
+    },
+    {
+      "name": "investing-mental-models",
+      "layer": "reference",
+      "packs": [
+        "reference"
+      ],
+      "status": "stable",
+      "line": "Moat frameworks, capital-allocation archetypes, behavioral-bias and investor checklists.",
+      "needs": "No runtime dependencies"
+    },
+    {
+      "name": "model-formatting-standard",
+      "layer": "model",
+      "packs": [
+        "models"
+      ],
+      "status": "stable",
+      "line": "Institutional Excel color coding, dynamic-formula, unit-header, and recalculation standards.",
+      "needs": "No runtime dependencies"
+    },
+    {
+      "name": "model-from-filings",
+      "layer": "model",
+      "packs": [
+        "models"
+      ],
+      "status": "stable",
+      "line": "Generates 5-year GAAP historicals Excel workbooks (historicals-from-filings.xlsx) with XBRL tags.",
+      "needs": "Python 3.8+ with optional openpyxl"
+    },
+    {
+      "name": "build-three-statement-model",
+      "layer": "model",
+      "packs": [
+        "models"
+      ],
+      "status": "stable",
+      "line": "Builds linked 3-statement Excel models (three-statement-model.xlsx) with 0.00 balance checks.",
+      "needs": "Python 3.8+ with optional openpyxl"
+    },
+    {
+      "name": "audit-a-model",
+      "layer": "gate",
+      "packs": [
+        "models"
+      ],
+      "status": "stable",
+      "line": "Audits .xlsx models for formula errors, hardcodes, balance checks, and unit headers.",
+      "needs": "Python 3.8+ with optional openpyxl"
     },
     {
       "name": "write-like-bloomberg",
@@ -125,7 +287,7 @@
         "filings-and-data"
       ],
       "status": "stable",
-      "line": "Checks a draft against primary filings, PDFs, and 20-Fs with a figure ledger and 1%/5% tolerances.",
+      "line": "Checks drafts and charts against primary filings, PDFs, and 20-Fs with a figure ledger.",
       "needs": "Python 3.8 or later"
     },
     {
@@ -136,7 +298,7 @@
         "reference"
       ],
       "status": "stable",
-      "line": "Editor-in-Chief publication gate scoring memos 0–10 with APPROVE or REVISE.",
+      "line": "Editor-in-Chief publication gate with 0–10 sub-scores and APPROVE / REVISE.",
       "needs": "No runtime dependencies"
     },
     {

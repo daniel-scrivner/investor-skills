@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.1.0] - 2026-12-31
+
+### Added
+- **Wave 2 (14 new skills, 26 total):** `read-a-quarter`, `read-a-proxy`, `extract-company-segments`, `check-dilution-and-capital-structure`, `monitor-sec-events-and-special-situations`, `check-data-sources`, `reverse-dcf`, `build-valuation-comps`, `investing-glossary`, `investing-mental-models`, plus 4 institutional Excel/model skills (`model-formatting-standard`, `model-from-filings`, `build-three-statement-model`, `audit-a-model`).
+- **Four self-generated, LibreOffice-recalculated Excel templates (`templates/models/`):** `historicals-from-filings.xlsx`, `three-statement-model.xlsx`, `dcf-and-reverse-dcf.xlsx`, and `comps.xlsx`, all verified with `audit-a-model`.
+- **New `models` CLI pack:** `npx investor-skills add --pack models`.
+- **Wave 2 upgrades to Wave 1 skills:** Updated `investor-research-router` (v1.1.0) for all 26 skills; added cluster-buy guidance to `track-insiders-and-ownership` (v1.1.0), multi-manager overlap to `read-a-13f` (v1.5.0), chart figure-ledger verification to `check-the-work` (v2.1.0), causal/consensus/chart sub-scores to `review-investment-draft` (v1.1.0), and sourced consensus & ranked risk rules to `valuation-methods` (v1.1.0) and `write-like-bloomberg` (v1.1.0).
+
 ## [2.0.0] - 2026-12-31
 
 ### Added

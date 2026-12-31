@@ -3,7 +3,7 @@ name: valuation-methods
 description: Use when valuing a public company with FCFF/FCFE DCF, WACC, reverse DCF, owner earnings, NAV/SOTP, or relative multiples (EV/EBITDA, EV/EBIT, P/E, P/FCF). Enforces price-blind business assessment first. Not for buy/sell advice.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   category: reference
   date: "2026-12-31"
 ---
@@ -34,6 +34,10 @@ Use this skill whenever estimating intrinsic value, building a DCF or Reverse DC
 ## Price-Blind Business Assessment First
 
 Before looking at the current stock price or market multiple, write a short business-quality assessment: unit economics, moat durability, reinvestment runway, balance-sheet resilience, and normalized five-year cash-flow range. Only after fixing those assumptions should you compare implied value against the current market price.
+
+## Consensus Attribution, Ranked Risks & Excel Output
+
+When referencing street consensus estimates, name the source and as-of date (never cite unsourced "consensus"). Rank key valuation risks by dollar impact on intrinsic value. For formula-driven Excel DCF and Reverse DCF workbooks (`dcf-and-reverse-dcf.xlsx`), pair this skill with `reverse-dcf`, `model-formatting-standard`, and `audit-a-model`.
 
 ## Shared Rules
 

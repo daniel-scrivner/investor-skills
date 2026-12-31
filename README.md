@@ -7,7 +7,7 @@
 
 **Free skills that teach your AI app to check the filing before it answers.**
 
-Twelve open-source skills for public-equity research: route any investing question, pull 5-year SEC EDGAR financials, audit 10-K footnotes and risk-factor drift, track Form 4 insiders and 13D/13G holders, read 13F filings, compute canonical ratios, value businesses, spot accounting red flags, write in Bloomberg-grade style, verify drafts with a figure ledger, and run an Editor-in-Chief publication gate.
+Twenty-six open-source skills for public-equity research and financial modeling: route any investing question, pull 5-year SEC EDGAR financials, audit 10-K footnotes and risk-factor drift, track Form 4 insiders and 13D/13G holders, read 13F filings, compute canonical ratios, value businesses, spot accounting red flags, write in Bloomberg-grade style, verify drafts with a figure ledger, and run an Editor-in-Chief publication gate.
 
 > **Not investment advice.** These skills are research, modeling, and verification tools only. Nothing they produce is a recommendation to buy, sell, or hold any security.
 
@@ -100,7 +100,7 @@ npx investor-skills@latest update
 npx investor-skills remove check-the-work
 ```
 
-`--app` takes `claude`, `codex`, `cursor`, `gemini`, `copilot` or `opencode`. `--pack` takes `core`, `filings-and-data`, `reference`, or `all`. `--dir <folder>` takes any other skills folder. `--dry-run` shows the files and writes nothing. If you edited a file, `update` asks before it replaces it. With nobody to ask, it keeps yours.
+`--app` takes `claude`, `codex`, `cursor`, `gemini`, `copilot` or `opencode`. `--pack` takes `core`, `filings-and-data`, `reference`, `models`, or `all`. `--dir <folder>` takes any other skills folder. `--dry-run` shows the files and writes nothing. If you edited a file, `update` asks before it replaces it. With nobody to ask, it keeps yours.
 
 <!-- npm:end -->
 </details>
@@ -140,17 +140,31 @@ Each answer in this section comes from a real run, on a slightly older version. 
 <!-- skills:start (written by scripts/build.mjs) -->
 | Skill | Layer | Needs | Version |
 |---|---|---|---|
-| [`investor-research-router`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/investor-research-router) | router | No runtime dependencies | 1.0.0 |
+| [`investor-research-router`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/investor-research-router) | router | No runtime dependencies | 1.1.0 |
 | [`company-first-look`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/company-first-look) | workflow | Python 3.8 or later, and the internet to fetch SEC filings | 1.0.0 |
+| [`read-a-quarter`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/read-a-quarter) | workflow | No runtime dependencies | 1.0.0 |
 | [`investigate-filing-footnotes`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/investigate-filing-footnotes) | workflow | Python 3.8 or later, and the internet to fetch SEC filings | 1.0.0 |
-| [`track-insiders-and-ownership`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/track-insiders-and-ownership) | data | Python 3.8 or later, and the internet to fetch SEC filings | 1.0.0 |
-| [`read-a-13f`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/read-a-13f) | data | Python 3.8 or later, and the internet to fetch filings | 1.4.0 |
+| [`read-a-proxy`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/read-a-proxy) | workflow | Python 3.8 or later, and the internet to fetch SEC filings | 1.0.0 |
+| [`extract-company-segments`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/extract-company-segments) | workflow | Python 3.8 or later, and the internet to fetch SEC filings | 1.0.0 |
+| [`check-dilution-and-capital-structure`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/check-dilution-and-capital-structure) | workflow | Python 3.8 or later, and the internet to fetch SEC filings | 1.0.0 |
+| [`monitor-sec-events-and-special-situations`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/monitor-sec-events-and-special-situations) | data | Python 3.8 or later, and the internet to fetch SEC filings | 1.0.0 |
+| [`track-insiders-and-ownership`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/track-insiders-and-ownership) | data | Python 3.8 or later, and the internet to fetch SEC filings | 1.1.0 |
+| [`read-a-13f`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/read-a-13f) | data | Python 3.8 or later, and the internet to fetch filings | 1.5.0 |
+| [`check-data-sources`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/check-data-sources) | reference | No runtime dependencies | 1.0.0 |
 | [`financial-ratios`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/financial-ratios) | reference | No runtime dependencies | 1.0.0 |
-| [`valuation-methods`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/valuation-methods) | reference | No runtime dependencies | 1.0.0 |
+| [`valuation-methods`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/valuation-methods) | reference | No runtime dependencies | 1.1.0 |
+| [`reverse-dcf`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/reverse-dcf) | model | Optional Python 3.8+ with openpyxl for Excel output | 1.0.0 |
+| [`build-valuation-comps`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/build-valuation-comps) | model | Optional Python 3.8+ with openpyxl for Excel output | 1.0.0 |
 | [`accounting-red-flags`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/accounting-red-flags) | reference | No runtime dependencies | 1.0.0 |
-| [`write-like-bloomberg`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/write-like-bloomberg) | style | No runtime dependencies | 1.0.0 |
-| [`check-the-work`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/check-the-work) | gate | Python 3.8 or later | 2.0.0 |
-| [`review-investment-draft`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/review-investment-draft) | gate | No runtime dependencies | 1.0.0 |
+| [`investing-glossary`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/investing-glossary) | reference | No runtime dependencies | 1.0.0 |
+| [`investing-mental-models`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/investing-mental-models) | reference | No runtime dependencies | 1.0.0 |
+| [`model-formatting-standard`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/model-formatting-standard) | model | No runtime dependencies | 1.0.0 |
+| [`model-from-filings`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/model-from-filings) | model | Python 3.8+ with optional openpyxl | 1.0.0 |
+| [`build-three-statement-model`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/build-three-statement-model) | model | Python 3.8+ with optional openpyxl | 1.0.0 |
+| [`audit-a-model`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/audit-a-model) | gate | Python 3.8+ with optional openpyxl | 1.0.0 |
+| [`write-like-bloomberg`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/write-like-bloomberg) | style | No runtime dependencies | 1.1.0 |
+| [`check-the-work`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/check-the-work) | gate | Python 3.8 or later | 2.1.0 |
+| [`review-investment-draft`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/review-investment-draft) | gate | No runtime dependencies | 1.1.0 |
 | [`danielscrivner`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/danielscrivner) | reference | Node 20 or later, and the internet | 1.1.2 |
 <!-- skills:end -->
 

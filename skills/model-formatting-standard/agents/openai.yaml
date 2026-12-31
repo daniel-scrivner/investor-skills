@@ -1,0 +1,4 @@
+interface:
+  display_name: "Model Formatting Standard"
+  short_description: "Institutional Excel color coding, dynamic-formula, unit-header, and recalculation standards."
+  default_prompt: "Use the model-formatting-standard skill for this investing request."

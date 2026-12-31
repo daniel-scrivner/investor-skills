@@ -1,7 +1,7 @@
 {
   "name": "investor-skills",
-  "version": "2.0.0",
-  "description": "Open-source Agent Skills for public-equity investors: SEC EDGAR filings, footnotes, insiders, 13Fs, valuation, forensic accounting, Bloomberg-grade editing, and fact-checking.",
+  "version": "2.1.0",
+  "description": "26 open-source Agent Skills for public-equity investors: SEC EDGAR filings, quarters, proxies, segments, dilution, special situations, 13Fs, valuation, institutional Excel models, Bloomberg-grade editing, and fact-checking.",
   "keywords": [
     "agent-skills",
     "skills",
@@ -44,7 +44,8 @@
     ".claude-plugin/",
     ".cursor-plugin/",
     ".codex-plugin/",
-    "gemini-extension.json"
+    "gemini-extension.json",
+    "templates/models/"
   ],
   "engines": {
     "node": ">=22"

@@ -1,4 +1,4 @@
 interface:
   display_name: "Valuation Methods"
-  short_description: "DCF, WACC, reverse DCF, owner earnings, NAV/SOTP, and multiples with price-blind assessment."
+  short_description: "DCF, WACC, owner earnings, NAV/SOTP, and multiples with price-blind assessment."
   default_prompt: "Use the valuation-methods skill for this investing request."

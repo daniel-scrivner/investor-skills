@@ -16,7 +16,7 @@ const HELP = `investor-skills: skills for AI apps that read company filings.
   npx investor-skills doctor             check Node, installed skills, SEC contact, or --check-file <path>
 
   --app <name>    claude, codex, cursor, gemini, copilot or opencode. More than one: claude,codex
-  --pack <name>   install a pack: core, filings-and-data, reference, or all
+  --pack <name>   install a pack: core, filings-and-data, reference, models, or all
   --file <path>   target file for init-agents (default: AGENTS.md)
   --check-file <p> scan a local SKILL.md for unsafe patterns in doctor
   --dir <folder>  any other skills folder, such as .claude/skills in a project

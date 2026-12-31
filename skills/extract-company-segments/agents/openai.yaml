@@ -1,0 +1,4 @@
+interface:
+  display_name: "Extract Company Segments"
+  short_description: "Extracts ASC 280 / IFRS 8 reportable operating segments and geographic revenue mix."
+  default_prompt: "Use the extract-company-segments skill for this investing request."

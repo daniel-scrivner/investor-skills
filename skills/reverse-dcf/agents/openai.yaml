@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reverse Dcf"
+  short_description: "Solves for market-implied growth and margin expectations and builds dcf-and-reverse-dcf.xlsx."
+  default_prompt: "Use the reverse-dcf skill for this investing request."

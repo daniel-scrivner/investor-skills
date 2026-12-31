@@ -1,0 +1,4 @@
+interface:
+  display_name: "Investing Mental Models"
+  short_description: "Moat frameworks, capital-allocation archetypes, behavioral-bias and investor checklists."
+  default_prompt: "Use the investing-mental-models skill for this investing request."

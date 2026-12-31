@@ -50,7 +50,7 @@ export function build(root) {
   const rows = list.skills.map((s) => '| [`' + s.name + '`](' + repoUrl + '/tree/main/skills/' + s.name + ') | ' + (s.layer || 'skill') + ' | ' + s.needs[0].toUpperCase() + s.needs.slice(1) + ' | ' + metaBySkill[s.name].version + ' |').join('\n');
   const table = '| Skill | Layer | Needs | Version |\n|---|---|---|---|\n' + rows + '\n';
   const npm = list.npm
-    ? 'There is also a small installer on npm. It needs Node.js 22 or later. It has no dependencies, uses no network of its own, and names every file before it writes it. Run the command that you need:\n\n```bash\nnpx investor-skills\nnpx investor-skills add --pack core --app claude\nnpx investor-skills add company-first-look --app cursor\nnpx investor-skills init-agents --file AGENTS.md\nnpx investor-skills doctor\nnpx investor-skills@latest update\nnpx investor-skills remove check-the-work\n```\n\n`--app` takes `claude`, `codex`, `cursor`, `gemini`, `copilot` or `opencode`. `--pack` takes `core`, `filings-and-data`, `reference`, or `all`. `--dir <folder>` takes any other skills folder. `--dry-run` shows the files and writes nothing. If you edited a file, `update` asks before it replaces it. With nobody to ask, it keeps yours.\n\n'
+    ? 'There is also a small installer on npm. It needs Node.js 22 or later. It has no dependencies, uses no network of its own, and names every file before it writes it. Run the command that you need:\n\n```bash\nnpx investor-skills\nnpx investor-skills add --pack core --app claude\nnpx investor-skills add company-first-look --app cursor\nnpx investor-skills init-agents --file AGENTS.md\nnpx investor-skills doctor\nnpx investor-skills@latest update\nnpx investor-skills remove check-the-work\n```\n\n`--app` takes `claude`, `codex`, `cursor`, `gemini`, `copilot` or `opencode`. `--pack` takes `core`, `filings-and-data`, `reference`, `models`, or `all`. `--dir <folder>` takes any other skills folder. `--dry-run` shows the files and writes nothing. If you edited a file, `update` asks before it replaces it. With nobody to ask, it keeps yours.\n\n'
     : 'There is no npm package yet.\n\n';
   out['README.md'] = between(between(read('README.md'), 'skills', table), 'npm', npm);
 
@@ -86,7 +86,10 @@ export function build(root) {
     '',
     'When working on public-equity research, filings, valuation, or fact-checking, load `investor-research-router` first (or jump straight to a skill below). Never invent numbers from memory when a filing script can fetch primary SEC EDGAR data.',
     '',
-    ...list.skills.map((s) => '- **' + s.name + '** (' + s.layer + '): ' + s.line),
+    ...['router', 'workflow', 'data', 'model', 'reference', 'style', 'gate'].map((layer) => {
+      const names = list.skills.filter((s) => s.layer === layer).map((s) => '`' + s.name + '`');
+      return names.length ? '- **' + layer + ':** ' + names.join(', ') : null;
+    }).filter(Boolean),
     '',
     'Always lead with GAAP/IFRS, cite filing dates and accession URLs, label claims (`[reported]`, `[calculated]`, `[inferred]`, `[forecast]`, `[opinion]`), include a "What we could not verify" box, and never give buy/sell advice.',
     '',

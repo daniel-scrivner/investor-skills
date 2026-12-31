@@ -1,0 +1,4 @@
+interface:
+  display_name: "Check Dilution And Capital Structure"
+  short_description: "Audits share dilution, SBC, debt maturity wall, covenants, rate sensitivity, and SEC shelves."
+  default_prompt: "Use the check-dilution-and-capital-structure skill for this investing request."

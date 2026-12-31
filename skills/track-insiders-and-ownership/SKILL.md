@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.8+ (standard library only). Requires network access to sec.gov and data.sec.gov. No API keys required.
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "1.0.0"
+  version: "1.1.0"
   date: "2026-12-31"
 ---
 
@@ -53,6 +53,10 @@ python3 scripts/insiders.py COST --user-agent "Name you@example.com" --limit 20
 - **XSLT Prefix in `primaryDocument`:** Strip `xsl.../` to fetch raw XML.
 - **10b5-1 Plans:** Check both `<aff10b5One>` and `<footnotes>`.
 - **Form 4 Reporting Lag:** Insiders have 2 business days to file; Form 5 annual deferred reports can lag up to 45 days after fiscal year-end.
+
+## Cluster-Buy Scanning (Daily Index)
+
+When checking for conviction cluster buying (three or more distinct officers or directors making open-market Code `P` purchases within a 30-day window), verify every trade is discretionary (not a 10b5-1 plan or RSU grant), report total cluster dollars and % of each insider's prior holdings, and cite each Form 4 accession URL.
 
 ## Shared Rules
 

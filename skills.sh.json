@@ -1,42 +1,61 @@
 {
   "name": "investor-skills",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "homepage": "https://www.danielscrivner.com/skills/",
   "repository": "https://github.com/daniel-scrivner/investor-skills",
   "packs": {
     "core": [
       "investor-research-router",
       "company-first-look",
+      "read-a-quarter",
       "write-like-bloomberg",
       "check-the-work",
       "review-investment-draft"
     ],
     "filings-and-data": [
       "company-first-look",
+      "read-a-quarter",
       "investigate-filing-footnotes",
+      "read-a-proxy",
+      "extract-company-segments",
+      "check-dilution-and-capital-structure",
+      "monitor-sec-events-and-special-situations",
       "track-insiders-and-ownership",
       "read-a-13f",
       "check-the-work"
     ],
     "reference": [
+      "check-data-sources",
       "financial-ratios",
       "valuation-methods",
+      "reverse-dcf",
+      "build-valuation-comps",
       "accounting-red-flags",
+      "investing-glossary",
+      "investing-mental-models",
       "write-like-bloomberg",
       "review-investment-draft",
       "danielscrivner"
+    ],
+    "models": [
+      "model-formatting-standard",
+      "model-from-filings",
+      "build-three-statement-model",
+      "audit-a-model",
+      "reverse-dcf",
+      "build-valuation-comps"
     ]
   },
   "skills": [
     {
       "name": "investor-research-router",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "layer": "router",
       "packs": [
         "core"
       ],
       "path": "skills/investor-research-router",
-      "description": "Use when a user asks any public-equity research question without naming a specific skill — company analysis, filings, footnotes, ratios, valuation, insiders, 13Fs, fact-checking, or editing an investment memo. Routes to the right skill or ordered skill chain. Not for non-investing tasks."
+      "description": "Use when a user asks any public-equity research or financial-modeling question without naming a specific skill — filings, footnotes, quarters, proxies, segments, dilution, special situations, 13Fs, valuation, comps, Excel models, fact-checking, or editing. Not for non-investing tasks."
     },
     {
       "name": "company-first-look",
@@ -50,6 +69,17 @@
       "description": "Use when asked for a first look at a public company, a 5-year GAAP financial summary from the 10-K and 10-Q, or an institutional company primer covering business model, unit economics, moat, catalysts, risks, and valuation expectations. Not for one-off stock price lookups or deep footnote diffs."
     },
     {
+      "name": "read-a-quarter",
+      "version": "1.0.0",
+      "layer": "workflow",
+      "packs": [
+        "core",
+        "filings-and-data"
+      ],
+      "path": "skills/read-a-quarter",
+      "description": "Use when analyzing a quarterly earnings release, Form 10-Q, or Form 6-K — building a YoY and QoQ bridge, reconciling GAAP vs. non-GAAP results, checking cash-flow quality, comparing guidance vs. prior guidance, and listing management-call diligence questions. Not for 5-year primers."
+    },
+    {
       "name": "investigate-filing-footnotes",
       "version": "1.0.0",
       "layer": "workflow",
@@ -60,8 +90,48 @@
       "description": "Use when asked to audit 10-K or 10-Q footnotes, inspect accounting policy shifts, leases, taxes, revenue recognition, debt covenants, contingencies, or diff Item 1A Risk Factors year-over-year. Not for high-level company summaries or 13F holdings."
     },
     {
-      "name": "track-insiders-and-ownership",
+      "name": "read-a-proxy",
       "version": "1.0.0",
+      "layer": "workflow",
+      "packs": [
+        "filings-and-data"
+      ],
+      "path": "skills/read-a-proxy",
+      "description": "Use when reading an SEC Form DEF 14A proxy statement to audit CEO/executive compensation, pay-versus-performance alignment (TSR/ROIC), SBC burn rate and equity overhang, board independence, related-party transactions, or shareholder proposals. Not for Form 4 trades."
+    },
+    {
+      "name": "extract-company-segments",
+      "version": "1.0.0",
+      "layer": "workflow",
+      "packs": [
+        "filings-and-data"
+      ],
+      "path": "skills/extract-company-segments",
+      "description": "Use when breaking down a public company's ASC 280 or IFRS 8 reportable operating segments, segment revenue and operating margins, geographic revenue mix, customer concentration, or segment redefinitions from a 10-K or 20-F. Not for consolidated 5-year summaries alone."
+    },
+    {
+      "name": "check-dilution-and-capital-structure",
+      "version": "1.0.0",
+      "layer": "workflow",
+      "packs": [
+        "filings-and-data"
+      ],
+      "path": "skills/check-dilution-and-capital-structure",
+      "description": "Use when auditing share-count dilution, SBC burden, buyback vs. issuance history, debt maturity wall, covenants, interest-rate sensitivity, ADR/dual-class/treasury reconciliation, cash runway, or SEC shelf/offering overhang (S-3, 424B5). Not for 13F holdings or basic 5-year summaries."
+    },
+    {
+      "name": "monitor-sec-events-and-special-situations",
+      "version": "1.0.0",
+      "layer": "data",
+      "packs": [
+        "filings-and-data"
+      ],
+      "path": "skills/monitor-sec-events-and-special-situations",
+      "description": "Use when scanning SEC EDGAR for material 8-K governance events (auditor changes, restatements, CEO/CFO turnover, M&A) or market-wide special situations (Form 10-12B spin-offs, S-4/DEFM14A mergers, SC TO-T tenders, SC 13E3 going-private, Chapter 11). Not for routine quarterly earnings."
+    },
+    {
+      "name": "track-insiders-and-ownership",
+      "version": "1.1.0",
       "layer": "data",
       "packs": [
         "filings-and-data"
@@ -71,13 +141,23 @@
     },
     {
       "name": "read-a-13f",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "layer": "data",
       "packs": [
         "filings-and-data"
       ],
       "path": "skills/read-a-13f",
       "description": "Use when asked what a fund or superinvestor holds, bought, sold, or trimmed in SEC Form 13F filings, or to verify a 13F headline. Separates share changes from price moves, keeps options separate, and adjusts for splits. Not for Form 4 insiders or non-US holdings."
+    },
+    {
+      "name": "check-data-sources",
+      "version": "1.0.0",
+      "layer": "reference",
+      "packs": [
+        "reference"
+      ],
+      "path": "skills/check-data-sources",
+      "description": "Use when choosing or auditing data sources for equity research — ranking primary filings vs. secondary feeds, checking free-data limits, survivorship bias, split adjustments, fiscal-year alignment, currency consistency, and data freshness. Not for running SEC pulls directly."
     },
     {
       "name": "financial-ratios",
@@ -91,13 +171,35 @@
     },
     {
       "name": "valuation-methods",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "layer": "reference",
       "packs": [
         "reference"
       ],
       "path": "skills/valuation-methods",
       "description": "Use when valuing a public company with FCFF/FCFE DCF, WACC, reverse DCF, owner earnings, NAV/SOTP, or relative multiples (EV/EBITDA, EV/EBIT, P/E, P/FCF). Enforces price-blind business assessment first. Not for buy/sell advice."
+    },
+    {
+      "name": "reverse-dcf",
+      "version": "1.0.0",
+      "layer": "model",
+      "packs": [
+        "reference",
+        "models"
+      ],
+      "path": "skills/reverse-dcf",
+      "description": "Use when running a reverse DCF to solve for the revenue growth, operating margin, and FCF CAGR implied by a stock's current market price, comparing expectations against base rates, or generating dcf-and-reverse-dcf.xlsx. Not for peer comps tables."
+    },
+    {
+      "name": "build-valuation-comps",
+      "version": "1.0.0",
+      "layer": "model",
+      "packs": [
+        "reference",
+        "models"
+      ],
+      "path": "skills/build-valuation-comps",
+      "description": "Use when building a normalized, auditable comparable companies valuation table (EV/Revenue, EV/EBITDA, EV/EBIT, P/E, P/FCF) from primary filings, reconciling GAAP/IFRS leases, pensions, and share classes, or generating comps.xlsx. Not for standalone DCF modeling."
     },
     {
       "name": "accounting-red-flags",
@@ -110,8 +212,68 @@
       "description": "Use when screening for earnings manipulation, cash-flow divergence, aggressive revenue recognition, off-balance-sheet liabilities, Beneish M-Score, Piotroski F-Score, or Altman Z-Score. Not for pulling raw SEC filings."
     },
     {
-      "name": "write-like-bloomberg",
+      "name": "investing-glossary",
       "version": "1.0.0",
+      "layer": "reference",
+      "packs": [
+        "reference"
+      ],
+      "path": "skills/investing-glossary",
+      "description": "Use when defining, explaining, or verifying public-equity investing terminology, 3-statement line items, SEC filing types, data hygiene (13F lag, restatements, fiscal vs. calendar), factor models, market microstructure, or corporate actions. Not for pulling live SEC data."
+    },
+    {
+      "name": "investing-mental-models",
+      "version": "1.0.0",
+      "layer": "reference",
+      "packs": [
+        "reference"
+      ],
+      "path": "skills/investing-mental-models",
+      "description": "Use when applying investing mental models, durable moat frameworks, capital-allocation archetypes, behavioral-bias checklists, or classic investor frameworks (Buffett, Munger, Greenwald, Mauboussin, Thorndike, Marks) to stress-test a business or thesis. Not for pulling live filings."
+    },
+    {
+      "name": "model-formatting-standard",
+      "version": "1.0.0",
+      "layer": "model",
+      "packs": [
+        "models"
+      ],
+      "path": "skills/model-formatting-standard",
+      "description": "Use when formatting, styling, or setting conventions for any institutional Excel financial model — color coding (blue inputs, black formulas, green cross-sheet links), dynamic formulas only, units/currency headers, sign conventions, and LibreOffice recalculation. Not for data fetching."
+    },
+    {
+      "name": "model-from-filings",
+      "version": "1.0.0",
+      "layer": "model",
+      "packs": [
+        "models"
+      ],
+      "path": "skills/model-from-filings",
+      "description": "Use when building a 5-year GAAP historicals Excel workbook (historicals-from-filings.xlsx) from primary SEC filings or structured XBRL fixtures with tag provenance, dynamic margin/FCF/ROIC formulas, and institutional formatting. Not for 3-statement forecasts."
+    },
+    {
+      "name": "build-three-statement-model",
+      "version": "1.0.0",
+      "layer": "model",
+      "packs": [
+        "models"
+      ],
+      "path": "skills/build-three-statement-model",
+      "description": "Use when building a linked 3-statement Excel financial model (Income Statement, Balance Sheet, Cash Flow Statement, and Drivers) with a 5-year forecast cap, dynamic cross-sheet formulas, and a 0.00 Balance Sheet Check. Not for standalone peer comps."
+    },
+    {
+      "name": "audit-a-model",
+      "version": "1.0.0",
+      "layer": "gate",
+      "packs": [
+        "models"
+      ],
+      "path": "skills/audit-a-model",
+      "description": "Use when auditing any Excel financial model (.xlsx) for formula errors (#REF!, #DIV/0!, #VALUE!, #NAME?, #N/A), hardcoded numbers inside formula rows, broken balance-sheet checks, missing unit/currency headers, or zero-formula static tables. Not for drafting prose memos."
+    },
+    {
+      "name": "write-like-bloomberg",
+      "version": "1.1.0",
       "layer": "style",
       "packs": [
         "core",
@@ -122,7 +284,7 @@
     },
     {
       "name": "check-the-work",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "layer": "gate",
       "packs": [
         "core",
@@ -133,7 +295,7 @@
     },
     {
       "name": "review-investment-draft",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "layer": "gate",
       "packs": [
         "core",

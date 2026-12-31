@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Three Statement Model"
+  short_description: "Builds linked 3-statement Excel models (three-statement-model.xlsx) with 0.00 balance checks."
+  default_prompt: "Use the build-three-statement-model skill for this investing request."

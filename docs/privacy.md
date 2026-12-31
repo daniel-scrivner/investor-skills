@@ -6,7 +6,7 @@
 
 The `npx investor-skills` CLI uses only Node.js built-in filesystem and path modules (`node:fs`, `node:path`, `node:os`). It never opens a network connection, never spawns child processes, and runs no `install` or `postinstall` lifecycle scripts.
 
-## Per-Skill Network Behavior (v2.0.0)
+## Per-Skill Network Behavior (v2.1.0)
 
 | Skill | Network endpoints contacted | Local files written |
 |---|---|---|
@@ -22,6 +22,12 @@ The `npx investor-skills` CLI uses only Node.js built-in filesystem and path mod
 | `check-the-work` | None (offline Python) | None |
 | `review-investment-draft` | None (offline Markdown) | None |
 | `danielscrivner` | `www.danielscrivner.com` (falls back to bundled offline data) | None |
+| `read-a-proxy` | `sec.gov`, `data.sec.gov` (with user-supplied `User-Agent`) | None (stdout only) |
+| `extract-company-segments` | `sec.gov`, `data.sec.gov` (with user-supplied `User-Agent`) | None (stdout only) |
+| `check-dilution-and-capital-structure` | `sec.gov`, `data.sec.gov` (with user-supplied `User-Agent`) | None (stdout only) |
+| `monitor-sec-events-and-special-situations` | `sec.gov`, `data.sec.gov`, `efts.sec.gov` (with user-supplied `User-Agent`) | None (stdout only) |
+| `read-a-quarter`, `check-data-sources`, `investing-glossary`, `investing-mental-models`, `model-formatting-standard` | None (offline Markdown) | None |
+| `model-from-filings`, `build-three-statement-model`, `reverse-dcf`, `build-valuation-comps`, `audit-a-model` | None (offline Python / optional `openpyxl`) | User-specified `.xlsx` output path only |
 
 ## SEC Contact Privacy
 
