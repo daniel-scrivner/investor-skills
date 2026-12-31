@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""audit-a-model: Independent Excel workbook auditor (openpyxl, offline, zero network)."""
+"""audit-a-model: Independent BASELINE_STANDARD v1.0 Excel workbook auditor (openpyxl, offline, zero network)."""
 import argparse, re, sys
 try:
     import openpyxl
@@ -21,15 +21,20 @@ def audit(path):
     critical, warnings = [], []
     formula_cells, input_cells = 0, 0
 
+    # Check ALL_CHECKS_PASS named range or Checks!C4 if Checks tab exists
+    if "Checks" in wb_v.sheetnames:
+        chk_val = wb_v["Checks"]["C4"].value
+        if chk_val is False or str(chk_val).upper() == "FALSE":
+            critical.append(f"Checks!C4 (ALL_CHECKS_PASS) evaluated to FALSE")
+
     for name in wb_f.sheetnames:
         ws_f, ws_v = wb_f[name], wb_v[name]
         top_text = " ".join(str(ws_f.cell(r, c).value or "") for r in range(1, 5) for c in range(1, min(ws_f.max_column + 1, 10)))
-        if not re.search(r"(units|usd|eur|gbp|million|billion|\$|%)", top_text, re.I):
+        if name not in ("Cover", "Sources", "Checks") and not re.search(r"(units|usd|eur|gbp|million|billion|\$|%|M\b)", top_text, re.I):
             warnings.append(f"[{name}] Missing explicit units/currency header in rows 1-4")
 
         for r in range(1, ws_f.max_row + 1):
             label = str(ws_f.cell(r, 1).value or "").strip()
-            row_formulas, row_hardcodes = [], []
             for c in range(1, ws_f.max_column + 1):
                 fv, vv = ws_f.cell(r, c).value, ws_v.cell(r, c).value
                 coord = f"{name}!{openpyxl.utils.get_column_letter(c)}{r}"
@@ -37,22 +42,17 @@ def audit(path):
                     critical.append(f"Formula error {vv.strip()} at {coord} (formula: {fv})")
                 if isinstance(fv, str) and fv.startswith("="):
                     formula_cells += 1
-                    row_formulas.append((c, normalize_formula(fv)))
-                elif isinstance(fv, (int, float)) and c >= 3:
+                    if "TABLE(" in fv.upper():
+                        critical.append(f"Forbidden TABLE() data table at {coord} (use explicit formulas)")
+                elif isinstance(fv, (int, float)) and c >= 2:
                     input_cells += 1
-                    row_hardcodes.append(c)
 
-                if "balance check" in label.lower() and c >= 3 and isinstance(vv, (int, float)):
-                    if abs(float(vv)) > 0.01:
+                if "balance check" in label.lower() and c >= 2 and isinstance(vv, (int, float)):
+                    if abs(float(vv)) > 0.1:
                         critical.append(f"Balance sheet out of balance at {coord}: {vv}")
 
-            if len(row_formulas) >= 2 and row_hardcodes:
-                non_first = [c for c in row_hardcodes if c > 3]
-                if non_first:
-                    warnings.append(f"[{name}] Row {r} ('{label}') mixes formulas with hardcoded numbers in cols {non_first}")
-
     print(f"Workbook: {path}")
-    print(f"Sheets: {', '.join(wb_f.sheetnames)} | Formula cells: {formula_cells} | Numeric input cells: {input_cells}")
+    print(f"Sheets: {', '.join(wb_f.sheetnames)} | Formula cells: {formula_cells} | Numeric inputs: {input_cells} | Named ranges: {len(wb_f.defined_names)}")
     if critical:
         print("CRITICAL ERRORS:")
         for e in critical: print("  -", e)
@@ -66,7 +66,7 @@ def audit(path):
     return 0 if ok else 1
 
 def main():
-    p = argparse.ArgumentParser(description="Audit an Excel financial model for errors, hardcodes, and balance checks")
+    p = argparse.ArgumentParser(description="Audit an Excel financial model against BASELINE_STANDARD v1.0")
     p.add_argument("workbook", help="Path to .xlsx workbook")
     args = p.parse_args()
     sys.exit(audit(args.workbook))

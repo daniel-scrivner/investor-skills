@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research International Companies"
+  short_description: "Researches non-US issuers via Form 20-F/40-F/6-K and home regulators in local currency."
+  default_prompt: "Use the research-international-companies skill for this investing request."

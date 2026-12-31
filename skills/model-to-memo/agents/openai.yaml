@@ -1,0 +1,4 @@
+interface:
+  display_name: "Model To Memo"
+  short_description: "Reads Named Ranges, Checks, and Sources from any .xlsx model into a cited research memo."
+  default_prompt: "Use the model-to-memo skill for this investing request."

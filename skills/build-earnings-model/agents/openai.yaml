@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Earnings Model"
+  short_description: "Builds quarterly earnings models with standalone quarters, GAAP bridges, and guidance vs. actual."
+  default_prompt: "Use the build-earnings-model skill for this investing request."

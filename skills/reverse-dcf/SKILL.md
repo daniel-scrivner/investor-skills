@@ -1,52 +1,40 @@
 ---
 name: reverse-dcf
-description: Use when running a reverse DCF to solve for the revenue growth, operating margin, and FCF CAGR implied by a stock's current market price, comparing expectations against base rates, or generating dcf-and-reverse-dcf.xlsx. Not for peer comps tables.
+description: Use when running a live SEC XBRL DCF and Reverse DCF (dcf-and-reverse-dcf.xlsx) to solve for market-implied 5-year FCF CAGR, WACC, Gordon Growth vs. Exit Multiple cross-check, and 5x5 sensitivity grid. Not for peer comps.
 license: MIT
-compatibility: Portable Markdown. Optional Python 3.8+ with openpyxl to generate dcf-and-reverse-dcf.xlsx.
+compatibility: Python 3.8+ with optional openpyxl and LibreOffice. Fetches SEC EDGAR XBRL with user-supplied User-Agent.
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "1.0.0"
+  version: "2.0.0"
   date: "2026-12-31"
 ---
 
-# Reverse DCF (Expectations Investing)
+# Reverse DCF & FCFF Valuation
 
-Instead of guessing a point-estimate target price, work backward from today's market enterprise value to see what five-year revenue growth, operating margin, and reinvestment rate the market is already pricing in — then judge whether those expectations are realistic against historical base rates.
+Pull primary SEC EDGAR XBRL financials and build a seven-tab `BASELINE_STANDARD` v1.0 DCF + Reverse DCF workbook (`Cover`, `Sources`, `Drivers`, `WACC`, `DCF`, `ReverseDCF`, `Checks`) that solves for the 5-year FCF CAGR implied by today's market price and compares it directly against historical FCF CAGR.
 
-## Step 1: Fix Inputs from Primary Filings
-
-- **Base-year GAAP financials:** Latest 10-K/20-F revenue, EBIT, cash tax rate, CapEx, D&A, working capital, net debt, and diluted shares.
-- **Current market price:** State exact price, currency, and as-of date.
-- **Horizon cap:** Cap explicit forecasts at **five years**; use a conservative terminal growth rate (at or below long-run nominal GDP, typically 2%–3.5%) and a reasoned WACC range.
-
-## Step 2: Solve for Implied Expectations & Generate Workbook
+## Run the Generator
 
 ```bash
-python3 scripts/build_dcf_xlsx.py --out dcf-and-reverse-dcf.xlsx
+python3 scripts/build_dcf_xlsx.py COST --price 920 --price-date 2026-12-31 --user-agent "Name you@example.com" -o dcf-and-reverse-dcf.xlsx
 ```
 
-The script generates a formula-driven workbook (`dcf-and-reverse-dcf.xlsx`) with:
-- 5-year FCFF DCF projection,
-- Reverse DCF bridge solving for the Year-5 FCFF and 5-year FCFF CAGR required to match today's market EV,
-- 5x5 WACC-vs-Terminal-Growth sensitivity grid.
-
-Recalculate with LibreOffice and audit with `audit-a-model` before sharing.
-
-## Step 3: Base-Rate Reality Check
-
-Compare the market-implied 5-year revenue CAGR and steady-state EBIT margin against:
-1. The company's own trailing 5-year GAAP track record,
-2. Industry base rates for firms of comparable size and maturity,
-3. Specific operational bottlenecks (TAM saturation, pricing power, capital intensity, SBC dilution).
-
-## Output Structure
-
-1. **Expectations Verdict (Answer First):** One to two sentences stating what the current price implies and whether those hurdles look low, fair, or demanding.
-2. **Implied-Expectations Bridge (`[reported]` / `[calculated]`):** Current EV, PV of 5-year FCFF, implied Year-5 FCFF, implied 5-year FCFF CAGR, and 5x5 sensitivity summary.
-3. **Base-Rate Comparison & Unmitigated Risks (`[inferred]`):** Where the market could be right or wrong.
-4. **What We Could Not Verify:** Private-market comparables, management long-term targets, or unmodeled M&A.
+Decline to solve when base-year FCF is negative or inputs are not meaningful, and explain why. Shows implied assumptions only — never a price target.
 
 ## Shared Rules
+
+<!-- partial:sec-user-agent -->
+## SEC fair access
+SEC EDGAR requires a real `User-Agent` identifying you (`Name you@example.com`) on every live request. Pass `--user-agent "Name you@example.com"` or set `SEC_USER_AGENT` (for `read-a-13f`, pass `--who` and `--contact` per its usage instructions). Never use a placeholder email or bypass SEC rate limits; wait and retry manually if SEC returns HTTP 429 or 503.
+<!-- /partial -->
+
+<!-- partial:model-formatting-standard -->
+### Modeling Baseline Standard (v1.0)
+Follow `model-formatting-standard` (FAST + Wall Street visual standard):
+- **Tab flow:** `Cover` -> `Sources` (filing provenance ledger) -> `Drivers` (Bear/Base/Bull + `CHOOSE`) -> Statement/Valuation tabs (100% formulas in calc cells) -> `Checks` (rolling up to named range `ALL_CHECKS_PASS`).
+- **Styling:** Arial 10pt; Blue `#0000FF` inputs, Black `#000000` same-sheet formulas, Green `#008000` cross-sheet links; navy `#1F4E79` banners, slate `#D9E1F2` subtotals, grey `#F2F2F2` totals/checks; explicit units in every sheet header.
+- **Integrity:** Beginning-of-period debt interest (zero circularity), formula-only sensitivity grids (no `TABLE()`), cell-level SEC filing comments, Named Ranges + sidecar `manifest.json`, 5-year forecast cap, and mandatory LibreOffice recalculation + `audit-a-model` verification before delivery.
+<!-- /partial -->
 
 <!-- partial:gaap-first -->
 **GAAP/IFRS first.** Lead with reported GAAP or IFRS figures before any non-GAAP or adjusted metric. Show adjusted figures beside GAAP, never instead of them, and name the adjustments.

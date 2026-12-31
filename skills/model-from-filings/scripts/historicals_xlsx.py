@@ -1,28 +1,91 @@
 #!/usr/bin/env python3
-"""model-from-filings: Generate an auditable 5-year historicals Excel workbook from SEC EDGAR XBRL or a JSON fixture."""
-import argparse, json, os
+"""model-from-filings: Generate a BASELINE_STANDARD v1.0 5-year GAAP historicals workbook (historicals-from-filings.xlsx)."""
+import argparse, datetime as dt, json, os, shutil, subprocess, tempfile
+from pathlib import Path
 try:
     import openpyxl
-    from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+    from openpyxl.utils import get_column_letter
+    from openpyxl.workbook.defined_name import DefinedName
 except ImportError:
     openpyxl = None
 
 if openpyxl is not None:
-    BLUE = Font(name="Calibri", size=10, color="0000FF")
-    BLACK = Font(name="Calibri", size=10, color="000000")
-    BOLD = Font(name="Calibri", size=10, bold=True, color="000000")
-    HDR_FONT = Font(name="Calibri", size=10, bold=True, color="FFFFFF")
-    TITLE_FONT = Font(name="Calibri", size=13, bold=True, color="1F2937")
-    HDR_FILL = PatternFill("solid", fgColor="1F2937")
-    SUB_FILL = PatternFill("solid", fgColor="F3F4F6")
-    BORDER = Border(bottom=Side(border_style="thin", color="D1D5DB"))
+    F_TITLE = Font(name="Arial", size=13, bold=True, color="FFFFFF")
+    F_SUB = Font(name="Arial", size=9, italic=True, color="FFFFFF")
+    F_HDR = Font(name="Arial", size=10, bold=True, color="1F4E79")
+    F_LBL = Font(name="Arial", size=10, color="000000")
+    F_BOLD = Font(name="Arial", size=10, bold=True, color="000000")
+    F_IN = Font(name="Arial", size=10, color="0000FF")
+    F_IN_B = Font(name="Arial", size=10, bold=True, color="0000FF")
+    F_FM = Font(name="Arial", size=10, color="000000")
+    F_FM_B = Font(name="Arial", size=10, bold=True, color="000000")
+    F_LK = Font(name="Arial", size=10, color="008000")
+    F_NOTE = Font(name="Arial", size=9, italic=True, color="595959")
+    FILL_NAVY = PatternFill("solid", fgColor="1F4E79")
+    FILL_SUB = PatternFill("solid", fgColor="D9E1F2")
+    FILL_TOT = PatternFill("solid", fgColor="F2F2F2")
+    B_HDR = Border(bottom=Side(style="medium", color="1F4E79"))
+    B_TOT = Border(top=Side(style="thin", color="808080"), bottom=Side(style="double", color="1F4E79"))
+    FMT_USD = '$#,##0;($#,##0);"-"'
+    FMT_DEC = '#,##0.0;(#,##0.0);"-"'
+    FMT_PCT = '0.0%'
+    FMT_MULT = '0.0"x"'
+    FMT_PS = '$#,##0.00;($#,##0.00);"-"'
+
+def add_banner(ws, title, subtitle, ncols=7):
+    ws.views.sheetView[0].showGridLines = True
+    for c in range(1, ncols + 1):
+        ws.cell(1, c).fill = FILL_NAVY
+        ws.cell(2, c).fill = FILL_NAVY
+    ws["A1"] = title; ws["A1"].font = F_TITLE
+    ws["A2"] = subtitle; ws["A2"].font = F_SUB
+
+def add_name(wb, name, sheet, cell_ref):
+    wb.defined_names[name] = DefinedName(name, attr_text=f"'{sheet}'!{cell_ref}")
+
+def add_cover_and_sources(wb, title, purpose, ticker, rows_src):
+    ws_c = wb.active; ws_c.title = "Cover"
+    add_banner(ws_c, title, f"Units: USD millions (unless noted) | As of {dt.date.today().isoformat()} | Not investment advice", 5)
+    meta = [
+        ("Model Purpose", purpose),
+        ("Ticker / Subject", ticker),
+        ("Standard", "investor-skills BASELINE_STANDARD v1.0 (Arial 10pt, Blue=Input, Black=Formula, Green=Link)"),
+        ("Horizon Rule", "Forecasts capped at 5 years; beginning-of-period debt interest (zero circularity)"),
+        ("Disclaimer", "Research and modeling template only. No buy, sell, or price-target advice."),
+    ]
+    for i, (k, v) in enumerate(meta, 4):
+        ws_c.cell(i, 1, k).font = F_BOLD; ws_c.cell(i, 2, v).font = F_LBL
+    ws_c.column_dimensions["A"].width = 24; ws_c.column_dimensions["B"].width = 76
+
+    ws_s = wb.create_sheet("Sources")
+    add_banner(ws_s, f"{ticker} — Primary Sources Ledger", "Every hardcoded input is traced to its filing or user-supplied source.", 6)
+    for j, h in enumerate(["Metric", "Period", "Value", "Source / Form", "Date", "URL / Note"], 1):
+        c = ws_s.cell(4, j, h); c.font = F_HDR; c.fill = FILL_SUB; c.border = B_HDR
+    for i, r in enumerate(rows_src, 5):
+        for j, v in enumerate(r, 1):
+            ws_s.cell(i, j, v).font = F_LBL
+    for col, w in [(1, 26), (2, 12), (3, 14), (4, 24), (5, 12), (6, 48)]:
+        ws_s.column_dimensions[get_column_letter(col)].width = w
+
+def finalize(wb, out_path, manifest_extra):
+    out_p = Path(out_path)
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(out_p)
+    if shutil.which("soffice"):
+        tmp = Path(tempfile.mkdtemp(prefix="lo_w3_"))
+        subprocess.run(["soffice", "--headless", "--convert-to", "xlsx", "--outdir", str(tmp), str(out_p)], check=True, capture_output=True, timeout=60)
+        shutil.copy2(tmp / out_p.name, out_p)
+        shutil.rmtree(tmp, ignore_errors=True)
+    wb_v = openpyxl.load_workbook(out_p, data_only=True)
+    chk = wb_v["Checks"]["C4"].value if "Checks" in wb_v.sheetnames else True
+    manifest = {"workbook": out_p.name, "as_of": dt.date.today().isoformat(), "all_checks_pass": chk, **manifest_extra}
+    out_p.with_suffix(".manifest.json").write_text(json.dumps(manifest, indent=2))
+    print(json.dumps(manifest, indent=2))
 
 SAMPLE_DATA = {
-    "company": "Sample Industrial Corp (Template)",
-    "ticker": "SAMPLE",
-    "currency": "USD",
-    "source": "Template fixture (supply --fixture <json> from SEC EDGAR companyfacts)",
-    "periods": ["FY2022", "FY2023", "FY2024", "FY2025", "FY2026"],
+    "company": "Sample Industrial Corp (Template)", "ticker": "SAMPLE", "currency": "USD",
+    "source": "SEC Form 10-K XBRL template", "periods": ["FY2022A", "FY2023A", "FY2024A", "FY2025A", "FY2026A"],
     "rows": {
         "Revenue": [10000.0, 11200.0, 12544.0, 13924.0, 15456.0],
         "Cost of Revenue": [5800.0, 6440.0, 7150.0, 7867.0, 8655.0],
@@ -35,105 +98,83 @@ SAMPLE_DATA = {
         "Shareholders Equity": [5200.0, 6310.0, 7615.0, 9145.0, 10955.0],
     },
     "tags": {
-        "Revenue": "us-gaap:Revenues",
-        "Cost of Revenue": "us-gaap:CostOfRevenue",
-        "Operating Expenses": "us-gaap:OperatingExpenses",
-        "Net Income": "us-gaap:NetIncomeLoss",
+        "Revenue": "us-gaap:Revenues", "Cost of Revenue": "us-gaap:CostOfRevenue",
+        "Operating Expenses": "us-gaap:OperatingExpenses", "Net Income": "us-gaap:NetIncomeLoss",
         "Operating Cash Flow": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
         "Capital Expenditures": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
         "Cash & Equivalents": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
-        "Total Debt": "us-gaap:LongTermDebt",
-        "Shareholders Equity": "us-gaap:StockholdersEquity",
+        "Total Debt": "us-gaap:LongTermDebt", "Shareholders Equity": "us-gaap:StockholdersEquity",
     },
 }
 
 def build_workbook(data, out_path):
-    if openpyxl is None:
-        raise SystemExit("openpyxl is required for Excel output: pip install openpyxl")
+    if openpyxl is None: raise SystemExit("openpyxl is required: pip install openpyxl")
     wb = openpyxl.Workbook()
-    ws = wb.active
-    ws.title = "Historicals"
-    cur = data.get("currency", "USD")
     periods = data["periods"]
-    ws["A1"] = f"{data['company']} ({data['ticker']}) — 5-Year GAAP Historicals"
-    ws["A1"].font = TITLE_FONT
-    ws["A2"] = f"Units: {cur} millions (except % and ratios) | Source: {data['source']}"
-    ws["A2"].font = Font(name="Calibri", size=9, italic=True, color="4B5563")
+    src_rows = [(k, periods[-1], v[-1], data["tags"].get(k, "XBRL"), dt.date.today().isoformat(), data["source"]) for k, v in data["rows"].items()]
+    add_cover_and_sources(wb, f"{data['company']} ({data['ticker']}) — 5-Year GAAP Historicals",
+                          "Auditable 5-year historicals extracted from primary SEC filings with XBRL tag provenance.", data["ticker"], src_rows)
 
-    headers = ["Line Item", "XBRL Tag / Formula"] + periods
-    for c, h in enumerate(headers, 1):
-        cell = ws.cell(4, c, h)
-        cell.font = HDR_FONT
-        cell.fill = HDR_FILL
+    ws = wb.create_sheet("Historicals")
+    add_banner(ws, f"{data['company']} ({data['ticker']}) — 5-Year Historicals", f"Units: {data.get('currency','USD')} millions (except %) | Blue = Reported Input, Black = Formula", 2 + len(periods))
+    for c, h in enumerate(["Line Item", "XBRL Tag / Formula"] + periods, 1):
+        cell = ws.cell(4, c, h); cell.font = F_HDR; cell.fill = FILL_SUB; cell.border = B_HDR
         cell.alignment = Alignment(horizontal="right" if c > 2 else "left")
 
     row_idx, r = {}, 5
-    def write_input(label, vals, tag):
-        nonlocal r
-        row_idx[label] = r
-        ws.cell(r, 1, label).font = BLACK
-        ws.cell(r, 2, tag).font = Font(name="Calibri", size=9, color="6B7280")
+    def w_in(lbl, vals, tag):
+        nonlocal r; row_idx[lbl] = r
+        ws.cell(r, 1, lbl).font = F_LBL; ws.cell(r, 2, tag).font = F_NOTE
         for i, v in enumerate(vals):
-            cell = ws.cell(r, 3 + i, float(v))
-            cell.font = BLUE
-            cell.number_format = "#,##0.0"
+            c = ws.cell(r, 3 + i, float(v)); c.font = F_IN; c.number_format = FMT_USD
         r += 1
-
-    def write_formula(label, desc, formula_fn, fmt="#,##0.0", bold=False):
-        nonlocal r
-        row_idx[label] = r
-        ws.cell(r, 1, label).font = BOLD if bold else BLACK
-        ws.cell(r, 2, desc).font = Font(name="Calibri", size=9, color="6B7280")
+    def w_fm(lbl, desc, fn, fmt=FMT_USD, bold=False):
+        nonlocal r; row_idx[lbl] = r
+        ws.cell(r, 1, lbl).font = F_BOLD if bold else F_LBL; ws.cell(r, 2, desc).font = F_NOTE
         for i in range(len(periods)):
-            col = openpyxl.utils.get_column_letter(3 + i)
-            prev_col = openpyxl.utils.get_column_letter(2 + i) if i > 0 else None
-            cell = ws.cell(r, 3 + i, formula_fn(col, prev_col, i))
-            cell.font = BOLD if bold else BLACK
-            cell.number_format = fmt
-            if bold:
-                cell.fill = SUB_FILL
-                cell.border = BORDER
+            cl = get_column_letter(3 + i); pcl = get_column_letter(2 + i) if i > 0 else None
+            c = ws.cell(r, 3 + i, fn(cl, pcl, i)); c.font = F_FM_B if bold else F_FM; c.number_format = fmt
+            if bold: c.fill = FILL_TOT; c.border = B_TOT
         r += 1
 
     rows, tags = data["rows"], data.get("tags", {})
-    write_input("Revenue", rows["Revenue"], tags.get("Revenue", "Reported"))
-    write_formula("Revenue Growth (%)", "YoY %", lambda c, p, i: "" if i == 0 else f"=IFERROR(({c}{row_idx['Revenue']}-{p}{row_idx['Revenue']})/{p}{row_idx['Revenue']},0)", "0.0%")
-    write_input("Cost of Revenue", rows["Cost of Revenue"], tags.get("Cost of Revenue", "Reported"))
-    write_formula("Gross Profit", "Revenue - Cost of Revenue", lambda c, p, i: f"={c}{row_idx['Revenue']}-{c}{row_idx['Cost of Revenue']}", "#,##0.0", True)
-    write_formula("Gross Margin (%)", "Gross Profit / Revenue", lambda c, p, i: f"=IFERROR({c}{row_idx['Gross Profit']}/{c}{row_idx['Revenue']},0)", "0.0%")
-    write_input("Operating Expenses", rows["Operating Expenses"], tags.get("Operating Expenses", "Reported"))
-    write_formula("Operating Income (EBIT)", "Gross Profit - OpEx", lambda c, p, i: f"={c}{row_idx['Gross Profit']}-{c}{row_idx['Operating Expenses']}", "#,##0.0", True)
-    write_formula("Operating Margin (%)", "EBIT / Revenue", lambda c, p, i: f"=IFERROR({c}{row_idx['Operating Income (EBIT)']}/{c}{row_idx['Revenue']},0)", "0.0%")
-    write_input("Net Income", rows["Net Income"], tags.get("Net Income", "Reported"))
-    write_formula("Net Margin (%)", "Net Income / Revenue", lambda c, p, i: f"=IFERROR({c}{row_idx['Net Income']}/{c}{row_idx['Revenue']},0)", "0.0%")
-    write_input("Operating Cash Flow", rows["Operating Cash Flow"], tags.get("Operating Cash Flow", "Reported"))
-    write_input("Capital Expenditures", rows["Capital Expenditures"], tags.get("Capital Expenditures", "Reported"))
-    write_formula("Free Cash Flow (FCF)", "OCF - CapEx", lambda c, p, i: f"={c}{row_idx['Operating Cash Flow']}-{c}{row_idx['Capital Expenditures']}", "#,##0.0", True)
-    write_formula("FCF Margin (%)", "FCF / Revenue", lambda c, p, i: f"=IFERROR({c}{row_idx['Free Cash Flow (FCF)']}/{c}{row_idx['Revenue']},0)", "0.0%")
-    write_input("Cash & Equivalents", rows["Cash & Equivalents"], tags.get("Cash & Equivalents", "Reported"))
-    write_input("Total Debt", rows["Total Debt"], tags.get("Total Debt", "Reported"))
-    write_formula("Net Debt", "Total Debt - Cash", lambda c, p, i: f"={c}{row_idx['Total Debt']}-{c}{row_idx['Cash & Equivalents']}", "#,##0.0")
-    write_input("Shareholders Equity", rows["Shareholders Equity"], tags.get("Shareholders Equity", "Reported"))
-    write_formula("Invested Capital", "Debt + Equity - Cash", lambda c, p, i: f"={c}{row_idx['Total Debt']}+{c}{row_idx['Shareholders Equity']}-{c}{row_idx['Cash & Equivalents']}", "#,##0.0")
-    write_formula("Pre-Tax ROIC (%)", "EBIT / Invested Capital", lambda c, p, i: f"=IFERROR({c}{row_idx['Operating Income (EBIT)']}/{c}{row_idx['Invested Capital']},0)", "0.0%", True)
-    write_formula("ROE (%)", "Net Income / Equity", lambda c, p, i: f"=IFERROR({c}{row_idx['Net Income']}/{c}{row_idx['Shareholders Equity']},0)", "0.0%")
+    w_in("Revenue", rows["Revenue"], tags.get("Revenue", "Reported"))
+    w_fm("Revenue Growth (%)", "YoY %", lambda c, p, i: "" if i == 0 else f"=IFERROR(({c}{row_idx['Revenue']}-{p}{row_idx['Revenue']})/{p}{row_idx['Revenue']},0)", FMT_PCT)
+    w_in("Cost of Revenue", rows["Cost of Revenue"], tags.get("Cost of Revenue", "Reported"))
+    w_fm("Gross Profit", "Revenue - COGS", lambda c, p, i: f"={c}{row_idx['Revenue']}-{c}{row_idx['Cost of Revenue']}", FMT_USD, True)
+    w_fm("Gross Margin (%)", "GP / Revenue", lambda c, p, i: f"=IFERROR({c}{row_idx['Gross Profit']}/{c}{row_idx['Revenue']},0)", FMT_PCT)
+    w_in("Operating Expenses", rows["Operating Expenses"], tags.get("Operating Expenses", "Reported"))
+    w_fm("Operating Income (EBIT)", "GP - OpEx", lambda c, p, i: f"={c}{row_idx['Gross Profit']}-{c}{row_idx['Operating Expenses']}", FMT_USD, True)
+    w_fm("Operating Margin (%)", "EBIT / Revenue", lambda c, p, i: f"=IFERROR({c}{row_idx['Operating Income (EBIT)']}/{c}{row_idx['Revenue']},0)", FMT_PCT)
+    w_in("Net Income", rows["Net Income"], tags.get("Net Income", "Reported"))
+    w_in("Operating Cash Flow", rows["Operating Cash Flow"], tags.get("Operating Cash Flow", "Reported"))
+    w_in("Capital Expenditures", rows["Capital Expenditures"], tags.get("Capital Expenditures", "Reported"))
+    w_fm("Free Cash Flow (FCF)", "OCF - CapEx", lambda c, p, i: f"={c}{row_idx['Operating Cash Flow']}-{c}{row_idx['Capital Expenditures']}", FMT_USD, True)
+    w_in("Cash & Equivalents", rows["Cash & Equivalents"], tags.get("Cash & Equivalents", "Reported"))
+    w_in("Total Debt", rows["Total Debt"], tags.get("Total Debt", "Reported"))
+    w_in("Shareholders Equity", rows["Shareholders Equity"], tags.get("Shareholders Equity", "Reported"))
+    w_fm("Invested Capital", "Debt + Equity - Cash", lambda c, p, i: f"={c}{row_idx['Total Debt']}+{c}{row_idx['Shareholders Equity']}-{c}{row_idx['Cash & Equivalents']}", FMT_USD)
+    w_fm("Pre-Tax ROIC (%)", "EBIT / Invested Capital", lambda c, p, i: f"=IFERROR({c}{row_idx['Operating Income (EBIT)']}/{c}{row_idx['Invested Capital']},0)", FMT_PCT, True)
 
-    ws.column_dimensions["A"].width = 28
-    ws.column_dimensions["B"].width = 44
-    for i in range(len(periods)):
-        ws.column_dimensions[openpyxl.utils.get_column_letter(3 + i)].width = 14
+    last_col = get_column_letter(2 + len(periods))
+    add_name(wb, "REV_LATEST", "Historicals", f"${last_col}${row_idx['Revenue']}")
+    add_name(wb, "FCF_LATEST", "Historicals", f"${last_col}${row_idx['Free Cash Flow (FCF)']}")
+    ws.column_dimensions["A"].width = 28; ws.column_dimensions["B"].width = 44
+    for i in range(len(periods)): ws.column_dimensions[get_column_letter(3 + i)].width = 14
     ws.freeze_panes = "C5"
-    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
-    wb.save(out_path)
-    print(f"Wrote {out_path} ({len(periods)} periods, 100% dynamic derived formulas).")
 
-def main():
-    p = argparse.ArgumentParser(description="Build 5-year historicals Excel workbook (historicals-from-filings.xlsx)")
-    p.add_argument("--out", default="historicals-from-filings.xlsx", help="Output .xlsx path")
-    p.add_argument("--fixture", help="Optional JSON fixture path (defaults to built-in template fixture)")
-    args = p.parse_args()
-    data = json.load(open(args.fixture)) if args.fixture else SAMPLE_DATA
-    build_workbook(data, args.out)
+    ws_chk = wb.create_sheet("Checks")
+    add_banner(ws_chk, "Automated Model Integrity Checks", "All assertions must evaluate to TRUE.", 4)
+    ws_chk["A4"] = "ALL_CHECKS_PASS"; ws_chk["A4"].font = F_BOLD; ws_chk["C4"] = "=AND(C6:C7)"; ws_chk["C4"].font = F_FM_B
+    add_name(wb, "ALL_CHECKS_PASS", "Checks", "$C$4")
+    ws_chk.cell(6, 1, "Positive Revenue All Periods").font = F_LBL; ws_chk.cell(6, 3, f"=MIN(Historicals!C{row_idx['Revenue']}:{last_col}{row_idx['Revenue']})>0").font = F_FM_B
+    ws_chk.cell(7, 1, "Positive Equity All Periods").font = F_LBL; ws_chk.cell(7, 3, f"=MIN(Historicals!C{row_idx['Shareholders Equity']}:{last_col}{row_idx['Shareholders Equity']})>0").font = F_FM_B
+    ws_chk.column_dimensions["A"].width = 36; ws_chk.column_dimensions["C"].width = 16
+    finalize(wb, out_path, {"template": "historicals-from-filings", "ticker": data["ticker"]})
 
 if __name__ == "__main__":
-    main()
+    p = argparse.ArgumentParser(description="Build 5-year historicals Excel workbook (BASELINE_STANDARD v1.0)")
+    p.add_argument("--out", default="historicals-from-filings.xlsx")
+    p.add_argument("--fixture", help="Optional JSON fixture path")
+    args = p.parse_args()
+    build_workbook(json.load(open(args.fixture)) if args.fixture else SAMPLE_DATA, args.out)

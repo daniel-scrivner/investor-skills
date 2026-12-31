@@ -1,0 +1,4 @@
+interface:
+  display_name: "Map Themes And Ecosystems"
+  short_description: "Maps themes by disclosed revenue exposure and traces two-way supplier/customer ecosystems."
+  default_prompt: "Use the map-themes-and-ecosystems skill for this investing request."

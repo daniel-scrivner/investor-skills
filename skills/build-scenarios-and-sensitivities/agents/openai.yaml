@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Scenarios And Sensitivities"
+  short_description: "Builds Bear/Base/Bull CHOOSE scenario selectors, formula sensitivity grids, and tornado rankings."
+  default_prompt: "Use the build-scenarios-and-sensitivities skill for this investing request."

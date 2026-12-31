@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.8+ with optional openpyxl (pip install openpyxl). Runs 100% offline.
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "1.0.0"
+  version: "2.0.0"
   date: "2026-12-31"
 ---
 
@@ -23,6 +23,7 @@ python3 scripts/audit_model.py path/to/model.xlsx
 
 ## What the Auditor Checks
 
+0. **ALL_CHECKS_PASS (Critical):** Verifies `Checks!C4` (`ALL_CHECKS_PASS`) is `TRUE` and rejects forbidden `TABLE()` data tables.
 1. **Formula errors (Critical):** Flags every `#REF!`, `#DIV/0!`, `#VALUE!`, `#NAME?`, `#N/A`, `#NUM!`, or `#NULL!` cell across all tabs.
 2. **Balance-sheet tie-out (Critical):** Checks any row labeled `Balance Check` and fails if any period deviates from `0.00` by more than `0.01`.
 3. **Static workbook check (Critical):** Fails if the workbook contains zero live Excel formulas.
@@ -49,3 +50,7 @@ python3 scripts/audit_model.py path/to/model.xlsx
 <!-- partial:no-investment-advice -->
 **Not investment advice.** This skill is a research tool, not investment advice. It does not recommend buying, selling, or holding any security, set price targets, or give personalized allocation advice. A human must review primary filings and sign off before relying on any output.
 <!-- /partial -->
+
+
+## Automated Audit Scope & Manual Pre-Delivery Checks
+`audit_model.py` verifies formula errors, `TABLE()` formula strings, `Checks!C4`, and sheet headers. Before final delivery, also verify manually or via LibreOffice recalculation that: (1) `ALL_CHECKS_PASS` evaluates explicitly to `TRUE`, (2) balance-sheet tolerance meets `0.01` where applicable, (3) no formulas mix hardcoded constants with cell references, and (4) no native Excel Data Tables exist.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Portfolio Tracker"
+  short_description: "Builds local Excel and Google Sheets (GOOGLEFINANCE) portfolio trackers with zero logins."
+  default_prompt: "Use the build-portfolio-tracker skill for this investing request."

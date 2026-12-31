@@ -1,0 +1,6 @@
+{
+  "workbook": "five-year-forecast.xlsx",
+  "as_of": "2026-12-31",
+  "all_checks_pass": true,
+  "template": "five-year-forecast"
+}

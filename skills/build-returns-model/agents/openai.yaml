@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Returns Model"
+  short_description: "Builds LBO and holding-period returns models (Sources & Uses, debt schedule, IRR/MOIC bridge)."
+  default_prompt: "Use the build-returns-model skill for this investing request."

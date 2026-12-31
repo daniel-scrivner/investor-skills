@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maintain Research Notebook"
+  short_description: "Maintains Git-diffable ./research/<TICKER>/ thesis logs, invalidation triggers, and decision journals."
+  default_prompt: "Use the maintain-research-notebook skill for this investing request."

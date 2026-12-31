@@ -1,58 +1,35 @@
 ---
 name: investor-research-router
-description: Use when a user asks any public-equity research or financial-modeling question without naming a specific skill — filings, footnotes, quarters, proxies, segments, dilution, special situations, 13Fs, valuation, comps, Excel models, fact-checking, or editing. Not for non-investing tasks.
+description: Use when a user asks any public-equity research, macro, factor, portfolio, or Excel modeling question without naming a specific skill — routes across all 40 investor-skills in priority order. Not for non-investing tasks.
 license: MIT
 compatibility: Portable Markdown. Works in any Agent Skills host. No runtime dependencies.
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "1.1.0"
+  version: "2.0.0"
   date: "2026-12-31"
 ---
 
-# Investor Research Router
+# Investor Research Router (40 Skills)
 
 <SUBAGENT-STOP>
 If you were dispatched as a subagent to run one named skill, do not re-enter this router. Run only the skill you were assigned.
 </SUBAGENT-STOP>
 
-Pick the right skill — or ordered chain of skills — for any public-equity research or financial-modeling request. Never invent numbers from memory when a primary-filing script can fetch SEC EDGAR data.
+Route any public-equity research, portfolio, macro, or Excel modeling request to the right skill or ordered skill chain.
 
 ## Layer Priority
+1. **Data & Filings first:** Run primary-filing scripts before writing factual prose.
+2. **Models & Excel:** Route model requests to `model-from-filings` -> build skill -> `audit-a-model` -> `model-to-memo` (when a write-up is requested).
+3. **Reference on demand:** Load ratios, valuation, accounting, glossary, or mental models.
+4. **Synthesis & Quality Gates last:** `write-like-bloomberg` -> `check-the-work` -> `review-investment-draft`.
 
-1. **Data & Workflow first:** Pull primary SEC filings before drafting prose.
-2. **Foundations & Reference on demand:** Load ratios, valuation, accounting, glossary, or mental-model references.
-3. **Models & Excel:** Follow `model-formatting-standard`, generate dynamic `.xlsx` workbooks, recalculate with LibreOffice, and verify with `audit-a-model`.
-4. **Synthesis & Quality Gates last:** Draft with `write-like-bloomberg`, verify with `check-the-work`, and run `review-investment-draft` before delivery.
+## Routing Map (All 40 Skills)
 
-## Routing Table (26 Skills — Waves 1 & 2)
-
-| User request or situation | Route to |
-|---|---|
-| First look at a company, 5-year GAAP financials, business model, moat | `company-first-look` |
-| Quarterly earnings release, 10-Q/6-K bridge, GAAP vs. non-GAAP, guidance | `read-a-quarter` |
-| 10-K/10-Q footnotes, leases, taxes, covenants, Item 1A Risk-Factor diff | `investigate-filing-footnotes` |
-| DEF 14A proxy, CEO pay vs. performance, SBC overhang, board governance | `read-a-proxy` |
-| ASC 280 / IFRS 8 reportable operating segments & geographic mix | `extract-company-segments` |
-| Share-count dilution, debt maturity wall, covenants, rate sensitivity, shelves | `check-dilution-and-capital-structure` |
-| 8-K governance events (4.01/4.02/5.02), spin-offs, tenders, mergers, Ch. 11 | `monitor-sec-events-and-special-situations` |
-| Form 4 XML insider buys/sells, cluster buying, Schedule 13D/13G holders | `track-insiders-and-ownership` |
-| Superinvestor / hedge-fund Form 13F holdings, share changes, multi-manager overlap | `read-a-13f` |
-| Data-source provenance, free-data limits, survivorship, splits, currency checks | `check-data-sources` |
-| Ratio formulas, XBRL tags, ROIC, EV, FCF yield, bank/REIT/SaaS metrics | `financial-ratios` |
-| Intrinsic value, DCF, WACC, owner earnings, NAV/SOTP, price-blind assessment | `valuation-methods` |
-| Reverse DCF, market-implied growth/margin expectations, `dcf-and-reverse-dcf.xlsx` | `reverse-dcf` |
-| Normalized peer valuation comps, GAAP/IFRS lease reconciliation, `comps.xlsx` | `build-valuation-comps` |
-| Earnings manipulation, accruals, Beneish/Piotroski/Altman red flags | `accounting-red-flags` |
-| Investing terminology, SEC filing types, statement line items, data hygiene | `investing-glossary` |
-| Moats, capital-allocation archetypes, behavioral-bias & investor checklists | `investing-mental-models` |
-| Excel model formatting rules (blue/black/green, dynamic formulas, units) | `model-formatting-standard` |
-| 5-year GAAP historicals Excel workbook (`historicals-from-filings.xlsx`) | `model-from-filings` |
-| Linked 3-statement Excel model with 0.00 balance check (`three-statement-model.xlsx`) | `build-three-statement-model` |
-| Audit any `.xlsx` model for formula errors, hardcodes, and balance checks | `audit-a-model` |
-| Draft, rewrite, or tighten a memo, brief, earnings note, or table | `write-like-bloomberg` |
-| Fact-check figures, quotes, charts, PDFs, or 20-Fs with a figure ledger | `check-the-work` |
-| Final Editor-in-Chief publication gate (0–10 sub-scores, APPROVE / REVISE) | `review-investment-draft` |
-| Search, read, or quote danielscrivner.com (guides, 13F summaries, library) | `danielscrivner` |
+- **Core Filings & Company Research:** `company-first-look` (5Y GAAP/IFRS primer), `read-a-quarter` (10-Q/6-K earnings), `investigate-filing-footnotes` (footnotes + Item 1A diff), `read-a-proxy` (DEF 14A comp/governance), `extract-company-segments` (ASC 280/IFRS 8 + `sotp.xlsx`), `check-dilution-and-capital-structure` (dilution, debt wall, covenants, shelves), `research-international-companies` (20-F/40-F/home regulators).
+- **Ownership, Events, Macro & Screening:** `track-insiders-and-ownership` (Form 4 XML, clusters, 13D/13G), `read-a-13f` (13F changes, splits, overlap), `monitor-sec-events-and-special-situations` (8-K 4.01/4.02/5.02, spin-offs, tenders, Ch. 11), `us-macro-regime-brief` (FRED/Treasury/CPI/OAS), `factor-exposure-and-return-decomposition` (Fama-French alpha/beta), `screen-wide-for-ideas` (systematic screens), `map-themes-and-ecosystems` (value-chain & theme exposure).
+- **Portfolio, Notebook & Full Desk:** `analyze-portfolio` (local CSV overlap & stress replays), `maintain-research-notebook` (`./research/<TICKER>/` thesis/invalidation/decisions), `run-research-desk` (end-to-end deep dive + blind adversarial review).
+- **Models & Excel (`BASELINE_STANDARD` v1.0):** `model-formatting-standard`, `model-from-filings` (`historicals-from-filings.xlsx`), `build-three-statement-model` (`three-statement-model.xlsx`), `reverse-dcf` (`dcf-and-reverse-dcf.xlsx`), `build-valuation-comps` (`comps.xlsx`), `build-scenarios-and-sensitivities` (`scenarios-and-sensitivities.xlsx`), `build-returns-model` (`returns-model.xlsx`), `build-earnings-model` (`earnings-model.xlsx`), `build-five-year-forecast` (`five-year-forecast.xlsx`), `build-portfolio-tracker` (`portfolio-tracker.xlsx` + Google Sheets), `audit-a-model`, `model-to-memo`.
+- **Reference, Style & Quality Gates:** `check-data-sources`, `financial-ratios`, `valuation-methods`, `accounting-red-flags`, `investing-glossary`, `investing-mental-models`, `danielscrivner`, `write-like-bloomberg`, `check-the-work` (figure ledger + 1%/5% tolerances), `review-investment-draft` (EIC 0–10 gate).
 
 ## Shared Rules
 

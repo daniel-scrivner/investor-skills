@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Five Year Forecast"
+  short_description: "Builds 5-year operating forecasts with growth fade, ROIC compounding, and scenario fans."
+  default_prompt: "Use the build-five-year-forecast skill for this investing request."

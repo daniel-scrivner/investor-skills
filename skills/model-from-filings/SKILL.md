@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.8+ with optional openpyxl (pip install openpyxl). Optional LibreOffice for formula recalculation.
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "1.0.0"
+  version: "2.0.0"
   date: "2026-12-31"
 ---
 
@@ -38,6 +38,14 @@ python3 ../audit-a-model/scripts/audit_model.py /tmp/historicals-from-filings.xl
 
 ## Shared Rules
 
+<!-- partial:model-formatting-standard -->
+### Modeling Baseline Standard (v1.0)
+Follow `model-formatting-standard` (FAST + Wall Street visual standard):
+- **Tab flow:** `Cover` -> `Sources` (filing provenance ledger) -> `Drivers` (Bear/Base/Bull + `CHOOSE`) -> Statement/Valuation tabs (100% formulas in calc cells) -> `Checks` (rolling up to named range `ALL_CHECKS_PASS`).
+- **Styling:** Arial 10pt; Blue `#0000FF` inputs, Black `#000000` same-sheet formulas, Green `#008000` cross-sheet links; navy `#1F4E79` banners, slate `#D9E1F2` subtotals, grey `#F2F2F2` totals/checks; explicit units in every sheet header.
+- **Integrity:** Beginning-of-period debt interest (zero circularity), formula-only sensitivity grids (no `TABLE()`), cell-level SEC filing comments, Named Ranges + sidecar `manifest.json`, 5-year forecast cap, and mandatory LibreOffice recalculation + `audit-a-model` verification before delivery.
+<!-- /partial -->
+
 <!-- partial:gaap-first -->
 **GAAP/IFRS first.** Lead with reported GAAP or IFRS figures before any non-GAAP or adjusted metric. Show adjusted figures beside GAAP, never instead of them, and name the adjustments.
 <!-- /partial -->
@@ -53,3 +61,6 @@ python3 ../audit-a-model/scripts/audit_model.py /tmp/historicals-from-filings.xl
 <!-- partial:no-investment-advice -->
 **Not investment advice.** This skill is a research tool, not investment advice. It does not recommend buying, selling, or holding any security, set price targets, or give personalized allocation advice. A human must review primary filings and sign off before relying on any output.
 <!-- /partial -->
+
+
+**Template Gate:** Running without `--fixture` generates demonstration sample financials only. Replace every sample input and source entry with verified primary-filing data (and insert a `Drivers` tab after `Sources` when expanding to a forecast) before analysis or delivery.

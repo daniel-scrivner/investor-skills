@@ -1,5 +1,12 @@
 # Test results and limits
 
+## v3.0.0 (Wave 3 — Complete 40-Skill Catalog + BASELINE_STANDARD v1.0, December 31, 2026)
+
+- **Complete 40-skill catalog:** Added all 14 Wave 3 skills (8 core research/macro/factor/portfolio/notebook/desk skills + 6 institutional Excel/model skills). `drafts/` is now empty.
+- **`BASELINE_STANDARD.md` v1.0 alignment:** All 10 model skills and all 10 shipped templates (plus the Google Sheets `GOOGLEFINANCE` copy = 11 `.xlsx` files in `templates/models/`) follow `BASELINE_STANDARD` v1.0 (Arial 10pt, `#1F4E79` navy / `#D9E1F2` slate / `#F2F2F2` grey, `Cover` -> `Sources` -> `Drivers` -> Statements -> `Checks` with `ALL_CHECKS_PASS`, Named Ranges, sidecar `.manifest.json`, zero circularity, formula-only sensitivity grids).
+- **Live SEC XBRL 3-statement & DCF/Reverse-DCF generators:** Upgraded `build-three-statement-model` and `reverse-dcf` with full cell-level SEC EDGAR XBRL citations (75 citations on COST 3-statement, 40 citations on COST DCF/Reverse DCF, `bs_max_err_m = 0`, `ALL_CHECKS_PASS = TRUE`).
+- **Verification:** `check: ok`, `leak-scan: clean`, all unit tests pass, all 11 Excel templates pass `audit-a-model` with 0 critical errors, routing eval >= 90% across all 40 skills, Codex CLI cross-model review completed.
+
 ## v2.1.0 (Wave 2 — 26 Skills Including Institutional Excel Models, December 31, 2026)
 
 - **Catalog expansion:** Added 14 new skills (10 core research + 4 institutional Excel model skills) and upgraded 7 Wave 1 skills, bringing the catalog to 26 skills with the new `models` pack.

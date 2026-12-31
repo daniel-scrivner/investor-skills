@@ -1,6 +1,6 @@
-# investor-skills (v2.1.0)
+# investor-skills (v3.0.0)
 
-> 26 open-source Agent Skills for public-equity investors: SEC EDGAR filings, quarters, proxies, segments, dilution, special situations, 13Fs, valuation, institutional Excel models, Bloomberg-grade editing, and fact-checking.
+> 40 open-source Agent Skills for public-equity investors: SEC EDGAR filings, international issuers, macro, factors, screening, notebooks, portfolio analysis, 10 BASELINE_STANDARD Excel models, Bloomberg-grade editing, and fact-checking.
 
 ## Docs
 - [README](https://github.com/daniel-scrivner/investor-skills/blob/main/README.md)
@@ -35,3 +35,17 @@
 - [check-the-work](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/check-the-work/SKILL.md): Checks drafts and charts against primary filings, PDFs, and 20-Fs with a figure ledger.
 - [review-investment-draft](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/review-investment-draft/SKILL.md): Editor-in-Chief publication gate with 0–10 sub-scores and APPROVE / REVISE.
 - [danielscrivner](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/danielscrivner/SKILL.md): Searches, reads and quotes danielscrivner.com, with links.
+- [factor-exposure-and-return-decomposition](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/factor-exposure-and-return-decomposition/SKILL.md): Runs Fama-French time-series factor regressions (alpha, beta, SMB/HML/RMW/CMA/Mom, Sharpe).
+- [us-macro-regime-brief](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/us-macro-regime-brief/SKILL.md): Pulls official FRED/Treasury/BLS series for yield curve, inflation, labor, and credit spreads.
+- [screen-wide-for-ideas](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/screen-wide-for-ideas/SKILL.md): Runs reproducible raw-filing equity screens with weight sensitivity and random audits.
+- [maintain-research-notebook](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/maintain-research-notebook/SKILL.md): Maintains Git-diffable ./research/<TICKER>/ thesis logs, invalidation triggers, and decision journals.
+- [map-themes-and-ecosystems](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/map-themes-and-ecosystems/SKILL.md): Maps themes by disclosed revenue exposure and traces two-way supplier/customer ecosystems.
+- [research-international-companies](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/research-international-companies/SKILL.md): Researches non-US issuers via Form 20-F/40-F/6-K and home regulators in local currency.
+- [analyze-portfolio](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/analyze-portfolio/SKILL.md): Analyzes local portfolio CSVs for concentration, overlap, and historical stress-period replays.
+- [run-research-desk](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/run-research-desk/SKILL.md): Orchestrates an end-to-end buy-side deep dive with blind adversarial review and EIC gate.
+- [build-scenarios-and-sensitivities](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/build-scenarios-and-sensitivities/SKILL.md): Builds Bear/Base/Bull CHOOSE scenario selectors, formula sensitivity grids, and tornado rankings.
+- [build-returns-model](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/build-returns-model/SKILL.md): Builds LBO and holding-period returns models (Sources & Uses, debt schedule, IRR/MOIC bridge).
+- [build-earnings-model](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/build-earnings-model/SKILL.md): Builds quarterly earnings models with standalone quarters, GAAP bridges, and guidance vs. actual.
+- [build-five-year-forecast](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/build-five-year-forecast/SKILL.md): Builds 5-year operating forecasts with growth fade, ROIC compounding, and scenario fans.
+- [build-portfolio-tracker](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/build-portfolio-tracker/SKILL.md): Builds local Excel and Google Sheets (GOOGLEFINANCE) portfolio trackers with zero logins.
+- [model-to-memo](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/model-to-memo/SKILL.md): Reads Named Ranges, Checks, and Sources from any .xlsx model into a cited research memo.
