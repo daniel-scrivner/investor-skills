@@ -14,6 +14,7 @@ Checks:
    A figure in a Markdown table with no unit of its own takes it from the row label or the column heading. With none
    there, it is read as the full amount, and the message says so when that fails. The scale of a heading is not used for
    a figure marked x, a row per share or a row that counts things, such as employees.
+   "(45.3)" alone in a table cell is read as a loss or a deduction, so it fits a row of either sign.
 4. Exits 0 on pass (no critical/missing/schema errors), 1 on failure. Never modifies files.
 """
 import ast, json, operator, re, sys
@@ -30,7 +31,7 @@ FILLER = set("in us of and reported diluted basic common".split())
 PCT = r"%|percent\b|per cent\b|percentage[ -]points?\b|pct\b|ppts?\b|pp\b|basis[ -]points?\b|bps?\b"
 CUR = r"(?:[A-Z]{1,2}\$|[$€£¥]|\b(?-i:" + "|".join(CODES).upper() + r")\s?)"
 WORDS = "|".join(sorted((w for w in UNIT if len(w) > 1), key=len, reverse=True))
-NUM = re.compile(r"(?<![\w.,/-])(?P<cur>" + CUR + r")?\s?(?P<neg>[-−])?\s?(?P<n>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?:[\s-]?(?P<u>" + WORDS + r")\b|\s?(?P<u1>[kmbt])\b)?(?:[\s-]?(?P<pct>" + PCT + r"))?(?P<odd>[a-z]+)?", re.I)
+NUM = re.compile(r"(?<![\w.,/-])(?:(?P<neg0>[-−])(?=" + CUR + r"))?(?P<cur>" + CUR + r")?\s?(?P<neg>[-−])?\s?(?P<n>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?:[\s-]?(?P<u>" + WORDS + r")\b|\s?(?P<u1>[kmbt])\b)?(?:[\s-]?(?P<pct>" + PCT + r"))?(?P<odd>[a-z]+)?", re.I)
 
 OPS = {
     ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
@@ -114,10 +115,14 @@ def extract_draft_numbers(text):
             v, word, cur = float(raw), (m.group("u") or m.group("u1") or "").lower(), (m.group("cur") or "").strip().lower()
             if not word and not m.group("pct") and not cur and 1900 <= v <= 2100 and raw == m.group("n") and "." not in raw:
                 continue
-            if m.group("neg"): v = -v
+            if m.group("neg") or m.group("neg0"): v = -v
+            # "(45.3)" alone in a cell is how accounts print a loss or a deduction, so a row of either sign fits it
+            left, right = line[:m.start()].rsplit("|", 1)[-1].strip(), line[m.end():].split("|", 1)[0].strip()
+            in_brackets = in_table and re.fullmatch(CUR + r"?\s?\(", left, re.I) is not None and right[:1] == ")" and right[1:].strip() in ("", "%", "x")
             money = MONEY.get(cur) or MONEY.get(cur[-1:]) if cur else None
             kind, scale, note = "money" if money else "plain", UNIT.get(word, 1.0), ""
             if m.group("pct"): kind, scale = "rate", unit_of(m.group("pct"))[1]
+            elif in_brackets and right[1:].strip() == "%": kind, scale = "rate", 0.01
             elif m.group("odd") and money: note = f"'{m.group('odd')}' is not a known unit"
             elif money and not word and CROOKED.match(line, m.end()): note = f"'{CROOKED.match(line, m.end()).group(1)}' is not a known unit there"
             elif not word and in_table and not re.match(r"\s?(?:x|times)\b", line[m.end("n"):], re.I):
@@ -127,16 +132,17 @@ def extract_draft_numbers(text):
                     if at: kind, scale, money = at[0] if at[0] in ("rate", "money") else "money" if money else "plain", at[1], money or at[2]
                     else: note = "no unit in the row label or the column heading, so it was read as the full amount"
             slack = min(0.05, 0.5 * 10 ** -(len(raw.split(".")[1]) if "." in raw else 0))   # rounding, in the last digit printed
-            out.append((i, m.group(0).strip(), v, kind, scale, money, slack, note))
+            out.append((i, m.group(0).strip(), v, kind, scale, money, slack, note, in_brackets))
     return out
 
 def agrees(figure, row):
-    _, _, v, kind, scale, money, slack, note = figure
+    _, _, v, kind, scale, money, slack, note, in_brackets = figure
     value, r_kind, r_scale, r_money = row
     if "not a known unit" in note: return False
     fits = {"rate": ("rate", "fraction", None), "money": ("money", "scale", None)}.get(kind, ("money", "count", "fraction", "scale", None))
     if r_kind not in fits or not same_money(money, r_money): return False
     a, b = v * scale, value * r_scale
+    if in_brackets and b < 0: a = -abs(a)
     return rel_gap(a, b) <= 0.01 or abs(a - b) <= slack * scale + 1e-12
 
 def verify(draft_path, ledger_path):

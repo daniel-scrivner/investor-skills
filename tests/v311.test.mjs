@@ -227,3 +227,13 @@ test('ledger.py: true rows of a statement under a heading with a scale all pass,
   }
   for (const text of ['$987.6 crore', '$987.6 (billion)']) assert.equal(against(`Revenue was ${text}.`, row('x', 987.6, 'USD')).code, 1, text);
 });
+
+test('ledger.py: a loss in brackets passes, a wrong one does not, and a minus before the currency sign counts', () => {
+  const rows = [[-45.3, 'USD million'], [-12.5, '%'], [30, 'USD million']].map(([value, unit], i) => ({ id: `r${i}`, label: 'x', value, unit, source: 's', tag_or_series: 't', period: 'FY26', url: 'https://example.com' }));
+  const home = fresh(); fs.writeFileSync(path.join(home, 'l.json'), JSON.stringify(rows));
+  const code = (draft) => { fs.writeFileSync(path.join(home, 'd.md'), draft); return program('python3', [at('skills', 'check-the-work', 'scripts', 'ledger.py'), 'd.md', 'l.json'], home).code; };
+  const cell = (label, x) => `| Metric | FY26 ($M) |\n|---|---|\n| ${label} | ${x} |`;
+  for (const [label, x] of [['Net loss', '(45.3)'], ['Net loss', '($45.3)'], ['Net loss', '$(45.3)'], ['Growth', '(12.5%)'], ['Growth', '(12.5)%'], ['Tax paid', '(30.0)']]) assert.equal(code(cell(label, x)), 0, x);
+  for (const x of ['(54.3)', '45.3', '(45.3%)']) assert.equal(code(cell('Net income', x)), 1, x);
+  assert.equal(code('The loss was -$45.3 million.'), 0); assert.equal(code('It was -$30.0 million.'), 1);
+});
