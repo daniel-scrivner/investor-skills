@@ -5,16 +5,19 @@ try:
     import openpyxl
     from openpyxl.styles import Font, PatternFill, Alignment
 except ImportError:
-    raise SystemExit("openpyxl is required: pip install openpyxl")
+    openpyxl = None
 
-BLUE = Font(name="Calibri", size=10, color="0000FF")
-BLACK = Font(name="Calibri", size=10, color="000000")
-BOLD = Font(name="Calibri", size=10, bold=True, color="000000")
-HDR_FONT = Font(name="Calibri", size=10, bold=True, color="FFFFFF")
-HDR_FILL = PatternFill("solid", fgColor="1F2937")
-TITLE = Font(name="Calibri", size=13, bold=True, color="1F2937")
+if openpyxl is not None:
+    BLUE = Font(name="Calibri", size=10, color="0000FF")
+    BLACK = Font(name="Calibri", size=10, color="000000")
+    BOLD = Font(name="Calibri", size=10, bold=True, color="000000")
+    HDR_FONT = Font(name="Calibri", size=10, bold=True, color="FFFFFF")
+    HDR_FILL = PatternFill("solid", fgColor="1F2937")
+    TITLE = Font(name="Calibri", size=13, bold=True, color="1F2937")
 
 def build(out_path):
+    if openpyxl is None:
+        raise SystemExit("openpyxl is required for Excel output: pip install openpyxl")
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "DCF and Reverse DCF"

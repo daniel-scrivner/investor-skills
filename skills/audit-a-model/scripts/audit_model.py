@@ -4,7 +4,7 @@ import argparse, re, sys
 try:
     import openpyxl
 except ImportError:
-    raise SystemExit("openpyxl is required: pip install openpyxl")
+    openpyxl = None
 
 EXCEL_ERRORS = {"#REF!", "#DIV/0!", "#VALUE!", "#NAME?", "#N/A", "#NUM!", "#NULL!"}
 
@@ -14,6 +14,8 @@ def normalize_formula(f):
     return re.sub(r"[A-Z]+\d+", "CELL", f)
 
 def audit(path):
+    if openpyxl is None:
+        raise SystemExit("openpyxl is required: pip install openpyxl")
     wb_f = openpyxl.load_workbook(path, data_only=False)
     wb_v = openpyxl.load_workbook(path, data_only=True)
     critical, warnings = [], []

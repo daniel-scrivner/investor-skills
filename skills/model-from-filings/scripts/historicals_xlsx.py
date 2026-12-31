@@ -5,16 +5,17 @@ try:
     import openpyxl
     from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 except ImportError:
-    raise SystemExit("openpyxl is required for Excel output: pip install openpyxl")
+    openpyxl = None
 
-BLUE = Font(name="Calibri", size=10, color="0000FF")
-BLACK = Font(name="Calibri", size=10, color="000000")
-BOLD = Font(name="Calibri", size=10, bold=True, color="000000")
-HDR_FONT = Font(name="Calibri", size=10, bold=True, color="FFFFFF")
-TITLE_FONT = Font(name="Calibri", size=13, bold=True, color="1F2937")
-HDR_FILL = PatternFill("solid", fgColor="1F2937")
-SUB_FILL = PatternFill("solid", fgColor="F3F4F6")
-BORDER = Border(bottom=Side(border_style="thin", color="D1D5DB"))
+if openpyxl is not None:
+    BLUE = Font(name="Calibri", size=10, color="0000FF")
+    BLACK = Font(name="Calibri", size=10, color="000000")
+    BOLD = Font(name="Calibri", size=10, bold=True, color="000000")
+    HDR_FONT = Font(name="Calibri", size=10, bold=True, color="FFFFFF")
+    TITLE_FONT = Font(name="Calibri", size=13, bold=True, color="1F2937")
+    HDR_FILL = PatternFill("solid", fgColor="1F2937")
+    SUB_FILL = PatternFill("solid", fgColor="F3F4F6")
+    BORDER = Border(bottom=Side(border_style="thin", color="D1D5DB"))
 
 SAMPLE_DATA = {
     "company": "Sample Industrial Corp (Template)",
@@ -47,6 +48,8 @@ SAMPLE_DATA = {
 }
 
 def build_workbook(data, out_path):
+    if openpyxl is None:
+        raise SystemExit("openpyxl is required for Excel output: pip install openpyxl")
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "Historicals"

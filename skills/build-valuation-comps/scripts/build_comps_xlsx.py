@@ -5,14 +5,15 @@ try:
     import openpyxl
     from openpyxl.styles import Font, PatternFill, Alignment
 except ImportError:
-    raise SystemExit("openpyxl is required: pip install openpyxl")
+    openpyxl = None
 
-BLUE = Font(name="Calibri", size=10, color="0000FF")
-BLACK = Font(name="Calibri", size=10, color="000000")
-BOLD = Font(name="Calibri", size=10, bold=True, color="000000")
-HDR_FONT = Font(name="Calibri", size=10, bold=True, color="FFFFFF")
-HDR_FILL = PatternFill("solid", fgColor="1F2937")
-SUB_FILL = PatternFill("solid", fgColor="F3F4F6")
+if openpyxl is not None:
+    BLUE = Font(name="Calibri", size=10, color="0000FF")
+    BLACK = Font(name="Calibri", size=10, color="000000")
+    BOLD = Font(name="Calibri", size=10, bold=True, color="000000")
+    HDR_FONT = Font(name="Calibri", size=10, bold=True, color="FFFFFF")
+    HDR_FILL = PatternFill("solid", fgColor="1F2937")
+    SUB_FILL = PatternFill("solid", fgColor="F3F4F6")
 
 PEERS = [
     ("Target Co (TGTX)", 95.0, 444.0, -2880.0, 15456.0, 4019.0, 3401.0, 2610.0, 2540.0),
@@ -23,6 +24,8 @@ PEERS = [
 ]
 
 def build(out_path):
+    if openpyxl is None:
+        raise SystemExit("openpyxl is required for Excel output: pip install openpyxl")
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "Peer Comps"
