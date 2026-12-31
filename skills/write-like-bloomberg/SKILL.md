@@ -1,7 +1,6 @@
 ---
 name: write-like-bloomberg
 description: Use when drafting, editing, or tightening investment research, company briefs, earnings notes, market updates, or financial tables in a concise, Bloomberg-grade institutional style. Not for raw data extraction or fact-checking alone.
-version: 1.0.0
 license: MIT
   date: "2026-12-31"
 metadata:

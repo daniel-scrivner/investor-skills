@@ -1,6 +1,6 @@
 {
   "name": "investor-skills",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "homepage": "https://www.danielscrivner.com/skills/",
   "repository": "https://github.com/daniel-scrivner/investor-skills",
   "packs": {
@@ -8,6 +8,8 @@
       "investor-research-router",
       "company-first-look",
       "read-a-quarter",
+      "run-research-desk",
+      "maintain-research-notebook",
       "write-like-bloomberg",
       "check-the-work",
       "review-investment-draft"
@@ -22,6 +24,12 @@
       "monitor-sec-events-and-special-situations",
       "track-insiders-and-ownership",
       "read-a-13f",
+      "factor-exposure-and-return-decomposition",
+      "us-macro-regime-brief",
+      "screen-wide-for-ideas",
+      "map-themes-and-ecosystems",
+      "research-international-companies",
+      "analyze-portfolio",
       "check-the-work"
     ],
     "reference": [
@@ -42,20 +50,28 @@
       "model-from-filings",
       "build-three-statement-model",
       "audit-a-model",
+      "build-scenarios-and-sensitivities",
+      "build-returns-model",
+      "build-earnings-model",
+      "build-five-year-forecast",
+      "build-portfolio-tracker",
+      "model-to-memo",
+      "valuation-methods",
       "reverse-dcf",
-      "build-valuation-comps"
+      "build-valuation-comps",
+      "extract-company-segments"
     ]
   },
   "skills": [
     {
       "name": "investor-research-router",
-      "version": "1.1.0",
+      "version": "2.0.0",
       "layer": "router",
       "packs": [
         "core"
       ],
       "path": "skills/investor-research-router",
-      "description": "Use when a user asks any public-equity research or financial-modeling question without naming a specific skill — filings, footnotes, quarters, proxies, segments, dilution, special situations, 13Fs, valuation, comps, Excel models, fact-checking, or editing. Not for non-investing tasks."
+      "description": "Use when a user asks any public-equity research, macro, factor, portfolio, or Excel modeling question without naming a specific skill — routes across all 40 investor-skills in priority order. Not for non-investing tasks."
     },
     {
       "name": "company-first-look",
@@ -101,7 +117,7 @@
     },
     {
       "name": "extract-company-segments",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "layer": "workflow",
       "packs": [
         "filings-and-data"
@@ -181,14 +197,14 @@
     },
     {
       "name": "reverse-dcf",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "layer": "model",
       "packs": [
         "reference",
         "models"
       ],
       "path": "skills/reverse-dcf",
-      "description": "Use when running a reverse DCF to solve for the revenue growth, operating margin, and FCF CAGR implied by a stock's current market price, comparing expectations against base rates, or generating dcf-and-reverse-dcf.xlsx. Not for peer comps tables."
+      "description": "Use when running a live SEC XBRL DCF and Reverse DCF (dcf-and-reverse-dcf.xlsx) to solve for market-implied 5-year FCF CAGR, WACC, Gordon Growth vs. Exit Multiple cross-check, and 5x5 sensitivity grid. Not for peer comps."
     },
     {
       "name": "build-valuation-comps",
@@ -233,17 +249,17 @@
     },
     {
       "name": "model-formatting-standard",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "layer": "model",
       "packs": [
         "models"
       ],
       "path": "skills/model-formatting-standard",
-      "description": "Use when formatting, styling, or setting conventions for any institutional Excel financial model — color coding (blue inputs, black formulas, green cross-sheet links), dynamic formulas only, units/currency headers, sign conventions, and LibreOffice recalculation. Not for data fetching."
+      "description": "\"Use when formatting or setting standards for any Excel financial model — BASELINE_STANDARD v1.0: Arial 10pt, blue/black/green fonts, navy/slate/grey fills, Cover/Sources/Drivers/Checks flow, Named Ranges, and LibreOffice recalculation. Not for SEC pulls.\""
     },
     {
       "name": "model-from-filings",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "layer": "model",
       "packs": [
         "models"
@@ -253,17 +269,17 @@
     },
     {
       "name": "build-three-statement-model",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "layer": "model",
       "packs": [
         "models"
       ],
       "path": "skills/build-three-statement-model",
-      "description": "Use when building a linked 3-statement Excel financial model (Income Statement, Balance Sheet, Cash Flow Statement, and Drivers) with a 5-year forecast cap, dynamic cross-sheet formulas, and a 0.00 Balance Sheet Check. Not for standalone peer comps."
+      "description": "Use when building a live SEC XBRL linked 3-statement Excel model (three-statement-model.xlsx) to BASELINE_STANDARD v1.0 — Cover, Sources, Bear/Base/Bull Drivers, IS, BS, CF, Checks (0.00 balance check), and manifest.json. Not for peer comps."
     },
     {
       "name": "audit-a-model",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "layer": "gate",
       "packs": [
         "models"
@@ -313,6 +329,146 @@
       ],
       "path": "skills/danielscrivner",
       "description": "Use when asked to search, read, quote, or cite danielscrivner.com — including guides, 13F summaries, transcripts, and Daniel Scrivner's reading library. Not for live SEC EDGAR pulls or general web search."
+    },
+    {
+      "name": "factor-exposure-and-return-decomposition",
+      "version": "1.0.0",
+      "layer": "data",
+      "packs": [
+        "filings-and-data"
+      ],
+      "path": "skills/factor-exposure-and-return-decomposition",
+      "description": "Use when decomposing a stock or portfolio's return into Fama-French factors (market, size, value, profitability, investment, momentum), alpha, beta, Sharpe, and drawdowns. Not for fundamental DCF valuation."
+    },
+    {
+      "name": "us-macro-regime-brief",
+      "version": "1.0.0",
+      "layer": "data",
+      "packs": [
+        "filings-and-data"
+      ],
+      "path": "skills/us-macro-regime-brief",
+      "description": "Use when building a US macro regime brief from free official FRED/Treasury/BLS series — yield curve, real rates, inflation (CPI/PCE), labor market, credit spreads, and GDP growth. Not for single-stock filings."
+    },
+    {
+      "name": "screen-wide-for-ideas",
+      "version": "1.0.0",
+      "layer": "workflow",
+      "packs": [
+        "filings-and-data"
+      ],
+      "path": "skills/screen-wide-for-ideas",
+      "description": "Use when running a systematic equity screen from a markdown spec — pinning raw-filing ROIC and FCF yield, currency normalization, weight-sensitivity checks, and qualitative triage. Not for single-stock deep dives."
+    },
+    {
+      "name": "maintain-research-notebook",
+      "version": "1.0.0",
+      "layer": "workflow",
+      "packs": [
+        "core"
+      ],
+      "path": "skills/maintain-research-notebook",
+      "description": "Use when creating or updating a plain-Markdown, Git-diffable research notebook under ./research/<TICKER>/ — thesis log, invalidation triggers, management promise tracker, blind drift checks, and decision journal. Not for SEC pulls."
+    },
+    {
+      "name": "map-themes-and-ecosystems",
+      "version": "1.0.0",
+      "layer": "workflow",
+      "packs": [
+        "filings-and-data"
+      ],
+      "path": "skills/map-themes-and-ecosystems",
+      "description": "Use when mapping an investment theme into companies ranked by disclosed revenue exposure, or mapping a company's customers, suppliers, partners, and competitors via SEC EDGAR filings. Not for single-stock valuation."
+    },
+    {
+      "name": "research-international-companies",
+      "version": "1.0.0",
+      "layer": "workflow",
+      "packs": [
+        "filings-and-data"
+      ],
+      "path": "skills/research-international-companies",
+      "description": "Use when researching non-US public companies via Form 20-F/40-F/6-K or home regulators (UK Companies House/RNS, EU ESEF, Sweden FI, Canada SEDAR+, Japan EDINET, Korea OpenDART, Australia ASX). Not for US 10-K filers."
+    },
+    {
+      "name": "analyze-portfolio",
+      "version": "1.0.0",
+      "layer": "workflow",
+      "packs": [
+        "filings-and-data"
+      ],
+      "path": "skills/analyze-portfolio",
+      "description": "Use when analyzing a local CSV of portfolio holdings for concentration, shared sector/currency/geography/customer overlap, factor exposures, and historical stress-period replays. Local only; never uploads. Not for buy/sell advice."
+    },
+    {
+      "name": "run-research-desk",
+      "version": "1.0.0",
+      "layer": "workflow",
+      "packs": [
+        "core"
+      ],
+      "path": "skills/run-research-desk",
+      "description": "Use when running an end-to-end institutional equity deep dive — chaining primary filings, footnotes, insiders, dilution, proxy, segments, comps, reverse DCF, blind adversarial review, fact-checking, and EIC gate. Not for quick lookups."
+    },
+    {
+      "name": "build-scenarios-and-sensitivities",
+      "version": "1.0.0",
+      "layer": "model",
+      "packs": [
+        "models"
+      ],
+      "path": "skills/build-scenarios-and-sensitivities",
+      "description": "Build Excel scenario selectors (Bear/Base/Bull CHOOSE), formula sensitivity grids, and tornado charts to BASELINE_STANDARD. Use when testing valuation sensitivity or comparing cases."
+    },
+    {
+      "name": "build-returns-model",
+      "version": "1.0.0",
+      "layer": "model",
+      "packs": [
+        "models"
+      ],
+      "path": "skills/build-returns-model",
+      "description": "Build LBO and holding-period returns Excel models with Sources & Uses, debt cash sweep, and IRR/MOIC attribution bridge. Use when evaluating buyouts or multi-year IRRs."
+    },
+    {
+      "name": "build-earnings-model",
+      "version": "1.0.0",
+      "layer": "model",
+      "packs": [
+        "models"
+      ],
+      "path": "skills/build-earnings-model",
+      "description": "Build quarterly earnings models in Excel with standalone quarters, GAAP vs non-GAAP bridges, and guidance vs actual beat/miss logs. Use for earnings previews or estimate revisions."
+    },
+    {
+      "name": "build-five-year-forecast",
+      "version": "1.0.0",
+      "layer": "model",
+      "packs": [
+        "models"
+      ],
+      "path": "skills/build-five-year-forecast",
+      "description": "Build 5-year operating forecast Excel workbooks with driver trees, growth fade, ROIC compounding, and Bear/Base/Bull fans. Use for long-range underwriting."
+    },
+    {
+      "name": "build-portfolio-tracker",
+      "version": "1.0.0",
+      "layer": "model",
+      "packs": [
+        "models"
+      ],
+      "path": "skills/build-portfolio-tracker",
+      "description": "Use when building a local Excel or Google Sheets portfolio tracker (portfolio-tracker.xlsx) with lots, weights, cost basis, unrealized gains, dividends, and optional GOOGLEFINANCE formulas. Zero brokerage logins. Not for advice."
+    },
+    {
+      "name": "model-to-memo",
+      "version": "1.0.0",
+      "layer": "model",
+      "packs": [
+        "models"
+      ],
+      "path": "skills/model-to-memo",
+      "description": "Use when summarizing any Excel financial model (.xlsx) into a cited research memo — reading Named Ranges, Checks status, and the Sources ledger into a structured write-up with a What We Could Not Verify box. Not for building models."
     }
   ]
 }

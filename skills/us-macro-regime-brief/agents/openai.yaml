@@ -1,0 +1,4 @@
+interface:
+  display_name: "Us Macro Regime Brief"
+  short_description: "Pulls official FRED/Treasury/BLS series for yield curve, inflation, labor, and credit spreads."
+  default_prompt: "Use the us-macro-regime-brief skill for this investing request."

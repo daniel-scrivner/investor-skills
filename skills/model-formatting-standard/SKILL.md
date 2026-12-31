@@ -1,35 +1,36 @@
 ---
 name: model-formatting-standard
-description: Use when formatting, styling, or setting conventions for any institutional Excel financial model — color coding (blue inputs, black formulas, green cross-sheet links), dynamic formulas only, units/currency headers, sign conventions, and LibreOffice recalculation. Not for data fetching.
+description: "Use when formatting or setting standards for any Excel financial model — BASELINE_STANDARD v1.0: Arial 10pt, blue/black/green fonts, navy/slate/grey fills, Cover/Sources/Drivers/Checks flow, Named Ranges, and LibreOffice recalculation. Not for SEC pulls."
 license: MIT
-compatibility: Portable Markdown. Applies to openpyxl / Excel (.xlsx) workbooks.
+compatibility: Portable Markdown. Shared standard for all 10 model/Excel skills.
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "1.0.0"
+  version: "2.0.0"
   date: "2026-12-31"
 ---
 
-# Model Formatting Standard
+# Model Formatting Standard (BASELINE_STANDARD v1.0)
 
-Institutional Excel formatting and formula-hygiene standard for every workbook produced or audited by `investor-skills`.
+Opinionated, zero-key, formula-first modeling standard for every `.xlsx` workbook built or audited by `investor-skills`.
 
-## Color-Coding Rules (Mandatory)
+## 1. Tab Architecture (FAST + Agent-Native)
+1. **`Cover`:** Ticker, CIK, fiscal year-end, as-of date, model purpose, non-advice disclaimer.
+2. **`Sources`:** Complete primary-filing ledger (metric, period, value, form, filing date, accession, XBRL tag, direct SEC EDGAR URL).
+3. **`Drivers`:** Historical ratios and Bear / Base / Bull blocks feeding a single `Selected Case` column via `CHOOSE`.
+4. **Statement & Valuation Tabs:** 100% live formulas in calculation cells; uniform period columns across all tabs; 5-year forecast cap.
+5. **`Checks`:** Automated tie-out assertions rolling up to Named Range `ALL_CHECKS_PASS`.
 
-| Font color | Hex | Meaning |
-|---|---|---|
-| **Blue** | `#0000FF` | Hardcoded historical actuals or editable forecast assumptions/inputs |
-| **Black** | `#000000` | Same-sheet formulas and calculated subtotals |
-| **Green** | `#008000` | Cross-sheet links pulling from another tab in the same workbook |
-| **Red** | `#CC0000` | External workbook links, audit warnings, or out-of-balance alerts |
+## 2. Wall Street Visual Palette
+- **Font:** Arial 10pt (headers bold).
+- **Font colors:** Blue `#0000FF` = hardcoded input; Black `#000000` = same-sheet formula; Green `#008000` = cross-sheet link.
+- **Fills:** Dark navy `#1F4E79` (white bold text) for title banners; soft slate `#D9E1F2` for subtotals/headers; pale grey `#F2F2F2` for totals/checks.
+- **Number formats:** Currency `$#,##0;($#,##0);"-"`, margins/growth `0.0%`, multiples `0.0"x"`, years as text (`"FY2026A"`). State units in every sheet header.
 
-## Formula & Structure Rules
-
-1. **Zero hardcoded derived cells:** Every subtotal, margin, growth rate, FCF, EV, multiple, and sensitivity cell must be a live Excel formula (`=...`).
-2. **Explicit units & currency:** Every sheet must display the reporting currency and unit scale (for example `Units: USD millions`) in rows 1–3.
-3. **Consistent sign & number formats:** Currency `#,##0.0`, per-share `$#,##0.00`, percentages `0.0%`, multiples `0.0x`. Never mix minus signs and parentheses inconsistently.
-4. **Five-year forecast cap:** Cap explicit operating projections at five years.
-5. **Explicit checks:** Every 3-statement model must include a visible `Balance Check (Assets - L&E)` row equal to `0.00` in every period.
-6. **Recalculate & audit before delivery:** Always recalculate formulas (for example `libreoffice --headless --convert-to xlsx`) and run `audit-a-model` to confirm zero `#REF!`, `#DIV/0!`, `#VALUE!`, `#NAME?`, or `#N/A` errors.
+## 3. Integrity & Agent Rules
+- **Zero circularity:** Beginning-of-period debt interest by default.
+- **Formula-only sensitivities:** Never use Excel `TABLE()` data tables; build 2D sensitivity grids with explicit formulas.
+- **Cell-level citations & Named Ranges:** Attach filing comments to historical inputs, define Named Ranges for key outputs, and emit a sidecar `.manifest.json`.
+- **Mandatory gate:** Recalculate via headless LibreOffice (`soffice --headless --convert-to xlsx`) and verify with `audit-a-model`.
 
 ## Shared Rules
 

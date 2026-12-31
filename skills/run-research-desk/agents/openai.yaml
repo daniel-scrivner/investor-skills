@@ -1,0 +1,4 @@
+interface:
+  display_name: "Run Research Desk"
+  short_description: "Orchestrates an end-to-end buy-side deep dive with blind adversarial review and EIC gate."
+  default_prompt: "Use the run-research-desk skill for this investing request."

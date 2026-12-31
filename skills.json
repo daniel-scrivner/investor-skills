@@ -5,6 +5,8 @@
       "investor-research-router",
       "company-first-look",
       "read-a-quarter",
+      "run-research-desk",
+      "maintain-research-notebook",
       "write-like-bloomberg",
       "check-the-work",
       "review-investment-draft"
@@ -19,6 +21,12 @@
       "monitor-sec-events-and-special-situations",
       "track-insiders-and-ownership",
       "read-a-13f",
+      "factor-exposure-and-return-decomposition",
+      "us-macro-regime-brief",
+      "screen-wide-for-ideas",
+      "map-themes-and-ecosystems",
+      "research-international-companies",
+      "analyze-portfolio",
       "check-the-work"
     ],
     "reference": [
@@ -39,8 +47,16 @@
       "model-from-filings",
       "build-three-statement-model",
       "audit-a-model",
+      "build-scenarios-and-sensitivities",
+      "build-returns-model",
+      "build-earnings-model",
+      "build-five-year-forecast",
+      "build-portfolio-tracker",
+      "model-to-memo",
+      "valuation-methods",
       "reverse-dcf",
-      "build-valuation-comps"
+      "build-valuation-comps",
+      "extract-company-segments"
     ]
   },
   "skills": [
@@ -310,6 +326,146 @@
       "status": "stable",
       "line": "Searches, reads and quotes danielscrivner.com, with links.",
       "needs": "Node 20 or later, and the internet"
+    },
+    {
+      "name": "factor-exposure-and-return-decomposition",
+      "layer": "data",
+      "packs": [
+        "filings-and-data"
+      ],
+      "status": "stable",
+      "line": "Runs Fama-French time-series factor regressions (alpha, beta, SMB/HML/RMW/CMA/Mom, Sharpe).",
+      "needs": "Python 3.8 or later, and the internet"
+    },
+    {
+      "name": "us-macro-regime-brief",
+      "layer": "data",
+      "packs": [
+        "filings-and-data"
+      ],
+      "status": "stable",
+      "line": "Pulls official FRED/Treasury/BLS series for yield curve, inflation, labor, and credit spreads.",
+      "needs": "Python 3.8 or later, and the internet"
+    },
+    {
+      "name": "screen-wide-for-ideas",
+      "layer": "workflow",
+      "packs": [
+        "filings-and-data"
+      ],
+      "status": "stable",
+      "line": "Runs reproducible raw-filing equity screens with weight sensitivity and random audits.",
+      "needs": "No runtime dependencies"
+    },
+    {
+      "name": "maintain-research-notebook",
+      "layer": "workflow",
+      "packs": [
+        "core"
+      ],
+      "status": "stable",
+      "line": "Maintains Git-diffable ./research/<TICKER>/ thesis logs, invalidation triggers, and decision journals.",
+      "needs": "Python 3.8 or later"
+    },
+    {
+      "name": "map-themes-and-ecosystems",
+      "layer": "workflow",
+      "packs": [
+        "filings-and-data"
+      ],
+      "status": "stable",
+      "line": "Maps themes by disclosed revenue exposure and traces two-way supplier/customer ecosystems.",
+      "needs": "No runtime dependencies"
+    },
+    {
+      "name": "research-international-companies",
+      "layer": "workflow",
+      "packs": [
+        "filings-and-data"
+      ],
+      "status": "stable",
+      "line": "Researches non-US issuers via Form 20-F/40-F/6-K and home regulators in local currency.",
+      "needs": "No runtime dependencies"
+    },
+    {
+      "name": "analyze-portfolio",
+      "layer": "workflow",
+      "packs": [
+        "filings-and-data"
+      ],
+      "status": "stable",
+      "line": "Analyzes local portfolio CSVs for concentration, overlap, and historical stress-period replays.",
+      "needs": "Python 3.8 or later"
+    },
+    {
+      "name": "run-research-desk",
+      "layer": "workflow",
+      "packs": [
+        "core"
+      ],
+      "status": "stable",
+      "line": "Orchestrates an end-to-end buy-side deep dive with blind adversarial review and EIC gate.",
+      "needs": "No runtime dependencies"
+    },
+    {
+      "name": "build-scenarios-and-sensitivities",
+      "layer": "model",
+      "packs": [
+        "models"
+      ],
+      "status": "stable",
+      "line": "Builds Bear/Base/Bull CHOOSE scenario selectors, formula sensitivity grids, and tornado rankings.",
+      "needs": "Python 3.8+ with optional openpyxl"
+    },
+    {
+      "name": "build-returns-model",
+      "layer": "model",
+      "packs": [
+        "models"
+      ],
+      "status": "stable",
+      "line": "Builds LBO and holding-period returns models (Sources & Uses, debt schedule, IRR/MOIC bridge).",
+      "needs": "Python 3.8+ with optional openpyxl"
+    },
+    {
+      "name": "build-earnings-model",
+      "layer": "model",
+      "packs": [
+        "models"
+      ],
+      "status": "stable",
+      "line": "Builds quarterly earnings models with standalone quarters, GAAP bridges, and guidance vs. actual.",
+      "needs": "Python 3.8+ with optional openpyxl"
+    },
+    {
+      "name": "build-five-year-forecast",
+      "layer": "model",
+      "packs": [
+        "models"
+      ],
+      "status": "stable",
+      "line": "Builds 5-year operating forecasts with growth fade, ROIC compounding, and scenario fans.",
+      "needs": "Python 3.8+ with optional openpyxl"
+    },
+    {
+      "name": "build-portfolio-tracker",
+      "layer": "model",
+      "packs": [
+        "models"
+      ],
+      "status": "stable",
+      "line": "Builds local Excel and Google Sheets (GOOGLEFINANCE) portfolio trackers with zero logins.",
+      "needs": "Python 3.8+ with optional openpyxl"
+    },
+    {
+      "name": "model-to-memo",
+      "layer": "model",
+      "packs": [
+        "models"
+      ],
+      "status": "stable",
+      "line": "Reads Named Ranges, Checks, and Sources from any .xlsx model into a cited research memo.",
+      "needs": "Python 3.8+ with optional openpyxl"
     }
   ]
 }

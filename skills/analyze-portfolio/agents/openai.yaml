@@ -1,0 +1,4 @@
+interface:
+  display_name: "Analyze Portfolio"
+  short_description: "Analyzes local portfolio CSVs for concentration, overlap, and historical stress-period replays."
+  default_prompt: "Use the analyze-portfolio skill for this investing request."

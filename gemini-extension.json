@@ -1,7 +1,7 @@
 {
   "name": "investor-skills",
-  "version": "2.1.0",
-  "description": "26 open-source Agent Skills for public-equity investors: SEC EDGAR filings, quarters, proxies, segments, dilution, special situations, 13Fs, valuation, institutional Excel models, Bloomberg-grade editing, and fact-checking.",
+  "version": "3.0.0",
+  "description": "40 open-source Agent Skills for public-equity investors: SEC EDGAR filings, international issuers, macro, factors, screening, notebooks, portfolio analysis, 10 BASELINE_STANDARD Excel models, Bloomberg-grade editing, and fact-checking.",
   "contextFileName": "AGENTS.snippet.md",
   "skills": [
     "skills/investor-research-router",
@@ -29,6 +29,20 @@
     "skills/write-like-bloomberg",
     "skills/check-the-work",
     "skills/review-investment-draft",
-    "skills/danielscrivner"
+    "skills/danielscrivner",
+    "skills/factor-exposure-and-return-decomposition",
+    "skills/us-macro-regime-brief",
+    "skills/screen-wide-for-ideas",
+    "skills/maintain-research-notebook",
+    "skills/map-themes-and-ecosystems",
+    "skills/research-international-companies",
+    "skills/analyze-portfolio",
+    "skills/run-research-desk",
+    "skills/build-scenarios-and-sensitivities",
+    "skills/build-returns-model",
+    "skills/build-earnings-model",
+    "skills/build-five-year-forecast",
+    "skills/build-portfolio-tracker",
+    "skills/model-to-memo"
   ]
 }

@@ -43,7 +43,8 @@ When an event surfaces, verify the specific mechanics in the primary filing:
 ## Shared Rules
 
 <!-- partial:sec-user-agent -->
-**SEC fair access.** Every SEC EDGAR request must carry a real `User-Agent` header with your name and contact email (`--user-agent "Name you@example.com"`, `SEC_USER_AGENT`, or `~/.config/investor-skills/sec-contact`). Stay strictly under 10 requests per second (scripts pace at 0.15 s or more and back off on 429/503). Never guess or hardcode someone else's email.
+## SEC fair access
+SEC EDGAR requires a real `User-Agent` identifying you (`Name you@example.com`) on every live request. Pass `--user-agent "Name you@example.com"` or set `SEC_USER_AGENT` (for `read-a-13f`, pass `--who` and `--contact` per its usage instructions). Never use a placeholder email or bypass SEC rate limits; wait and retry manually if SEC returns HTTP 429 or 503.
 <!-- /partial -->
 
 <!-- partial:claim-labels -->

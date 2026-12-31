@@ -1,7 +1,6 @@
 ---
 name: review-investment-draft
 description: Use as the final Editor-in-Chief publication gate on an investment memo, company brief, or portfolio report — scores across five dimensions (0–10), checks GAAP/attribution/tone, and returns APPROVE or REVISE. Not for initial drafting.
-version: 1.0.0
 license: MIT
   date: "2026-12-31"
 metadata:

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Factor Exposure And Return Decomposition"
+  short_description: "Runs Fama-French time-series factor regressions (alpha, beta, SMB/HML/RMW/CMA/Mom, Sharpe)."
+  default_prompt: "Use the factor-exposure-and-return-decomposition skill for this investing request."

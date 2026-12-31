@@ -1,0 +1,17 @@
+{
+  "ticker": "COST",
+  "company": "COSTCO WHOLESALE CORP /NEW",
+  "cik": "0000909832",
+  "as_of": "2026-12-31",
+  "reference_share_price": 920.0,
+  "price_date": "2026-12-31",
+  "all_checks_pass": true,
+  "wacc": 0.0857271408662733,
+  "implied_ev_gordon_m": 256527.329410752,
+  "implied_per_share_gordon": 608.807527418834,
+  "implied_per_share_exit": 772.56751491935,
+  "sensitivity_center_per_share": 608.807527418834,
+  "reverse_dcf_implied_cagr": 0.25101,
+  "historical_fcf_cagr": 0.279457397025981,
+  "source_citations_count": 40
+}

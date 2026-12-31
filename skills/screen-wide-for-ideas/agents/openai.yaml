@@ -1,0 +1,4 @@
+interface:
+  display_name: "Screen Wide For Ideas"
+  short_description: "Runs reproducible raw-filing equity screens with weight sensitivity and random audits."
+  default_prompt: "Use the screen-wide-for-ideas skill for this investing request."

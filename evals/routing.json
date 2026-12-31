@@ -422,5 +422,117 @@
   {
     "prompt": "Check my .xlsx valuation spreadsheet for formula errors, static non-formula cells, and missing unit headers.",
     "expected": "audit-a-model"
+  },
+  {
+    "prompt": "Decompose Costco's 5-year returns into Fama-French factors (market, size, value, profitability, momentum) and alpha.",
+    "expected": "factor-exposure-and-return-decomposition"
+  },
+  {
+    "prompt": "Run a time-series factor regression to separate market beta from true alpha, Sharpe, and max drawdown.",
+    "expected": "factor-exposure-and-return-decomposition"
+  },
+  {
+    "prompt": "Give me a US macro regime brief from official FRED series: 10Y-2Y yield curve, Core PCE inflation, unemployment, and HY OAS.",
+    "expected": "us-macro-regime-brief"
+  },
+  {
+    "prompt": "Pull current Treasury yields, TIPS real rates, CPI, and high-yield credit spreads from FRED.",
+    "expected": "us-macro-regime-brief"
+  },
+  {
+    "prompt": "Run a wide systematic equity screen from our markdown spec with raw-filing ROIC, FCF yield, and weight-sensitivity checks.",
+    "expected": "screen-wide-for-ideas"
+  },
+  {
+    "prompt": "Screen this universe of stocks with hard exclusions, single-currency normalization, and random row audits.",
+    "expected": "screen-wide-for-ideas"
+  },
+  {
+    "prompt": "Initialize a plain-Markdown research notebook in ./research/COST/ with thesis log, invalidation triggers, and decision journal.",
+    "expected": "maintain-research-notebook"
+  },
+  {
+    "prompt": "Run a blind thesis drift comparison and update our 5-year management promise tracker in the research notebook.",
+    "expected": "maintain-research-notebook"
+  },
+  {
+    "prompt": "Map the AI data-center power theme into companies ranked by disclosed revenue exposure and trace their suppliers and customers.",
+    "expected": "map-themes-and-ecosystems"
+  },
+  {
+    "prompt": "Trace Nvidia's upstream suppliers, >10% customers, and competitors in both directions using primary filings.",
+    "expected": "map-themes-and-ecosystems"
+  },
+  {
+    "prompt": "Research a Swedish or Japanese public company via ESEF/EDINET/home regulators in local currency with original-language quotes.",
+    "expected": "research-international-companies"
+  },
+  {
+    "prompt": "Analyze a non-US issuer from UK Companies House / RNS or SEDAR+ filings and rebuild standalone H2 figures.",
+    "expected": "research-international-companies"
+  },
+  {
+    "prompt": "Analyze my local portfolio CSV for top-5 concentration, shared sector/currency/geo overlap, and 2008/2022 stress replays.",
+    "expected": "analyze-portfolio"
+  },
+  {
+    "prompt": "Run a local portfolio pre-mortem and stress-period scenario replay without uploading my holdings.",
+    "expected": "analyze-portfolio"
+  },
+  {
+    "prompt": "Run an end-to-end research desk deep dive on Costco with blind adversarial review, figure ledger, and EIC gate.",
+    "expected": "run-research-desk"
+  },
+  {
+    "prompt": "Split this short-seller report into discrete claims, test each against filings, and run our full research desk pipeline.",
+    "expected": "run-research-desk"
+  },
+  {
+    "prompt": "Build scenarios-and-sensitivities.xlsx with a Bear/Base/Bull CHOOSE selector, 2D sensitivity grid, and tornado driver ranking.",
+    "expected": "build-scenarios-and-sensitivities"
+  },
+  {
+    "prompt": "Create a formula-only sensitivity matrix and tornado impact table for our valuation drivers in Excel.",
+    "expected": "build-scenarios-and-sensitivities"
+  },
+  {
+    "prompt": "Build returns-model.xlsx for an LBO / holding-period case with Sources & Uses, debt cash sweep, and IRR/MOIC attribution bridge.",
+    "expected": "build-returns-model"
+  },
+  {
+    "prompt": "Model a 5-year buyout returns bridge with EBITDA growth, multiple expansion, deleveraging, and a Year-3 dividend recap.",
+    "expected": "build-returns-model"
+  },
+  {
+    "prompt": "Build earnings-model.xlsx with standalone Q1-Q4 GAAP vs non-GAAP bridges and management guidance vs actual beat/miss log.",
+    "expected": "build-earnings-model"
+  },
+  {
+    "prompt": "Create a quarterly earnings preview and estimate-revision Excel workbook paired with 10-Q actuals.",
+    "expected": "build-earnings-model"
+  },
+  {
+    "prompt": "Build five-year-forecast.xlsx with a driver tree, revenue growth fade, ROIC compounding, and Bear/Base/Bull scenario fan.",
+    "expected": "build-five-year-forecast"
+  },
+  {
+    "prompt": "Construct a 5-year long-range operating forecast workbook tracking NOPAT reinvestment and invested-capital roll-forward.",
+    "expected": "build-five-year-forecast"
+  },
+  {
+    "prompt": "Build portfolio-tracker.xlsx and a Google Sheets GOOGLEFINANCE copy to track my lots, cost basis, weights, and dividend income.",
+    "expected": "build-portfolio-tracker"
+  },
+  {
+    "prompt": "Create a local Excel holdings tracker with unrealized gains and annual income, zero brokerage logins.",
+    "expected": "build-portfolio-tracker"
+  },
+  {
+    "prompt": "Summarize three-statement-model.xlsx into a cited research memo by reading its Named Ranges, Checks, and Sources tab.",
+    "expected": "model-to-memo"
+  },
+  {
+    "prompt": "Write up this Excel valuation model into a Markdown memo with every number traced to its cell and Sources ledger.",
+    "expected": "model-to-memo"
   }
 ]

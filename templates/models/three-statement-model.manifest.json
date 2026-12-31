@@ -1,0 +1,29 @@
+{
+  "ticker": "COST",
+  "company": "COSTCO WHOLESALE CORP /NEW",
+  "cik": "0000909832",
+  "as_of": "2026-12-31",
+  "historical_periods": [
+    "FY2022A",
+    "FY2023A",
+    "FY2024A",
+    "FY2025A",
+    "FY2026A"
+  ],
+  "forecast_periods": [
+    "FY2027E",
+    "FY2028E",
+    "FY2029E",
+    "FY2030E",
+    "FY2031E"
+  ],
+  "all_checks_pass": true,
+  "bs_max_err_m": 0,
+  "latest_revenue_m": 303154,
+  "latest_net_income_m": 9226,
+  "latest_fcf_m": 9382,
+  "fy5e_revenue_m": 435216.772746309,
+  "fy5e_net_income_m": 12669.6513012408,
+  "fy5e_fcf_m": 7377.73917988669,
+  "source_citations_count": 75
+}

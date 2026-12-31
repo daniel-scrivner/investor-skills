@@ -1,36 +1,40 @@
 ---
 name: build-three-statement-model
-description: Use when building a linked 3-statement Excel financial model (Income Statement, Balance Sheet, Cash Flow Statement, and Drivers) with a 5-year forecast cap, dynamic cross-sheet formulas, and a 0.00 Balance Sheet Check. Not for standalone peer comps.
+description: Use when building a live SEC XBRL linked 3-statement Excel model (three-statement-model.xlsx) to BASELINE_STANDARD v1.0 — Cover, Sources, Bear/Base/Bull Drivers, IS, BS, CF, Checks (0.00 balance check), and manifest.json. Not for peer comps.
 license: MIT
-compatibility: Python 3.8+ with optional openpyxl (pip install openpyxl). Optional LibreOffice for formula recalculation.
+compatibility: Python 3.8+ with optional openpyxl and LibreOffice. Fetches SEC EDGAR XBRL with user-supplied User-Agent.
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "1.0.0"
+  version: "2.0.0"
   date: "2026-12-31"
 ---
 
 # Build Three-Statement Model
 
-Generate a fully linked, four-tab institutional Excel financial model (`three-statement-model.xlsx`) covering three historical periods and a five-year explicit forecast (capped at five years).
+Pull five years of primary SEC EDGAR XBRL financials and build a seven-tab `BASELINE_STANDARD` v1.0 three-statement workbook (`Cover`, `Sources`, `Drivers`, `IS`, `BS`, `CF`, `Checks`) with cell-level filing comments, Bear/Base/Bull `CHOOSE` scenarios, zero circularity, Named Ranges, LibreOffice recalculation, and sidecar `.manifest.json`.
 
-## Step 1: Generate the Linked Workbook
+## Run the Generator
 
 ```bash
-python3 scripts/three_statement_xlsx.py --out three-statement-model.xlsx
+python3 scripts/three_statement_xlsx.py COST --user-agent "Name you@example.com" -o three-statement-model.xlsx
 ```
 
-## Step 2: Model Architecture & Integrity Rules
-
-1. **Assumptions tab:** Editable blue forecast drivers (revenue growth, COGS %, OpEx %, D&A %, CapEx %, cash tax rate, dividend payout %).
-2. **Income Statement tab:** Links directly to `Assumptions` (green links) and computes Gross Profit, EBIT, EBT, and Net Income (black formulas).
-3. **Cash Flow tab:** Pulls Net Income and D&A from `Income Statement`, deducts CapEx for FCF, deducts Dividends, and outputs `Net Change in Cash`.
-4. **Balance Sheet tab:** Rolls forward Cash (from `Cash Flow`), Net PP&E (`Prior + CapEx - D&A`), and Retained Earnings / Equity (`Prior + Net Income - Dividends`), with a mandatory **Balance Check (`Assets - L&E`)** equal to `0.00` in every column.
-
-## Step 3: Recalculate & Audit
-
-Always recalculate formulas via LibreOffice headless and run `audit-a-model` to verify zero formula errors and `0.00` balance checks across every historical and forecast period.
+Audit the output with `audit-a-model` to confirm `ALL_CHECKS_PASS == TRUE` and zero balance-sheet error.
 
 ## Shared Rules
+
+<!-- partial:sec-user-agent -->
+## SEC fair access
+SEC EDGAR requires a real `User-Agent` identifying you (`Name you@example.com`) on every live request. Pass `--user-agent "Name you@example.com"` or set `SEC_USER_AGENT` (for `read-a-13f`, pass `--who` and `--contact` per its usage instructions). Never use a placeholder email or bypass SEC rate limits; wait and retry manually if SEC returns HTTP 429 or 503.
+<!-- /partial -->
+
+<!-- partial:model-formatting-standard -->
+### Modeling Baseline Standard (v1.0)
+Follow `model-formatting-standard` (FAST + Wall Street visual standard):
+- **Tab flow:** `Cover` -> `Sources` (filing provenance ledger) -> `Drivers` (Bear/Base/Bull + `CHOOSE`) -> Statement/Valuation tabs (100% formulas in calc cells) -> `Checks` (rolling up to named range `ALL_CHECKS_PASS`).
+- **Styling:** Arial 10pt; Blue `#0000FF` inputs, Black `#000000` same-sheet formulas, Green `#008000` cross-sheet links; navy `#1F4E79` banners, slate `#D9E1F2` subtotals, grey `#F2F2F2` totals/checks; explicit units in every sheet header.
+- **Integrity:** Beginning-of-period debt interest (zero circularity), formula-only sensitivity grids (no `TABLE()`), cell-level SEC filing comments, Named Ranges + sidecar `manifest.json`, 5-year forecast cap, and mandatory LibreOffice recalculation + `audit-a-model` verification before delivery.
+<!-- /partial -->
 
 <!-- partial:gaap-first -->
 **GAAP/IFRS first.** Lead with reported GAAP or IFRS figures before any non-GAAP or adjusted metric. Show adjusted figures beside GAAP, never instead of them, and name the adjustments.
