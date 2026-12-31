@@ -2,7 +2,7 @@
 
 ## v3.1.1 (repairs, 41 skills, December 31, 2026)
 
-- **New tests (`tests/v311.test.mjs`):** 16, one or more for each repair in the [changelog](../CHANGELOG.md). Each failed before its repair and passes on 3.1.1. The whole suite is 60 tests, and all pass.
+- **New tests (`tests/v311.test.mjs`):** 17, one or more for each repair in the [changelog](../CHANGELOG.md). Each failed before its repair and passes on 3.1.1. The whole suite is 61 tests, and all pass.
 - **No live requests:** the programs that read SEC data ran on made-up company facts in the SEC's format. Yahoo Finance and the macro services were not called.
 - **Templates:** only labels changed in the nine sample workbooks. The calculated values are those of 3.1.0, and the workbooks were not calculated again.
 

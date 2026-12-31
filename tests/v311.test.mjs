@@ -207,3 +207,23 @@ test('reverse-dcf and build-three-statement-model: an assumption that stands in 
   const thin = make(live[1], (g) => { for (const k of ['CostOfRevenue', 'DepreciationDepletionAndAmortization', 'PaymentsToAcquirePropertyPlantAndEquipment', 'IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest', 'LongTermDebtNoncurrent', 'LongTermDebtCurrent', 'NetIncomeLoss']) delete g[k]; });
   assert.ok(thin.match(/Default assumption/g)?.length >= 6, thin);
 });
+
+test('ledger.py: true rows of a statement under a heading with a scale all pass, and a slip or a wrong digit does not', () => {
+  const rows = [   // row label, cell, value and unit in the ledger
+    ['Revenue', '$12,500.0', 12.5, 'USD billions'], ['Cost of revenue', '7,400.0', 7400, 'USD millions'], ['SG&A', '2,150.0', 2150, 'USD m'], ['Net income', '$1,480.0', 1480, 'USD mm'], ['Net margin', '11.8%', 11.8, '%'],
+    ['Cash and equivalents', '3,120.0', 3120, 'USD millions'], ['Deposits from customers', '260.0', 260, 'USD millions'], ['PP&E, net', '500.0', 500, 'USD millions'], ['PP&E ($M)', '510.0', 510, 'USD millions'], ['5.2% notes due 2031', '750.0', 750, 'USD millions'], ['Total assets', '$9,875.0', 9875, 'USD millions'],
+    ['Diluted EPS', '$4.64', 4.64, 'USD per share'], ['Earnings per common share, basic', '4.71', 4.71, 'USD per share'], ['Dividends per ADS', '$1.16', 1.16, 'USD per share'], ['Distribution per unit', '$0.55', 0.55, 'USD per unit'], ['Weighted average shares, diluted', '318.9', 318.9, 'million shares'], ['Shares used in per share figures', '319.4', 319.4, 'million shares'],
+    ['P/E', '25.0x', 25, 'x'], ['Employees', '341,000', 341000, 'count'], ['Number of warehouses', '914', 914, 'count'], ['Customers (M)', '81.4', 81.4, 'million customers'],
+  ];
+  const ledger = [...rows.map(([label, , value, unit]) => row(label, value, unit)), row('note rate', 5.2, '%')];
+  const heads = [['Metric', 'FY26 ($M)'], ['($ in millions, except per share)', 'FY26'], ['Metric (USD m)', 'FY26'], ['Metric', 'FY26, USD m'], ['Metric (in millions, except % and per share data)', 'FY26']];
+  const draft = (head, change = {}) => `| ${head.join(' | ')} |\n|---|---:|\n` + rows.map(([label, cell]) => `| ${label} | ${change[label] || cell} |`).join('\n');
+  for (const head of heads) {
+    const good = against(draft(head), ...ledger); assert.equal(good.code, 0, `${head}: ${good.out}`);
+    const bad = against(draft(head, { 'Net income': '$1,480.0 billion', 'Total assets': '$9,275.0' }), ...ledger); assert.equal(bad.code, 1); assert.match(bad.out, /1,480\.0 billion/); assert.match(bad.out, /9,275\.0/); assert.match(bad.out, /2 unledgered/, bad.out);
+  }
+  for (const [head, unit] of [['USD b', 'USD billions'], ['EUR k', 'EUR thousands'], ['$ m', 'USD millions'], ['CHFm', 'CHF millions']]) {
+    const table = `| Metric | FY26 (${head}) |\n|---|---|\n| Revenue | 987.6 |`; assert.equal(against(table, row('x', 987.6, unit)).code, 0, head); assert.equal(against(table, row('x', 987.6, unit.slice(0, 3))).code, 1, head);
+  }
+  for (const text of ['$987.6 crore', '$987.6 (billion)']) assert.equal(against(`Revenue was ${text}.`, row('x', 987.6, 'USD')).code, 1, text);
+});

@@ -12,7 +12,8 @@ Checks:
 3. Every numeric figure printed in draft.md is checked against the ledger: value times "unit" (million, USD billions, $M, %).
    No unit means the value is in full, and a rate is a fraction (0.101 for 10.1%). An unknown unit is an error.
    A figure in a Markdown table with no unit of its own takes it from the row label or the column heading. With none
-   there, it is read as the full amount, and the message says so when that fails.
+   there, it is read as the full amount, and the message says so when that fails. The scale of a heading is not used for
+   a figure marked x, a row per share or a row that counts things, such as employees.
 4. Exits 0 on pass (no critical/missing/schema errors), 1 on failure. Never modifies files.
 """
 import ast, json, operator, re, sys
@@ -56,9 +57,15 @@ def rel_gap(a, b):
     denom = abs(b) if abs(b) > 1e-12 else (abs(a) if abs(a) > 1e-12 else 1.0)
     return abs(a - b) / denom
 
+# A row with one of these names is in full even under a heading in millions. Shares are left out: they often are in millions.
+PER_SHARE = re.compile(r"\bEPS\b|\bper\b.*\b(?:share|ADS|ADR|unit)\b", re.I)
+THINGS = re.compile(r"(?<!from )(?<!to )\b(?:employees|headcount|stores|customers|members|units|warehouses|locations)\b", re.I)
+CROOKED = re.compile(r"\s?\(?(crores?|lakhs?|" + WORDS + r")\b", re.I)
+
 def unit_of(text, label=False):
     """What a unit stands for: kind (rate, money, count, fraction or scale), what to multiply by, currency, and the words not known.
     A label is a row label or column heading: words that are not units are passed over, and a lone letter counts only beside a currency or as a capital in brackets."""
+    if label: text = re.sub(r"\b(?:except|unless)\b.*|\w+\s?&\s?\w+|[\d.,]+\s?%", " ", text, flags=re.I)   # "PP&E" is not "pp", nor "5.2% notes" a rate
     s = re.sub(r"\bper\s?cent\b", "percent", re.sub(r"basis[ -]points?", "bps", text, flags=re.I), flags=re.I)
     s = re.sub(r"'?\b000'?s?\b", " thousand ", s)
     s = re.sub(r"(?:/|\bper\b).*", " count ", s, flags=re.I) if not label else re.sub(r"/\s?\w+|\bper \w+|\b\w*\d[\w-]*", " ", s, flags=re.I)
@@ -66,7 +73,7 @@ def unit_of(text, label=False):
     for m in re.finditer(r"%|[$€£¥]|[A-Za-z]+", s):
         raw, w = m.group(), m.group().lower()
         if w[:3] in CODES and w[3:] in UNIT: money, w = w[:3], w[3:]
-        elif label and len(w) == 1 and w in UNIT and not (s[m.start() - 1:m.start()] in tuple("$€£¥") or raw.isupper() and re.search(r"\(\s*(?:[A-Z]{3}\s?)?$", s[:m.start()])): continue
+        elif label and len(w) == 1 and w in UNIT and not (re.search(r"(?:[$€£¥]|\b(?:" + "|".join(CODES) + r"))\s?$", s[:m.start()], re.I) or raw.isupper() and re.search(r"\(\s*(?:[A-Z]{3}\s?)?$", s[:m.start()])): continue
         if w in RATES: rate = RATES[w]
         elif w in UNIT:
             if scale not in (None, UNIT[w]): odd.append(raw)
@@ -83,10 +90,13 @@ def same_money(a, b):
     if "$" in (a, b): return (b if a == "$" else a) in DOLLARS
     return "¥" in (a, b) and (b if a == "¥" else a) in ("jpy", "cny", "rmb")
 
-def heading_unit(row_label, heading, corner):
+def heading_unit(row_label, heading, corner, money):
     """The unit of a table figure that has none of its own. A rate in either place wins, then the row, the column, and the heading of the first column."""
     row, column, first = (u if u[0] in ("rate", "money", "scale") or u[1] != 1.0 else None for u in (unit_of(x, label=True) for x in (row_label, heading, corner)))
-    return next((u for u in (row, column) if u and u[0] == "rate"), row or column or first)
+    in_full = PER_SHARE.search(row_label) and not re.search(r"\bshares\b", row_label, re.I) or not money and THINGS.search(row_label)
+    above = column or first
+    if above and above[0] == "money": above = ("plain", *above[1:])   # "$M" over a column of shares still means millions
+    return next((u for u in (row, column) if u and u[0] == "rate"), row or (("plain", 1.0, None) if in_full else above))
 
 def cells_of(line):
     return [c.strip() for c in line.strip().strip("|").split("|")]
@@ -109,10 +119,11 @@ def extract_draft_numbers(text):
             kind, scale, note = "money" if money else "plain", UNIT.get(word, 1.0), ""
             if m.group("pct"): kind, scale = "rate", unit_of(m.group("pct"))[1]
             elif m.group("odd") and money: note = f"'{m.group('odd')}' is not a known unit"
-            elif not word and in_table:
+            elif money and not word and CROOKED.match(line, m.end()): note = f"'{CROOKED.match(line, m.end()).group(1)}' is not a known unit there"
+            elif not word and in_table and not re.match(r"\s?(?:x|times)\b", line[m.end("n"):], re.I):
                 k = line.strip().strip("|")[:max(0, m.start() - len(line) + len(line.lstrip().lstrip("|")))].count("|")
                 if k:   # the first cell is the row label itself
-                    at = heading_unit(cells_of(line)[0], head[k] if head and k < len(head) else "", head[0] if head else "")
+                    at = heading_unit(cells_of(line)[0], head[k] if head and k < len(head) else "", head[0] if head else "", money)
                     if at: kind, scale, money = at[0] if at[0] in ("rate", "money") else "money" if money else "plain", at[1], money or at[2]
                     else: note = "no unit in the row label or the column heading, so it was read as the full amount"
             slack = min(0.05, 0.5 * 10 ** -(len(raw.split(".")[1]) if "." in raw else 0))   # rounding, in the last digit printed
