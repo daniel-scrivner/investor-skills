@@ -33,6 +33,9 @@ if openpyxl is not None:
     FMT_MULT = '0.0"x"'
     FMT_PS = '$#,##0.00;($#,##0.00);"-"'
 
+SAMPLE = "Invented sample data"
+NO_SOURCE = (SAMPLE, "n/a", "Replace with your own input and its source")
+
 def add_banner(ws, title, subtitle, ncols=7):
     ws.views.sheetView[0].showGridLines = True
     for c in range(1, ncols + 1):
@@ -85,7 +88,7 @@ def finalize(wb, out_path, manifest_extra):
 
 SAMPLE_DATA = {
     "company": "Sample Industrial Corp (Template)", "ticker": "SAMPLE", "currency": "USD",
-    "source": "SEC Form 10-K XBRL template", "periods": ["FY2022A", "FY2023A", "FY2024A", "FY2025A", "FY2026A"],
+    "source": SAMPLE, "periods": ["FY2022A", "FY2023A", "FY2024A", "FY2025A", "FY2026A"],
     "rows": {
         "Revenue": [10000.0, 11200.0, 12544.0, 13924.0, 15456.0],
         "Cost of Revenue": [5800.0, 6440.0, 7150.0, 7867.0, 8655.0],
@@ -110,13 +113,13 @@ SAMPLE_DATA = {
 def build_workbook(data, out_path):
     if openpyxl is None: raise SystemExit("openpyxl is required: pip install openpyxl")
     wb = openpyxl.Workbook()
-    periods = data["periods"]
-    src_rows = [(k, periods[-1], v[-1], data["tags"].get(k, "XBRL"), dt.date.today().isoformat(), data["source"]) for k, v in data["rows"].items()]
+    periods, tags, sample = data["periods"], data.get("tags") or {}, data is SAMPLE_DATA
+    src_rows = [(k, periods[-1], v[-1], *NO_SOURCE) if sample else (k, periods[-1], v[-1], tags.get(k, "no tag given"), data.get("date"), data.get("source") or "no source given") for k, v in data["rows"].items()]
     add_cover_and_sources(wb, f"{data['company']} ({data['ticker']}) — 5-Year GAAP Historicals",
-                          "Auditable 5-year historicals extracted from primary SEC filings with XBRL tag provenance.", data["ticker"], src_rows)
+                          "Layout sample for a 5-year GAAP historicals workbook." if sample else "Historicals built from the figures in the input file. Sources and tags are as given there.", data["ticker"], src_rows)
 
     ws = wb.create_sheet("Historicals")
-    add_banner(ws, f"{data['company']} ({data['ticker']}) — 5-Year Historicals", f"Units: {data.get('currency','USD')} millions (except %) | Blue = Reported Input, Black = Formula", 2 + len(periods))
+    add_banner(ws, f"{data['company']} ({data['ticker']}) — 5-Year Historicals", f"Units: {data.get('currency','USD')} millions (except %) | Blue = Input, Black = Formula", 2 + len(periods))
     for c, h in enumerate(["Line Item", "XBRL Tag / Formula"] + periods, 1):
         cell = ws.cell(4, c, h); cell.font = F_HDR; cell.fill = FILL_SUB; cell.border = B_HDR
         cell.alignment = Alignment(horizontal="right" if c > 2 else "left")
@@ -137,22 +140,22 @@ def build_workbook(data, out_path):
             if bold: c.fill = FILL_TOT; c.border = B_TOT
         r += 1
 
-    rows, tags = data["rows"], data.get("tags", {})
-    w_in("Revenue", rows["Revenue"], tags.get("Revenue", "Reported"))
+    rows = data["rows"]
+    w_in("Revenue", rows["Revenue"], tags.get("Revenue", "no tag given"))
     w_fm("Revenue Growth (%)", "YoY %", lambda c, p, i: "" if i == 0 else f"=IFERROR(({c}{row_idx['Revenue']}-{p}{row_idx['Revenue']})/{p}{row_idx['Revenue']},0)", FMT_PCT)
-    w_in("Cost of Revenue", rows["Cost of Revenue"], tags.get("Cost of Revenue", "Reported"))
+    w_in("Cost of Revenue", rows["Cost of Revenue"], tags.get("Cost of Revenue", "no tag given"))
     w_fm("Gross Profit", "Revenue - COGS", lambda c, p, i: f"={c}{row_idx['Revenue']}-{c}{row_idx['Cost of Revenue']}", FMT_USD, True)
     w_fm("Gross Margin (%)", "GP / Revenue", lambda c, p, i: f"=IFERROR({c}{row_idx['Gross Profit']}/{c}{row_idx['Revenue']},0)", FMT_PCT)
-    w_in("Operating Expenses", rows["Operating Expenses"], tags.get("Operating Expenses", "Reported"))
+    w_in("Operating Expenses", rows["Operating Expenses"], tags.get("Operating Expenses", "no tag given"))
     w_fm("Operating Income (EBIT)", "GP - OpEx", lambda c, p, i: f"={c}{row_idx['Gross Profit']}-{c}{row_idx['Operating Expenses']}", FMT_USD, True)
     w_fm("Operating Margin (%)", "EBIT / Revenue", lambda c, p, i: f"=IFERROR({c}{row_idx['Operating Income (EBIT)']}/{c}{row_idx['Revenue']},0)", FMT_PCT)
-    w_in("Net Income", rows["Net Income"], tags.get("Net Income", "Reported"))
-    w_in("Operating Cash Flow", rows["Operating Cash Flow"], tags.get("Operating Cash Flow", "Reported"))
-    w_in("Capital Expenditures", rows["Capital Expenditures"], tags.get("Capital Expenditures", "Reported"))
+    w_in("Net Income", rows["Net Income"], tags.get("Net Income", "no tag given"))
+    w_in("Operating Cash Flow", rows["Operating Cash Flow"], tags.get("Operating Cash Flow", "no tag given"))
+    w_in("Capital Expenditures", rows["Capital Expenditures"], tags.get("Capital Expenditures", "no tag given"))
     w_fm("Free Cash Flow (FCF)", "OCF - CapEx", lambda c, p, i: f"={c}{row_idx['Operating Cash Flow']}-{c}{row_idx['Capital Expenditures']}", FMT_USD, True)
-    w_in("Cash & Equivalents", rows["Cash & Equivalents"], tags.get("Cash & Equivalents", "Reported"))
-    w_in("Total Debt", rows["Total Debt"], tags.get("Total Debt", "Reported"))
-    w_in("Shareholders Equity", rows["Shareholders Equity"], tags.get("Shareholders Equity", "Reported"))
+    w_in("Cash & Equivalents", rows["Cash & Equivalents"], tags.get("Cash & Equivalents", "no tag given"))
+    w_in("Total Debt", rows["Total Debt"], tags.get("Total Debt", "no tag given"))
+    w_in("Shareholders Equity", rows["Shareholders Equity"], tags.get("Shareholders Equity", "no tag given"))
     w_fm("Invested Capital", "Debt + Equity - Cash", lambda c, p, i: f"={c}{row_idx['Total Debt']}+{c}{row_idx['Shareholders Equity']}-{c}{row_idx['Cash & Equivalents']}", FMT_USD)
     w_fm("Pre-Tax ROIC (%)", "EBIT / Invested Capital", lambda c, p, i: f"=IFERROR({c}{row_idx['Operating Income (EBIT)']}/{c}{row_idx['Invested Capital']},0)", FMT_PCT, True)
 
@@ -170,11 +173,17 @@ def build_workbook(data, out_path):
     ws_chk.cell(6, 1, "Positive Revenue All Periods").font = F_LBL; ws_chk.cell(6, 3, f"=MIN(Historicals!C{row_idx['Revenue']}:{last_col}{row_idx['Revenue']})>0").font = F_FM_B
     ws_chk.cell(7, 1, "Positive Equity All Periods").font = F_LBL; ws_chk.cell(7, 3, f"=MIN(Historicals!C{row_idx['Shareholders Equity']}:{last_col}{row_idx['Shareholders Equity']})>0").font = F_FM_B
     ws_chk.column_dimensions["A"].width = 36; ws_chk.column_dimensions["C"].width = 16
+    wb["Sources"]["A2"] = "Latest period only. Tag, date and source are as given in the input file, and were not checked against a filing."
+    if sample:
+        wb["Sources"]["A2"] = "Replace every row with your own input and the filing or source it comes from."
+        for ws in wb: ws["A2"] = f"{SAMPLE}: replace every input before use | {ws['A2'].value}"
     finalize(wb, out_path, {"template": "historicals-from-filings", "ticker": data["ticker"]})
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description="Build 5-year historicals Excel workbook (BASELINE_STANDARD v1.0)")
     p.add_argument("--out", default="historicals-from-filings.xlsx")
-    p.add_argument("--fixture", help="Optional JSON fixture path")
+    given = p.add_mutually_exclusive_group(required=True)
+    given.add_argument("--fixture", help="JSON file with the company's figures, in the shape that SKILL.md shows")
+    given.add_argument("--sample", action="store_true", help="Write the layout with invented sample data, labeled as such")
     args = p.parse_args()
     build_workbook(json.load(open(args.fixture)) if args.fixture else SAMPLE_DATA, args.out)

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """build_dcf_rdcf.py: Zero-key SEC XBRL -> FAST-compliant DCF + Reverse DCF Model (.xlsx)."""
+from __future__ import annotations
 import sys
 sys.dont_write_bytecode = True
 import argparse, datetime as dt, json, shutil, subprocess, sys, tempfile
@@ -13,7 +14,7 @@ except ImportError:
     openpyxl = None
 
 import os
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "build-three-statement-model" / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import three_statement_xlsx as _ts
 if openpyxl is not None:
     from three_statement_xlsx import (
@@ -55,7 +56,9 @@ def build_dcf(ticker: str, share_price: float, price_date: str, out_path: Path, 
     cfo0 = get_val("cfo", last_d); capex0 = abs(get_val("capex", last_d))
     fcf0 = round(cfo0 - capex0, 2)
     fcf_first = round(get_val("cfo", dates[0]) - abs(get_val("capex", dates[0])), 2)
-    hist_fcf_cagr = round(((fcf0 / fcf_first) ** (1 / max(1, len(dates) - 1)) - 1), 4) if (fcf0 > 0 and fcf_first > 0) else 0.06
+    has_cagr = fcf0 > 0 and fcf_first > 0
+    hist_fcf_cagr = round(((fcf0 / fcf_first) ** (1 / max(1, len(dates) - 1)) - 1), 4) if has_cagr else 0.06
+    no_cagr = "FCF was not positive in the first or the last year"
     ebitda0 = round(get_val("op_inc", last_d) + get_val("da", last_d), 2)
     cash0 = round(get_val("cash", last_d), 2)
     debt0 = round(get_val("lt_debt", last_d) + get_val("st_debt", last_d), 2)
@@ -108,7 +111,7 @@ def build_dcf(ticker: str, share_price: float, price_date: str, out_path: Path, 
     for j, h in enumerate(["Valuation Driver", "Bear (1)", "Base (2)", "Bull (3)", "Selected Case", "Basis / Source"], start=1):
         c = ws_drv.cell(6, j, h); c.font = F_HDR; c.fill = FILL_SUB; c.border = B_HDR
     for r, lbl, b1, b2, b3, fmt, note in [
-        (7, "5-Yr FCF Growth Rate (%)", max(0.01, round(base_g - 0.03, 3)), base_g, round(base_g + 0.03, 3), FMT_PCT, "Anchored to 4-yr historical XBRL FCF CAGR"),
+        (7, "5-Yr FCF Growth Rate (%)", max(0.01, round(base_g - 0.03, 3)), base_g, round(base_g + 0.03, 3), FMT_PCT, f"Anchored to {len(dates) - 1}-yr historical XBRL FCF CAGR, base held between 2% and 14%" if has_cagr else f"Default assumption of 6%, not from filings: {no_cagr}"),
         (8, "Terminal Growth Rate (%)", 0.020, 0.025, 0.030, FMT_PCT, "Long-run nominal GDP cap"),
         (9, "Exit EV / EBITDA Multiple (x)", 12.0, 15.0, 18.0, FMT_MULT, "Cross-check terminal multiple"),
     ]:
@@ -273,7 +276,7 @@ def build_dcf(ticker: str, share_price: float, price_date: str, out_path: Path, 
         (6,  "Base-Year FCF ($M)", "=BASE_FCF", FMT_USD, f"FY{last_yr}A CFO - CapEx from SEC XBRL"),
         (7,  "WACC (%)", "=WACC_RATE", FMT_PCT, "Linked from WACC tab"),
         (8,  "Terminal Growth Rate (%)", "=TERM_GROWTH", FMT_PCT, "Linked from Drivers tab"),
-        (9,  "Historical 4-Year FCF CAGR (%)", "=(Drivers!F19/Drivers!B19)^(1/4)-1", FMT_PCT, f"Reported XBRL FCF CAGR ({dates[0][:4]}-{dates[-1][:4]})"),
+        (9,  "Historical 4-Year FCF CAGR (%)", "=(Drivers!F19/Drivers!B19)^(1/4)-1", FMT_PCT, f"Reported XBRL FCF CAGR ({dates[0][:4]}-{dates[-1][:4]})" if has_cagr else f"Not meaningful: {no_cagr}"),
         (10, "Implied 5-Yr FCF CAGR (Solver Input, %)", implied_g_ref, FMT_PCT, "Solved so Model EV below equals Current EV"),
         (11, "Model EV at Implied CAGR ($M)",
              "=($C$6*(1+$C$10)/(1+$C$7)+$C$6*((1+$C$10)^DCF!$D$15)/((1+$C$7)^DCF!$D$15)+$C$6*((1+$C$10)^DCF!$E$15)/((1+$C$7)^DCF!$E$15)+$C$6*((1+$C$10)^DCF!$F$15)/((1+$C$7)^DCF!$F$15)+$C$6*((1+$C$10)^DCF!$G$15)/((1+$C$7)^DCF!$G$15))+($C$6*((1+$C$10)^DCF!$G$15)*(1+$C$8)/($C$7-$C$8))/((1+$C$7)^DCF!$G$15)",
@@ -326,11 +329,12 @@ def build_dcf(ticker: str, share_price: float, price_date: str, out_path: Path, 
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(out_path)
-    tmp = Path(tempfile.mkdtemp(prefix="lo_dcf_"))
-    subprocess.run(["soffice", "--headless", "--convert-to", "xlsx", "--outdir", str(tmp), str(out_path)],
-                   check=True, capture_output=True, timeout=60)
-    shutil.copy2(tmp / out_path.name, out_path)
-    shutil.rmtree(tmp, ignore_errors=True)
+    if shutil.which("soffice"):
+        tmp = Path(tempfile.mkdtemp(prefix="lo_dcf_"))
+        subprocess.run(["soffice", "--headless", "--convert-to", "xlsx", "--outdir", str(tmp), str(out_path)],
+                       check=True, capture_output=True, timeout=60)
+        shutil.copy2(tmp / out_path.name, out_path)
+        shutil.rmtree(tmp, ignore_errors=True)
 
     wb_v = openpyxl.load_workbook(out_path, data_only=True)
     manifest = {

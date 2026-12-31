@@ -33,6 +33,9 @@ if openpyxl is not None:
     FMT_MULT = '0.0"x"'
     FMT_PS = '$#,##0.00;($#,##0.00);"-"'
 
+SAMPLE = "Invented sample data"
+NO_SOURCE = (SAMPLE, "n/a", "Replace with your own input and its source")
+
 def add_banner(ws, title, subtitle, ncols=7):
     ws.views.sheetView[0].showGridLines = True
     for c in range(1, ncols + 1):
@@ -59,7 +62,7 @@ def add_cover_and_sources(wb, title, purpose, ticker, rows_src):
     ws_c.column_dimensions["A"].width = 24; ws_c.column_dimensions["B"].width = 76
 
     ws_s = wb.create_sheet("Sources")
-    add_banner(ws_s, f"{ticker} — Primary Sources Ledger", "Every hardcoded input is traced to its filing or user-supplied source.", 6)
+    add_banner(ws_s, f"{ticker} — Primary Sources Ledger", "Replace every row with your own input and the filing or source it comes from.", 6)
     for j, h in enumerate(["Metric", "Period", "Value", "Source / Form", "Date", "URL / Note"], 1):
         c = ws_s.cell(4, j, h); c.font = F_HDR; c.fill = FILL_SUB; c.border = B_HDR
     for i, r in enumerate(rows_src, 5):
@@ -70,6 +73,7 @@ def add_cover_and_sources(wb, title, purpose, ticker, rows_src):
 
 def finalize(wb, out_path, manifest_extra):
     out_p = Path(out_path)
+    for ws in wb: ws["A2"] = f"{SAMPLE}: replace every input before use | {ws['A2'].value}"
     out_p.parent.mkdir(parents=True, exist_ok=True)
     wb.save(out_p)
     if shutil.which("soffice"):
@@ -87,7 +91,7 @@ def build(out_path):
     if openpyxl is None: raise SystemExit("openpyxl is required: pip install openpyxl")
     wb = openpyxl.Workbook()
     add_cover_and_sources(wb, "Quarterly Earnings & Guidance Model", "Standalone quarterly GAAP vs Adjusted results, guidance vs actual, and beat/miss log.", "SAMPLE", [
-        ("Quarterly Revenue & EPS", "Q1-Q4 FY2026", 15456.0, "SEC Form 10-Q / 8-K Ex 99.1", "2026-10-07", "SEC EDGAR (10-K / 10-Q)/"),
+        ("Quarterly Revenue & EPS", "Q1-Q4 FY2026", 15456.0, *NO_SOURCE),
     ])
     ws = wb.create_sheet("Quarterly")
     add_banner(ws, "Standalone Quarterly Earnings & Guidance Tracker", "Units: USD millions (EPS in USD) | Standalone 3-month quarters | GAAP before Adjusted", 7)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """model-to-memo: Read Named Ranges, Checks, and Sources from any BASELINE_STANDARD .xlsx and emit a cited Markdown memo."""
-import argparse, json
+import argparse, json, re
 from pathlib import Path
 try:
     import openpyxl
@@ -35,7 +35,12 @@ def render(xlsx_path):
         print(f"| {name} | {ref} | {val} |")
     if "Sources" in wb.sheetnames:
         n_src = max(0, wb["Sources"].max_row - 4)
-        print(f"\n## Primary Sources Ledger [reported]\n- {n_src} cited primary-filing input rows recorded on the Sources tab.")
+        if any(isinstance(c, str) and c.startswith(("Invented sample data", "EXAMPLE")) for r in wb["Sources"].iter_rows(values_only=True) for c in r):
+            print(f"\n## Sources Ledger\n- **Invented sample data.** Some or all of the {n_src} input rows on the Sources tab are still sample figures from the template, not from any filing.")
+        elif not all(any(re.fullmatch(r"\d{10}-\d{2}-\d{6}", str(c)) for c in r) for r in wb["Sources"].iter_rows(min_row=5, values_only=True) if any(r)):
+            print(f"\n## Sources Ledger\n- {n_src} input rows on the Sources tab. Not every row gives an accession number, so check each against its filing.")
+        else:
+            print(f"\n## Primary Sources Ledger [reported]\n- {n_src} cited primary-filing input rows recorded on the Sources tab.")
     print("\n## What We Could Not Verify")
     print("- Forecast assumptions reflect user/template scenarios ([forecast]), not guaranteed outcomes.")
     print("- Run audit-a-model and check-the-work before external distribution. Not investment advice.")

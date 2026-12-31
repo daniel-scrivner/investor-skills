@@ -5,7 +5,7 @@ license: MIT
 compatibility: Portable Markdown. Optional Python 3.8+ with openpyxl to generate comps.xlsx.
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "1.0.0"
+  version: "1.0.1"
   date: "2026-12-31"
 ---
 
@@ -32,6 +32,8 @@ Before computing any multiple, align every peer on the same basis:
 ```bash
 python3 scripts/build_comps_xlsx.py --out comps.xlsx
 ```
+
+**The generator takes no company data.** The workbook holds invented sample figures, labeled as such on every tab, until you replace them.
 
 Follow `model-formatting-standard` (blue inputs, black dynamic formulas, explicit units/currency) and verify the workbook with `audit-a-model`.
 

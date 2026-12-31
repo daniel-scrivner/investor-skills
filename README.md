@@ -140,12 +140,12 @@ Each answer in this section comes from a real run, on a slightly older version. 
 <!-- skills:start (written by scripts/build.mjs) -->
 | Skill | Layer | Needs | Version |
 |---|---|---|---|
-| [`investor-research-router`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/investor-research-router) | router | No runtime dependencies | 2.1.0 |
+| [`investor-research-router`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/investor-research-router) | router | No runtime dependencies | 2.1.1 |
 | [`company-first-look`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/company-first-look) | workflow | Python 3.8 or later, and the internet to fetch SEC filings | 1.0.0 |
 | [`read-a-quarter`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/read-a-quarter) | workflow | No runtime dependencies | 1.0.0 |
 | [`investigate-filing-footnotes`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/investigate-filing-footnotes) | workflow | Python 3.8 or later, and the internet to fetch SEC filings | 1.0.0 |
 | [`read-a-proxy`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/read-a-proxy) | workflow | Python 3.8 or later, and the internet to fetch SEC filings | 1.0.0 |
-| [`extract-company-segments`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/extract-company-segments) | workflow | Python 3.8 or later, and the internet to fetch SEC filings | 1.1.0 |
+| [`extract-company-segments`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/extract-company-segments) | workflow | Python 3.8 or later, and the internet to fetch SEC filings | 1.1.1 |
 | [`check-dilution-and-capital-structure`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/check-dilution-and-capital-structure) | workflow | Python 3.8 or later, and the internet to fetch SEC filings | 1.0.0 |
 | [`monitor-sec-events-and-special-situations`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/monitor-sec-events-and-special-situations) | data | Python 3.8 or later, and the internet to fetch SEC filings | 1.0.0 |
 | [`track-insiders-and-ownership`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/track-insiders-and-ownership) | data | Python 3.8 or later, and the internet to fetch SEC filings | 1.1.0 |
@@ -153,34 +153,34 @@ Each answer in this section comes from a real run, on a slightly older version. 
 | [`check-data-sources`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/check-data-sources) | reference | No runtime dependencies | 1.0.0 |
 | [`financial-ratios`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/financial-ratios) | reference | No runtime dependencies | 1.0.0 |
 | [`valuation-methods`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/valuation-methods) | reference | No runtime dependencies | 1.1.0 |
-| [`reverse-dcf`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/reverse-dcf) | model | Optional Python 3.8+ with openpyxl for Excel output | 2.0.0 |
-| [`build-valuation-comps`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/build-valuation-comps) | model | Optional Python 3.8+ with openpyxl for Excel output | 1.0.0 |
+| [`reverse-dcf`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/reverse-dcf) | model | Optional Python 3.8+ with openpyxl for Excel output | 2.0.1 |
+| [`build-valuation-comps`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/build-valuation-comps) | model | Optional Python 3.8+ with openpyxl for Excel output | 1.0.1 |
 | [`accounting-red-flags`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/accounting-red-flags) | reference | No runtime dependencies | 1.0.0 |
 | [`investing-glossary`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/investing-glossary) | reference | No runtime dependencies | 1.0.0 |
 | [`investing-mental-models`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/investing-mental-models) | reference | No runtime dependencies | 1.0.0 |
 | [`model-formatting-standard`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/model-formatting-standard) | model | No runtime dependencies | 2.0.0 |
-| [`model-from-filings`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/model-from-filings) | model | Python 3.8+ with openpyxl 3.1+ for generation | 2.0.0 |
-| [`build-three-statement-model`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/build-three-statement-model) | model | Python 3.8+ with openpyxl 3.1+ for generation | 2.0.0 |
+| [`model-from-filings`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/model-from-filings) | model | Python 3.8+ with openpyxl 3.1+ for generation | 2.0.1 |
+| [`build-three-statement-model`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/build-three-statement-model) | model | Python 3.8+ with openpyxl 3.1+ for generation | 2.0.1 |
 | [`audit-a-model`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/audit-a-model) | gate | Python 3.8+ with openpyxl 3.1+ for generation | 2.0.0 |
 | [`write-like-bloomberg`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/write-like-bloomberg) | style | No runtime dependencies | 1.1.0 |
-| [`check-the-work`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/check-the-work) | gate | Python 3.8 or later | 2.1.0 |
+| [`check-the-work`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/check-the-work) | gate | Python 3.8 or later | 2.1.1 |
 | [`review-investment-draft`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/review-investment-draft) | gate | No runtime dependencies | 1.1.0 |
 | [`danielscrivner`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/danielscrivner) | reference | Node 20 or later, and the internet | 1.1.2 |
-| [`factor-exposure-and-return-decomposition`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/factor-exposure-and-return-decomposition) | data | Python 3.8 or later, and the internet | 1.0.0 |
-| [`us-macro-regime-brief`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/us-macro-regime-brief) | data | Python 3.8 or later, and the internet | 1.0.0 |
+| [`factor-exposure-and-return-decomposition`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/factor-exposure-and-return-decomposition) | data | Python 3.8 or later, and the internet | 1.0.1 |
+| [`us-macro-regime-brief`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/us-macro-regime-brief) | data | Python 3.8 or later, and the internet | 1.0.1 |
 | [`screen-wide-for-ideas`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/screen-wide-for-ideas) | workflow | No runtime dependencies | 1.0.0 |
 | [`maintain-research-notebook`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/maintain-research-notebook) | workflow | Python 3.8 or later | 1.0.0 |
 | [`map-themes-and-ecosystems`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/map-themes-and-ecosystems) | workflow | No runtime dependencies | 1.0.0 |
 | [`research-international-companies`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/research-international-companies) | workflow | No runtime dependencies | 1.0.0 |
 | [`analyze-portfolio`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/analyze-portfolio) | workflow | Python 3.8 or later | 1.0.0 |
 | [`run-research-desk`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/run-research-desk) | workflow | No runtime dependencies | 1.0.0 |
-| [`build-scenarios-and-sensitivities`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/build-scenarios-and-sensitivities) | model | Python 3.8+ with openpyxl 3.1+ for generation | 1.0.0 |
-| [`build-returns-model`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/build-returns-model) | model | Python 3.8+ with openpyxl 3.1+ for generation | 1.0.0 |
-| [`build-earnings-model`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/build-earnings-model) | model | Python 3.8+ with openpyxl 3.1+ for generation | 1.0.0 |
-| [`build-five-year-forecast`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/build-five-year-forecast) | model | Python 3.8+ with openpyxl 3.1+ for generation | 1.0.0 |
-| [`build-portfolio-tracker`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/build-portfolio-tracker) | model | Python 3.8+ with openpyxl 3.1+ for generation | 1.0.0 |
-| [`model-to-memo`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/model-to-memo) | model | Python 3.8+ with openpyxl 3.1+ for generation | 1.0.0 |
-| [`annual-five-year-sector-model`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/annual-five-year-sector-model) | model | Python 3.8+ with openpyxl 3.1+ for generation | 1.0.0 |
+| [`build-scenarios-and-sensitivities`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/build-scenarios-and-sensitivities) | model | Python 3.8+ with openpyxl 3.1+ for generation | 1.0.1 |
+| [`build-returns-model`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/build-returns-model) | model | Python 3.8+ with openpyxl 3.1+ for generation | 1.0.1 |
+| [`build-earnings-model`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/build-earnings-model) | model | Python 3.8+ with openpyxl 3.1+ for generation | 1.0.1 |
+| [`build-five-year-forecast`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/build-five-year-forecast) | model | Python 3.8+ with openpyxl 3.1+ for generation | 1.0.1 |
+| [`build-portfolio-tracker`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/build-portfolio-tracker) | model | Python 3.8+ with openpyxl 3.1+ for generation | 1.0.1 |
+| [`model-to-memo`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/model-to-memo) | model | Python 3.8+ with openpyxl 3.1+ for generation | 1.0.1 |
+| [`annual-five-year-sector-model`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/annual-five-year-sector-model) | model | Python 3.8+ with openpyxl 3.1+ for generation | 1.0.1 |
 <!-- skills:end -->
 
 ### Check a draft before you send it

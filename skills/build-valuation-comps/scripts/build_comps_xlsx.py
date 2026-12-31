@@ -33,6 +33,9 @@ if openpyxl is not None:
     FMT_MULT = '0.0"x"'
     FMT_PS = '$#,##0.00;($#,##0.00);"-"'
 
+SAMPLE = "Invented sample data"
+NO_SOURCE = (SAMPLE, "n/a", "Replace with your own input and its source")
+
 def add_banner(ws, title, subtitle, ncols=7):
     ws.views.sheetView[0].showGridLines = True
     for c in range(1, ncols + 1):
@@ -59,7 +62,7 @@ def add_cover_and_sources(wb, title, purpose, ticker, rows_src):
     ws_c.column_dimensions["A"].width = 24; ws_c.column_dimensions["B"].width = 76
 
     ws_s = wb.create_sheet("Sources")
-    add_banner(ws_s, f"{ticker} — Primary Sources Ledger", "Every hardcoded input is traced to its filing or user-supplied source.", 6)
+    add_banner(ws_s, f"{ticker} — Primary Sources Ledger", "Replace every row with your own input and the filing or source it comes from.", 6)
     for j, h in enumerate(["Metric", "Period", "Value", "Source / Form", "Date", "URL / Note"], 1):
         c = ws_s.cell(4, j, h); c.font = F_HDR; c.fill = FILL_SUB; c.border = B_HDR
     for i, r in enumerate(rows_src, 5):
@@ -70,6 +73,7 @@ def add_cover_and_sources(wb, title, purpose, ticker, rows_src):
 
 def finalize(wb, out_path, manifest_extra):
     out_p = Path(out_path)
+    for ws in wb: ws["A2"] = f"{SAMPLE}: replace every input before use | {ws['A2'].value}"
     out_p.parent.mkdir(parents=True, exist_ok=True)
     wb.save(out_p)
     if shutil.which("soffice"):
@@ -94,7 +98,7 @@ PEERS = [
 def build(out_path):
     if openpyxl is None: raise SystemExit("openpyxl is required: pip install openpyxl")
     wb = openpyxl.Workbook()
-    src_rows = [(p[0], "LTM FY2026", p[4], "Primary SEC 10-K / 20-F", dt.date.today().isoformat(), "Normalized GAAP/IFRS LTM") for p in PEERS]
+    src_rows = [(p[0], "LTM FY2026", p[4], *NO_SOURCE) for p in PEERS]
     add_cover_and_sources(wb, "Normalized Public Comparable Companies", "GAAP/IFRS normalized peer comps with formula multiples, median/quartiles, and target spread.", "TGTX", src_rows)
 
     ws = wb.create_sheet("Peer Comps")

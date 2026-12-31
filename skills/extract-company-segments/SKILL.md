@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.8+ (standard library only). Requires network access to sec.gov and data.sec.gov. No API keys required.
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "1.1.0"
+  version: "1.1.1"
   date: "2026-12-31"
 ---
 
@@ -24,6 +24,8 @@ python3 scripts/segments_extract.py COST --user-agent "Name you@example.com"
 ```bash
 python3 scripts/sotp_xlsx.py --out sotp.xlsx
 ```
+
+**The generator takes no company data.** The workbook holds invented sample figures, labeled as such on every tab, until you replace them.
 
 ## Step 2: Segment Reconciliation & Quality Checks
 

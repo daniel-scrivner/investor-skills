@@ -35,7 +35,7 @@ const SIGNALS = {
   'build-three-statement-model': ['3-statement', 'three-statement', 'three-statement-model.xlsx', '0.00 balance check', 'integrated three-statement'],
   'audit-a-model': ['audit this excel', 'workbook integrity audit', '#ref!', '#div/0!', 'hardcoded overrides', 'static non-formula'],
   'factor-exposure-and-return-decomposition': ['fama-french', 'factor regression', 'factor exposure', 'market beta', 'sharpe', 'max drawdown'],
-  'us-macro-regime-brief': ['fred', 'macro regime', '10y-2y', 'core pce', 'hy oas', 'tips real rates', 'treasury yields'],
+  'us-macro-regime-brief': ['macro regime', '10y-2y', 'core cpi', 'fed funds', 'payrolls', 'treasury yields'],
   'screen-wide-for-ideas': ['equity screen', 'markdown spec', 'weight-sensitivity', 'screen this universe', 'random row audits'],
   'maintain-research-notebook': ['research notebook', './research/', 'invalidation triggers', 'thesis drift', 'decision journal', 'promise tracker'],
   'map-themes-and-ecosystems': ['theme', 'disclosed revenue exposure', 'upstream suppliers', 'ecosystem', 'in both directions'],

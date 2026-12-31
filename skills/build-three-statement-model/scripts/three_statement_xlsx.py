@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """build_3stmt.py: Prototype zero-key SEC XBRL -> FAST-compliant 3-Statement Model (.xlsx)."""
+from __future__ import annotations
 import argparse, datetime as dt, json, shutil, subprocess, tempfile, time, urllib.request
 from pathlib import Path
 try:
@@ -12,7 +13,7 @@ except ImportError:
     openpyxl = None
 
 import os
-UA = os.environ.get("SEC_USER_AGENT", "InvestorSkills/3.0 contact@example.com")
+UA = os.environ.get("SEC_USER_AGENT", "")
 
 if openpyxl is not None:
     FONT_NAME = "Arial"
@@ -74,6 +75,8 @@ if openpyxl is not None:
 
 
 def sec_get(url: str) -> dict:
+    if "@" not in UA:
+        raise SystemExit("Provide --user-agent 'Name you@example.com' or set SEC_USER_AGENT.")
     time.sleep(0.15)
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "identity"})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -225,15 +228,18 @@ def build_workbook(ticker: str, out_path: Path, cache_dir: Path | None = None):
 
     for j, h in enumerate(["Driver", "Bear (1)", "Base (2)", "Bull (3)", "Selected Case", "Basis / Note"], start=1):
         c = ws_drv.cell(6, j, h); c.font = F_HDR; c.fill = FILL_SUB; c.border = B_HDR
+    last = dates[-1]
+    def basis(found, note, default):
+        return note if found else f"Default assumption, not from filings: {default}"
     driver_rows = [
-        ("Revenue Growth (%)", max(-0.02, round(base_g - 0.03, 3)), base_g, round(base_g + 0.03, 3), FMT_PCT, "Anchored to 4-yr historical XBRL revenue CAGR"),
-        ("COGS (% of Revenue)", min(0.92, round(cogs_m + 0.01, 3)), cogs_m, max(0.10, round(cogs_m - 0.01, 3)), FMT_PCT, "Latest fiscal year XBRL ratio"),
-        ("SG&A & Other OpEx (% of Revenue)", round(sga_m + 0.005, 3), sga_m, max(0.01, round(sga_m - 0.005, 3)), FMT_PCT, "Implied from latest FY Gross Profit - EBIT"),
-        ("Effective Tax Rate (%)", tax_r, tax_r, max(0.15, round(tax_r - 0.01, 3)), FMT_PCT, "Latest FY Tax / Pre-tax Income"),
-        ("D&A (% of Revenue)", da_m, da_m, da_m, FMT_PCT, "Latest FY D&A / Revenue"),
-        ("CapEx (% of Revenue)", round(capex_m + 0.005, 3), capex_m, max(0.005, round(capex_m - 0.003, 3)), FMT_PCT, "Latest FY CapEx / Revenue"),
-        ("Interest Rate on Beg. Debt (%)", round(int_r + 0.005, 3), int_r, max(0.02, round(int_r - 0.005, 3)), FMT_PCT, "Beginning-balance debt interest (no circ)"),
-        ("Dividend Payout (% of Net Income)", div_payout, div_payout, div_payout, FMT_PCT, "Latest FY Dividends / Net Income"),
+        ("Revenue Growth (%)", max(-0.02, round(base_g - 0.03, 3)), base_g, round(base_g + 0.03, 3), FMT_PCT, basis(revs[0] > 0, f"Anchored to {len(revs) - 1}-yr historical XBRL revenue CAGR, base held between 1% and 15%", "5% growth")),
+        ("COGS (% of Revenue)", min(0.92, round(cogs_m + 0.01, 3)), cogs_m, max(0.10, round(cogs_m - 0.01, 3)), FMT_PCT, basis(get_val("cogs", last) > 0, "Latest fiscal year XBRL ratio", "no cost of revenue tag, SG&A set to 15% of revenue")),
+        ("SG&A & Other OpEx (% of Revenue)", round(sga_m + 0.005, 3), sga_m, max(0.01, round(sga_m - 0.005, 3)), FMT_PCT, basis(get_val("cogs", last) > 0, "Implied from latest FY Gross Profit - EBIT", "15% of revenue")),
+        ("Effective Tax Rate (%)", tax_r, tax_r, max(0.15, round(tax_r - 0.01, 3)), FMT_PCT, basis(get_val("pretax", last) > 0, "Latest FY Tax / Pre-tax Income, held between 15% and 30%", "21% federal rate")),
+        ("D&A (% of Revenue)", da_m, da_m, da_m, FMT_PCT, basis(get_val("da", last) > 0, "Latest FY D&A / Revenue", "3% of revenue")),
+        ("CapEx (% of Revenue)", round(capex_m + 0.005, 3), capex_m, max(0.005, round(capex_m - 0.003, 3)), FMT_PCT, basis(get_val("capex", last) != 0, "Latest FY CapEx / Revenue", "3% of revenue")),
+        ("Interest Rate on Beg. Debt (%)", round(int_r + 0.005, 3), int_r, max(0.02, round(int_r - 0.005, 3)), FMT_PCT, basis(tot_debt_last > 0 and get_val("interest_exp", last) != 0, "Latest FY interest / debt, held between 2% and 8%; charged on beginning balance", "4.5%" if tot_debt_last <= 0 else "2%, no interest expense tag")),
+        ("Dividend Payout (% of Net Income)", div_payout, div_payout, div_payout, FMT_PCT, basis(get_val("net_inc", last) > 0, "Latest FY Dividends / Net Income, at most 60%", "25% of net income")),
     ]
     for idx, (lbl, bear, base, bull, fmt, note) in enumerate(driver_rows, start=7):
         ws_drv.cell(idx, 1, lbl).font = F_LABEL
@@ -477,11 +483,12 @@ def build_workbook(ticker: str, out_path: Path, cache_dir: Path | None = None):
     out_path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(out_path)
 
-    tmp = Path(tempfile.mkdtemp(prefix="lo_3s_"))
-    subprocess.run(["soffice", "--headless", "--convert-to", "xlsx", "--outdir", str(tmp), str(out_path)],
-                   check=True, capture_output=True, timeout=60)
-    shutil.copy2(tmp / out_path.name, out_path)
-    shutil.rmtree(tmp, ignore_errors=True)
+    if shutil.which("soffice"):
+        tmp = Path(tempfile.mkdtemp(prefix="lo_3s_"))
+        subprocess.run(["soffice", "--headless", "--convert-to", "xlsx", "--outdir", str(tmp), str(out_path)],
+                       check=True, capture_output=True, timeout=60)
+        shutil.copy2(tmp / out_path.name, out_path)
+        shutil.rmtree(tmp, ignore_errors=True)
 
     wb_v = openpyxl.load_workbook(out_path, data_only=True)
     manifest = {

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.8+ with optional openpyxl (pip install openpyxl). Optional LibreOffice for recalculation.
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "1.0.0"
+  version: "1.0.1"
   date: "2026-12-31"
 ---
 
@@ -18,6 +18,8 @@ Build a holding-period and buyout-style returns workbook (`returns-model.xlsx`) 
 ```bash
 python3 scripts/returns_xlsx.py --out returns-model.xlsx
 ```
+
+**The generator takes no company data.** The workbook holds invented sample figures, labeled as such on every tab, until you replace them.
 
 Audit with `audit-a-model` to confirm `ALL_CHECKS_PASS == TRUE`.
 

@@ -9,6 +9,8 @@
 For each figure in the draft it says whether the same figure is in a source, allowing for rounding and for units
 ($23.8 billion, 23,804 in millions, $23,804,000,000). It cannot tell whether the figure is about the right thing,
 year or company: FOUND means "go and look here", not "correct". NOT FOUND is often a sum: work it out again.
+A figure ledger ("ledger" in the file name, or tag_or_series in the text) and the .manifest.json of a model hold your own
+figures, so they are never read as sources.
 """
 import argparse, bisect, html, os, re, sys
 
@@ -36,6 +38,13 @@ def load(path):
         s = closed(r"</(p|div|li|tr|h\d)>|<br[^>]*>", "\n", s, ">")
         s = html.unescape(closed(r"<[^>]+>", " ", s, ">"))
     return re.sub(r"[ \t]+", " ", s.replace("\u00a0", " ").replace("\ufb01", "fi").replace("\ufb02", "fl"))
+
+
+def own(path):
+    """A figure ledger, or the summary beside a model: written by whoever wrote the draft, so finding a figure there proves nothing."""
+    name = os.path.basename(path)
+    if re.search(r"(?<![A-Za-z])[Ll]edgers?(?![a-z])|(?<=[a-z])Ledgers?(?![a-z])|(?<![A-Za-z])LEDGERS?(?![A-Za-z])", name) or name.lower().endswith(".manifest.json"): return True
+    return name.lower().endswith(READS) and re.search(r"\btag_or_series\b", open(path, encoding="utf-8", errors="replace").read()) is not None
 
 
 def two(m):
@@ -69,14 +78,16 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("draft"); p.add_argument("sources", nargs="+"); p.add_argument("--missing", action="store_true")
     a = p.parse_args()
-    files, unread, shut = [], [], []
+    files, unread, shut, mine = [], [], [], []
     for s in a.sources:
         for f in sorted(os.path.join(s, x) for x in os.listdir(s) if not x.startswith(".")) if os.path.isdir(s) else [s]:
             if os.path.abspath(f) == os.path.abspath(a.draft) or os.path.isdir(f) and not shut.append(f): continue
+            if own(f): mine.append(f); continue
             with open(f, "rb") as h: top = h.read(2000)
             (unread if top.count(b"\0") > len(top) / 20 or top.startswith(b"%PDF") or (os.path.isdir(s) and not f.lower().endswith(READS)) else files).append(f)
     if shut: print("FOLDERS NOT OPENED. Give each one by name: " + ", ".join(shut) + "\n")
     if unread: print("NOT READ. Save these as text first: " + ", ".join(os.path.basename(f) for f in unread) + "\n")
+    if mine: print("NOT A SOURCE. These hold your own figures, so they were left out: " + ", ".join(os.path.basename(f) for f in mine) + "\n")
     if not files:
         sys.exit("No readable sources there. Save the filings as text first.")
     pool, texts = [], {}

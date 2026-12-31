@@ -42,6 +42,12 @@ export function build(root) {
     metaBySkill[s.name] = { version, desc };
   }
 
+  // A skill must run when it is installed alone, so it carries its own copy of a script that another skill owns.
+  for (const [from, to] of [
+    ['skills/build-three-statement-model/scripts/three_statement_xlsx.py', 'skills/reverse-dcf/scripts/three_statement_xlsx.py'],
+    ['skills/audit-a-model/scripts/audit_model.py', 'skills/model-from-filings/scripts/audit_model.py'],
+  ]) out[to] = read(from);
+
   const between = (text, name, middle) => {
     const re = new RegExp('(<!-- ' + name + ':start[^>]*-->\\n)[\\s\\S]*?(<!-- ' + name + ':end -->)');
     if (!re.test(text)) throw new Error('README.md has no ' + name + ' marks.');

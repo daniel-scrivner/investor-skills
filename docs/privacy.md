@@ -6,7 +6,7 @@
 
 The `npx investor-skills` CLI uses only Node.js built-in filesystem and path modules (`node:fs`, `node:path`, `node:os`). It never opens a network connection, never spawns child processes, and runs no `install` or `postinstall` lifecycle scripts.
 
-## Per-Skill Network Behavior (v3.1.0)
+## Per-Skill Network Behavior (v3.1.1)
 
 | Skill | Network endpoints contacted | Local files written |
 |---|---|---|
@@ -28,8 +28,8 @@ The `npx investor-skills` CLI uses only Node.js built-in filesystem and path mod
 | `monitor-sec-events-and-special-situations` | `sec.gov`, `data.sec.gov`, `efts.sec.gov` (with user-supplied `User-Agent`) | None (stdout only) |
 | `read-a-quarter`, `check-data-sources`, `investing-glossary`, `investing-mental-models`, `model-formatting-standard` | None (offline Markdown) | None |
 | `build-three-statement-model`, `reverse-dcf` | `sec.gov`, `data.sec.gov` (with user-supplied `User-Agent`) | User-specified `.xlsx` + `.manifest.json` only |
-| `us-macro-regime-brief` | `fred.stlouisfed.org` (public CSV endpoints, no API key) | None (stdout only) |
-| `factor-exposure-and-return-decomposition` | Public Ken French factor library + public price data | None (stdout only) |
+| `us-macro-regime-brief` | `api.bls.gov`, `markets.newyorkfed.org`, `home.treasury.gov`, `api.worldbank.org` (no API key) | None (stdout only) |
+| `factor-exposure-and-return-decomposition` | `mba.tuck.dartmouth.edu` (Ken French factor library), `query1.finance.yahoo.com` (Yahoo Finance prices; receives the ticker) | None (stdout only) |
 | `maintain-research-notebook` | None (offline Python) | Local `./research/<TICKER>/` Markdown files only |
 | `analyze-portfolio` | None (offline Python, local CSV only, never uploaded) | None (stdout only) |
 | `model-from-filings`, `build-valuation-comps`, `build-scenarios-and-sensitivities`, `build-returns-model`, `build-earnings-model`, `build-five-year-forecast`, `annual-five-year-sector-model`, `build-portfolio-tracker`, `audit-a-model`, `model-to-memo` | None (offline Python / optional `openpyxl`) | User-specified `.xlsx` + `.manifest.json` only |

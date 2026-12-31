@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.8+ with optional openpyxl and LibreOffice. Fetches SEC EDGAR XBRL with user-supplied User-Agent.
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "2.0.0"
+  version: "2.0.1"
   date: "2026-12-31"
 ---
 

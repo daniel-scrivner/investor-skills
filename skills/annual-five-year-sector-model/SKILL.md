@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.8+ with openpyxl 3.1+ (pip install openpyxl) to generate the workbook; --help works without it. LibreOffice is optional for generation but required for baseline-compliant recalculation and delivery. Horizon fixed at 5 years.
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "1.0.0"
+  version: "1.0.1"
   date: "2026-12-31"
 ---
 
@@ -42,7 +42,7 @@ The generator writes the workbook plus a sidecar `five-year-sector-model.manifes
 9. **Report.** Label each figure `[reported]`, `[calculated]`, `[inferred]`, `[forecast]` or `[opinion]`. Include a "What we could not verify" box. No buy/sell advice.
 
 ## Workbook Layout (BASELINE_STANDARD v1.0)
-`Cover` -> `Sources` (one row per input: value, period, as-of date, source, form/accession, XBRL tag, URL; plus method sources) -> `Drivers` (sector treatment, bear/bull deltas, named guardrails `MIN_EXIT_PE`, `MIN_GROWTH`, and `CASE_SELECTOR` with `CHOOSE`-driven selected-case output) -> `CompanyModel`, `SectorRollup`, `Ranking`, `Scenarios`, `MarketAggregate`, `CashFlows` (XIRR schedules) -> `Checks` (ten checks rolling up to `ALL_CHECKS_PASS`). Named outputs: `MARKET_EXPECTED_IRR`, `MARKET_MEDIAN_IRR`, `BEST_SECTOR`, `WEAKEST_SECTOR`, `HorizonYears`. Shipped template: `templates/models/five-year-sector-model.xlsx`.
+`Cover` -> `Sources` (one row per input: value, period, as-of date, source, form/accession, XBRL tag, URL; plus method sources) -> `Drivers` (sector treatment, bear/bull deltas, named guardrails `MIN_EXIT_PE`, `MIN_GROWTH`, and `CASE_SELECTOR` with `CHOOSE`-driven selected-case output) -> `CompanyModel`, `SectorRollup`, `Ranking`, `Scenarios`, `MarketAggregate`, `CashFlows` (XIRR schedules) -> `Checks` (ten checks rolling up to `ALL_CHECKS_PASS`). Named outputs: `MARKET_EXPECTED_IRR`, `MARKET_MEDIAN_IRR`, `BEST_SECTOR`, `WEAKEST_SECTOR`, `HorizonYears`. Template to download: https://www.danielscrivner.com/assets/skills/templates/five-year-sector-model.xlsx
 
 **Template gate:** Replace every EXAMPLE input and `Sources` row with verified primary-filing data, recalculate, and re-audit before delivery. Never present EXAMPLE values as reported facts or invent missing figures. Known EXAMPLE quirk: utility FCF per share is low relative to price, so utility FCF-basis IRRs are negative; illustrative only.
 

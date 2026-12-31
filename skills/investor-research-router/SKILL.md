@@ -5,7 +5,7 @@ license: MIT
 compatibility: Portable Markdown. Works in any Agent Skills host. No runtime dependencies.
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "2.1.0"
+  version: "2.1.1"
   date: "2026-12-31"
 ---
 
@@ -26,7 +26,7 @@ Route any public-equity research, portfolio, macro, or Excel modeling request to
 ## Routing Map (All 41 Skills)
 
 - **Core Filings & Company Research:** `company-first-look` (5Y GAAP/IFRS primer), `read-a-quarter` (10-Q/6-K earnings), `investigate-filing-footnotes` (footnotes + Item 1A diff), `read-a-proxy` (DEF 14A comp/governance), `extract-company-segments` (ASC 280/IFRS 8 + `sotp.xlsx`), `check-dilution-and-capital-structure` (dilution, debt wall, covenants, shelves), `research-international-companies` (20-F/40-F/home regulators).
-- **Ownership, Events, Macro & Screening:** `track-insiders-and-ownership` (Form 4 XML, clusters, 13D/13G), `read-a-13f` (13F changes, splits, overlap), `monitor-sec-events-and-special-situations` (8-K 4.01/4.02/5.02, spin-offs, tenders, Ch. 11), `us-macro-regime-brief` (FRED/Treasury/CPI/OAS), `factor-exposure-and-return-decomposition` (Fama-French alpha/beta), `screen-wide-for-ideas` (systematic screens), `map-themes-and-ecosystems` (value-chain & theme exposure).
+- **Ownership, Events, Macro & Screening:** `track-insiders-and-ownership` (Form 4 XML, clusters, 13D/13G), `read-a-13f` (13F changes, splits, overlap), `monitor-sec-events-and-special-situations` (8-K 4.01/4.02/5.02, spin-offs, tenders, Ch. 11), `us-macro-regime-brief` (CPI, PPI, jobs, fed funds, Treasury yields, GDP), `factor-exposure-and-return-decomposition` (Fama-French alpha/beta), `screen-wide-for-ideas` (systematic screens), `map-themes-and-ecosystems` (value-chain & theme exposure).
 - **Portfolio, Notebook & Full Desk:** `analyze-portfolio` (local CSV overlap & stress replays), `maintain-research-notebook` (`./research/<TICKER>/` thesis/invalidation/decisions), `run-research-desk` (end-to-end deep dive + blind adversarial review).
 - **Models & Excel (`BASELINE_STANDARD` v1.0):** `model-formatting-standard`, `model-from-filings` (`historicals-from-filings.xlsx`), `build-three-statement-model` (`three-statement-model.xlsx`), `reverse-dcf` (`dcf-and-reverse-dcf.xlsx`), `build-valuation-comps` (`comps.xlsx`), `build-scenarios-and-sensitivities` (`scenarios-and-sensitivities.xlsx`), `build-returns-model` (`returns-model.xlsx`), `build-earnings-model` (`earnings-model.xlsx`), `build-five-year-forecast` (`five-year-forecast.xlsx`; one company's operating forecast), `annual-five-year-sector-model` (`five-year-sector-model.xlsx`; annual bottom-up five-year expected returns across companies and sectors), `build-portfolio-tracker` (`portfolio-tracker.xlsx` + Google Sheets), `audit-a-model`, `model-to-memo`.
 - **Reference, Style & Quality Gates:** `check-data-sources`, `financial-ratios`, `valuation-methods`, `accounting-red-flags`, `investing-glossary`, `investing-mental-models`, `danielscrivner`, `write-like-bloomberg`, `check-the-work` (figure ledger + 1%/5% tolerances), `review-investment-draft` (EIC 0–10 gate).

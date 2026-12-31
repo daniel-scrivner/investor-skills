@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.8+ with optional openpyxl (pip install openpyxl). Pairs with read-a-quarter.
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "1.0.0"
+  version: "1.0.1"
   date: "2026-12-31"
 ---
 
@@ -18,6 +18,8 @@ Build a quarterly earnings workbook (`earnings-model.xlsx`) tracking standalone 
 ```bash
 python3 scripts/earnings_xlsx.py --out earnings-model.xlsx
 ```
+
+**The generator takes no company data.** The workbook holds invented sample figures, labeled as such on every tab, until you replace them.
 
 Pair with `read-a-quarter` for filing citations and verify with `audit-a-model`.
 

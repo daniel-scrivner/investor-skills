@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.8+ with optional openpyxl (pip install openpyxl). Horizon capped at 5 years.
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "1.0.0"
+  version: "1.0.1"
   date: "2026-12-31"
 ---
 
@@ -18,6 +18,8 @@ Construct a five-year operating forecast and capital-compounding workbook (`five
 ```bash
 python3 scripts/five_year_xlsx.py --out five-year-forecast.xlsx
 ```
+
+**The generator takes no company data.** The workbook holds invented sample figures, labeled as such on every tab, until you replace them.
 
 Link outputs to `reverse-dcf` to compare forecast assumptions against market-implied expectations, and audit with `audit-a-model`. For a cross-company, cross-sector comparison of five-year expected returns (per-company IRRs, sector roll-ups, market aggregate), use `annual-five-year-sector-model` instead; use this forecast to inform its growth assumptions, deriving year-5 diluted EPS separately and justifying the exit P/E independently.
 

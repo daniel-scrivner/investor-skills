@@ -345,7 +345,7 @@
         "filings-and-data"
       ],
       "status": "stable",
-      "line": "Pulls official FRED/Treasury/BLS series for yield curve, inflation, labor, and credit spreads.",
+      "line": "Pulls official BLS, New York Fed, Treasury and World Bank series for inflation, labor, rates, the yield curve and GDP.",
       "needs": "Python 3.8 or later, and the internet"
     },
     {
