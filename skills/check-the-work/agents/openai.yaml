@@ -1,0 +1,4 @@
+interface:
+  display_name: "Check The Work"
+  short_description: "Checks a draft against primary filings, PDFs, and 20-Fs with a figure ledger and 1%/5% tolerances."
+  default_prompt: "Use the check-the-work skill for this investing request."

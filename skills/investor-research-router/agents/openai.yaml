@@ -1,0 +1,4 @@
+interface:
+  display_name: "Investor Research Router"
+  short_description: "Routes any investing question to the right skill or ordered skill chain."
+  default_prompt: "Use the investor-research-router skill for this investing request."

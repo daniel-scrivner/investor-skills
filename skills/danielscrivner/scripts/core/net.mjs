@@ -4,7 +4,10 @@ const HOSTS = new Set(['www.danielscrivner.com', 'danielscrivner.com']);
 // Closed to robots by the site, private to a reader, or not a page.
 const CLOSED = new Set(['ghost', 'members', 'email', 'r', 'p', 'webmentions', 'content', 'assets', 'public', 'unsubscribe', 'cdn-cgi', 'rss', 'feed']);
 const FEEDS = new Set(['/rss/', '/sitemap.xml', '/sitemap-posts.xml', '/sitemap-tags.xml']);
-export const SKILLS = '/assets/skills/index.json'; // the one file outside the pages that is read. A caller cannot name it or any other.
+// The list of skills is the one file outside the pages that is read. A caller cannot name it or any other.
+// The site's caches keep an address under /assets/ for up to a year, so every day (UTC) has its own: the list is never more than a day old.
+export const skillsAt = (now = Date.now()) => `/assets/skills/index.json?v=${new Date(now).toISOString().slice(0, 10).replace(/-/g, '')}`;
+const LIST = /^\/assets\/skills\/index\.json\?v=\d{8}$/;
 export class SiteError extends Error {}
 
 // "/slug/", "slug" or a full address, made into one safe path. Anything else is refused.
@@ -38,10 +41,10 @@ async function body(res, most) {
 export function network({ agent, cache = memory(), wait = pace(), fetch: get = globalThis.fetch, keep = 3600 }) {
   const busy = new Map();
   async function once(path) {
-    let at = path;
+    let at = path; if (at.startsWith('/assets/') && !LIST.test(at)) throw new SiteError('That file is not read here.');
     for (let hop = 0, tries = 0; hop < 4;) {
       await wait(); let res;
-      try { res = await get(HOME + at, { redirect: 'manual', headers: { 'User-Agent': agent, Accept: at === SKILLS ? 'application/json' : FEEDS.has(at) ? 'application/xml, text/xml' : 'text/html' }, signal: AbortSignal.timeout(20000) }); }
+      try { res = await get(HOME + at, { redirect: 'manual', headers: { 'User-Agent': agent, Accept: LIST.test(at) ? 'application/json' : FEEDS.has(at) ? 'application/xml, text/xml' : 'text/html' }, signal: AbortSignal.timeout(20000) }); }
       catch { throw new SiteError('danielscrivner.com did not answer. Check the network access of this app, or try again in a minute.'); }
       if (res.status >= 300 && res.status < 400) { const to = res.headers.get('location'); res.body?.cancel?.().catch?.(() => {}); if (!to) throw new SiteError('The page moved, without saying where.'); at = pathOf(new URL(to, HOME + at).href).path; hop++; continue; }
       if (res.status === 404) { res.body?.cancel?.().catch?.(() => {}); throw Object.assign(new SiteError(`There is no page at ${HOME}${at}. Search for the title instead.`), { missing: true }); }

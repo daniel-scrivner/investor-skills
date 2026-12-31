@@ -1,0 +1,23 @@
+# investor-skills (v2.0.0)
+
+> Open-source Agent Skills for public-equity investors: SEC EDGAR filings, footnotes, insiders, 13Fs, valuation, forensic accounting, Bloomberg-grade editing, and fact-checking.
+
+## Docs
+- [README](https://github.com/daniel-scrivner/investor-skills/blob/main/README.md)
+- [Privacy and Network Policy](https://github.com/daniel-scrivner/investor-skills/blob/main/docs/privacy.md)
+- [Tests and Limits](https://github.com/daniel-scrivner/investor-skills/blob/main/docs/tests-and-limits.md)
+- [Changelog](https://github.com/daniel-scrivner/investor-skills/blob/main/CHANGELOG.md)
+
+## Skills
+- [investor-research-router](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/investor-research-router/SKILL.md): Routes any investing question to the right skill or ordered skill chain.
+- [company-first-look](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/company-first-look/SKILL.md): Builds a 5-year GAAP XBRL company brief and qualitative primer from SEC filings.
+- [investigate-filing-footnotes](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/investigate-filing-footnotes/SKILL.md): Extracts 10-K footnotes and diffs Item 1A Risk Factors year-over-year.
+- [track-insiders-and-ownership](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/track-insiders-and-ownership/SKILL.md): Parses raw SEC Form 4 XML insider trades and lists Schedule 13D/13G holders.
+- [read-a-13f](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/read-a-13f/SKILL.md): Reads a fund's 13F filing and what changed, in shares.
+- [financial-ratios](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/financial-ratios/SKILL.md): 68 canonical public-equity ratios with XBRL tags and sector rules.
+- [valuation-methods](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/valuation-methods/SKILL.md): DCF, WACC, reverse DCF, owner earnings, NAV/SOTP, and multiples with price-blind assessment.
+- [accounting-red-flags](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/accounting-red-flags/SKILL.md): Forensic accounting checklist, accruals, Beneish M-Score, Piotroski F-Score, Altman Z-Score.
+- [write-like-bloomberg](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/write-like-bloomberg/SKILL.md): Drafts and edits investment memos, briefs, and tables in Bloomberg-grade house style.
+- [check-the-work](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/check-the-work/SKILL.md): Checks a draft against primary filings, PDFs, and 20-Fs with a figure ledger and 1%/5% tolerances.
+- [review-investment-draft](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/review-investment-draft/SKILL.md): Editor-in-Chief publication gate scoring memos 0–10 with APPROVE or REVISE.
+- [danielscrivner](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/danielscrivner/SKILL.md): Searches, reads and quotes danielscrivner.com, with links.

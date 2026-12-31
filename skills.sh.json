@@ -1,0 +1,156 @@
+{
+  "name": "investor-skills",
+  "version": "2.0.0",
+  "homepage": "https://www.danielscrivner.com/skills/",
+  "repository": "https://github.com/daniel-scrivner/investor-skills",
+  "packs": {
+    "core": [
+      "investor-research-router",
+      "company-first-look",
+      "write-like-bloomberg",
+      "check-the-work",
+      "review-investment-draft"
+    ],
+    "filings-and-data": [
+      "company-first-look",
+      "investigate-filing-footnotes",
+      "track-insiders-and-ownership",
+      "read-a-13f",
+      "check-the-work"
+    ],
+    "reference": [
+      "financial-ratios",
+      "valuation-methods",
+      "accounting-red-flags",
+      "write-like-bloomberg",
+      "review-investment-draft",
+      "danielscrivner"
+    ]
+  },
+  "skills": [
+    {
+      "name": "investor-research-router",
+      "version": "1.0.0",
+      "layer": "router",
+      "packs": [
+        "core"
+      ],
+      "path": "skills/investor-research-router",
+      "description": "Use when a user asks any public-equity research question without naming a specific skill — company analysis, filings, footnotes, ratios, valuation, insiders, 13Fs, fact-checking, or editing an investment memo. Routes to the right skill or ordered skill chain. Not for non-investing tasks."
+    },
+    {
+      "name": "company-first-look",
+      "version": "1.0.0",
+      "layer": "workflow",
+      "packs": [
+        "core",
+        "filings-and-data"
+      ],
+      "path": "skills/company-first-look",
+      "description": "Use when asked for a first look at a public company, a 5-year GAAP financial summary from the 10-K and 10-Q, or an institutional company primer covering business model, unit economics, moat, catalysts, risks, and valuation expectations. Not for one-off stock price lookups or deep footnote diffs."
+    },
+    {
+      "name": "investigate-filing-footnotes",
+      "version": "1.0.0",
+      "layer": "workflow",
+      "packs": [
+        "filings-and-data"
+      ],
+      "path": "skills/investigate-filing-footnotes",
+      "description": "Use when asked to audit 10-K or 10-Q footnotes, inspect accounting policy shifts, leases, taxes, revenue recognition, debt covenants, contingencies, or diff Item 1A Risk Factors year-over-year. Not for high-level company summaries or 13F holdings."
+    },
+    {
+      "name": "track-insiders-and-ownership",
+      "version": "1.0.0",
+      "layer": "data",
+      "packs": [
+        "filings-and-data"
+      ],
+      "path": "skills/track-insiders-and-ownership",
+      "description": "Use when asked whether insiders are buying or selling (SEC Form 4 XML), to separate open-market buys/sells from grants, tax withholdings, and 10b5-1 plans, or to list >5% and activist Schedule 13D/13G holders. Not for quarterly 13F portfolios."
+    },
+    {
+      "name": "read-a-13f",
+      "version": "1.4.0",
+      "layer": "data",
+      "packs": [
+        "filings-and-data"
+      ],
+      "path": "skills/read-a-13f",
+      "description": "Use when asked what a fund or superinvestor holds, bought, sold, or trimmed in SEC Form 13F filings, or to verify a 13F headline. Separates share changes from price moves, keeps options separate, and adjusts for splits. Not for Form 4 insiders or non-US holdings."
+    },
+    {
+      "name": "financial-ratios",
+      "version": "1.0.0",
+      "layer": "reference",
+      "packs": [
+        "reference"
+      ],
+      "path": "skills/financial-ratios",
+      "description": "Use when computing, verifying, or interpreting public-equity financial ratios, XBRL tag formulas, ROIC, enterprise value, FCF yield, or sector metrics for banks, REITs, insurers, and SaaS. Not for pulling live SEC filings."
+    },
+    {
+      "name": "valuation-methods",
+      "version": "1.0.0",
+      "layer": "reference",
+      "packs": [
+        "reference"
+      ],
+      "path": "skills/valuation-methods",
+      "description": "Use when valuing a public company with FCFF/FCFE DCF, WACC, reverse DCF, owner earnings, NAV/SOTP, or relative multiples (EV/EBITDA, EV/EBIT, P/E, P/FCF). Enforces price-blind business assessment first. Not for buy/sell advice."
+    },
+    {
+      "name": "accounting-red-flags",
+      "version": "1.0.0",
+      "layer": "reference",
+      "packs": [
+        "reference"
+      ],
+      "path": "skills/accounting-red-flags",
+      "description": "Use when screening for earnings manipulation, cash-flow divergence, aggressive revenue recognition, off-balance-sheet liabilities, Beneish M-Score, Piotroski F-Score, or Altman Z-Score. Not for pulling raw SEC filings."
+    },
+    {
+      "name": "write-like-bloomberg",
+      "version": "1.0.0",
+      "layer": "style",
+      "packs": [
+        "core",
+        "reference"
+      ],
+      "path": "skills/write-like-bloomberg",
+      "description": "Use when drafting, editing, or tightening investment research, company briefs, earnings notes, market updates, or financial tables in a concise, Bloomberg-grade institutional style. Not for raw data extraction or fact-checking alone."
+    },
+    {
+      "name": "check-the-work",
+      "version": "2.0.0",
+      "layer": "gate",
+      "packs": [
+        "core",
+        "filings-and-data"
+      ],
+      "path": "skills/check-the-work",
+      "description": "Use when asked to fact-check any investment memo, thesis, report, or AI answer against primary filings, PDFs, or 20-F/IFRS reports, verify figures and quotes, apply 1%/5% filing tolerances, or audit a figure ledger. Not for drafting memos from scratch."
+    },
+    {
+      "name": "review-investment-draft",
+      "version": "1.0.0",
+      "layer": "gate",
+      "packs": [
+        "core",
+        "reference"
+      ],
+      "path": "skills/review-investment-draft",
+      "description": "Use as the final Editor-in-Chief publication gate on an investment memo, company brief, or portfolio report — scores across five dimensions (0–10), checks GAAP/attribution/tone, and returns APPROVE or REVISE. Not for initial drafting."
+    },
+    {
+      "name": "danielscrivner",
+      "version": "1.1.2",
+      "layer": "reference",
+      "packs": [
+        "reference"
+      ],
+      "path": "skills/danielscrivner",
+      "description": "Use when asked to search, read, quote, or cite danielscrivner.com — including guides, 13F summaries, transcripts, and Daniel Scrivner's reading library. Not for live SEC EDGAR pulls or general web search."
+    }
+  ]
+}

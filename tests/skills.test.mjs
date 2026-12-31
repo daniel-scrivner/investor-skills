@@ -7,7 +7,7 @@ import { check, textFaults } from '../scripts/check.mjs';
 import { fresh, program, root } from './help.mjs';
 
 const at = (...p) => path.join(root, ...p), readme = fs.readFileSync(at('README.md'), 'utf8');
-const copy = () => { const to = fresh(); for (const f of ['skills', 'skills.json', 'package.json', 'README.md', 'LICENSE', '.claude-plugin', 'examples']) fs.cpSync(at(f), path.join(to, f), { recursive: true }); return to; };
+const copy = () => { const to = fresh(); for (const f of ['skills', 'skills.json', 'package.json', 'README.md', 'LICENSE', '.claude-plugin', '.cursor-plugin', '.codex-plugin', 'gemini-extension.json', 'skills.sh.json', 'AGENTS.snippet.md', 'llms.txt', 'templates', 'examples']) fs.cpSync(at(f), path.join(to, f), { recursive: true }); return to; };
 
 test('every skill holds to the rules', () => assert.deepEqual(check(root), []));
 test('the rules find what they are there for', () => {

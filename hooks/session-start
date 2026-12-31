@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+cat <<'EOF'
+investor-skills is installed. For any public-equity research, SEC filing, valuation, or fact-checking question, load investor-research-router first.
+EOF

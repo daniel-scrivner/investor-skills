@@ -3,7 +3,7 @@
 import { Engine, norm, split, edits } from './engine.mjs';
 import { clean, cut, day, decode, fold, plural, words } from './text.mjs';
 import { article, facts, toMarkdown } from './html.mjs';
-import { HOME, SKILLS, SiteError, pathOf } from './net.mjs';
+import { HOME, skillsAt, SiteError, pathOf } from './net.mjs';
 import { Filings, LIMITS, qName } from './f13.mjs';
 
 export { SiteError, LIMITS };
@@ -272,7 +272,7 @@ export function createSite({ data, net, hold = {} }) {
   /* ---------- Daniel's other skills ---------- */
   // Read from the site each time, because the set will grow. Their words are page text, and their files are never run or installed here.
   async function skills() {
-    let list; try { list = await net.page(SKILLS, ({ text }) => { let j; try { j = JSON.parse(text); } catch { throw new SiteError('The list of skills could not be read just now.'); } const l = Array.isArray(j) ? j : Array.isArray(j?.skills) ? j.skills : []; const str = (v, n) => (typeof v === 'string' ? cut(clean(v).replace(/\s+/g, ' ').trim(), n) : '');
+    let list; try { list = await net.page(skillsAt(), ({ text }) => { let j; try { j = JSON.parse(text); } catch { throw new SiteError('The list of skills could not be read just now.'); } const l = Array.isArray(j) ? j : Array.isArray(j?.skills) ? j.skills : []; const str = (v, n) => (typeof v === 'string' ? cut(clean(v).replace(/\s+/g, ' ').trim(), n) : '');
       return l.slice(0, 50).map((k) => { const name = str(k?.name, 64); return { name: /^[a-z0-9-]+$/.test(name) ? name : '', line: str(k?.line ?? k?.description ?? k?.summary, 300), version: str(k?.version, 20) }; }).filter((k) => k.name); }); }
     catch (e) { if (e.missing) return `Daniel's investing skills are not on the site yet. When they are, they will be at ${HOME}/skills/.`; throw e; }
     if (!list.length) return `No skills are listed yet. The page is ${HOME}/skills/.`;

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Danielscrivner"
+  short_description: "Searches, reads and quotes danielscrivner.com, with links."
+  default_prompt: "Use the danielscrivner skill for this investing request."

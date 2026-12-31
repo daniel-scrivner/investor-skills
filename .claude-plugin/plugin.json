@@ -1,7 +1,7 @@
 {
   "name": "investor-skills",
-  "version": "1.0.2",
-  "description": "Skills for AI apps that read company filings: check a draft against its sources, read a 13F, and search danielscrivner.com.",
+  "version": "2.0.0",
+  "description": "Open-source Agent Skills for public-equity investors: SEC EDGAR filings, footnotes, insiders, 13Fs, valuation, forensic accounting, Bloomberg-grade editing, and fact-checking.",
   "author": {
     "name": "Daniel Scrivner",
     "url": "https://www.danielscrivner.com"
@@ -15,9 +15,12 @@
     "claude-code",
     "codex",
     "cursor",
+    "gemini",
     "investing",
     "13f",
     "sec-filings",
-    "fact-checking"
+    "xbrl",
+    "fact-checking",
+    "equity-research"
   ]
 }

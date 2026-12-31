@@ -7,7 +7,9 @@
 
 **Free skills that teach your AI app to check the filing before it answers.**
 
-Three skills: check the figures in a draft, compare an investor's 13F filings, and search danielscrivner.com.
+Twelve open-source skills for public-equity research: route any investing question, pull 5-year SEC EDGAR financials, audit 10-K footnotes and risk-factor drift, track Form 4 insiders and 13D/13G holders, read 13F filings, compute canonical ratios, value businesses, spot accounting red flags, write in Bloomberg-grade style, verify drafts with a figure ledger, and run an Editor-in-Chief publication gate.
+
+> **Not investment advice.** These skills are research, modeling, and verification tools only. Nothing they produce is a recommendation to buy, sell, or hold any security.
 
 [Install](#install-the-skills) · [Test results](#what-the-tests-show) · [AI skills on danielscrivner.com](https://www.danielscrivner.com/skills/) · [13F filings, investor by investor](https://www.danielscrivner.com/13f/) · [Changelog](https://github.com/daniel-scrivner/investor-skills/blob/main/CHANGELOG.md)
 
@@ -90,12 +92,15 @@ There is also a small installer on npm. It needs Node.js 22 or later. It has no 
 
 ```bash
 npx investor-skills
-npx investor-skills add check-the-work --app claude
+npx investor-skills add --pack core --app claude
+npx investor-skills add company-first-look --app cursor
+npx investor-skills init-agents --file AGENTS.md
+npx investor-skills doctor
 npx investor-skills@latest update
 npx investor-skills remove check-the-work
 ```
 
-`--app` takes `claude`, `codex`, `cursor`, `gemini`, `copilot` or `opencode`. `--dir <folder>` takes any other skills folder. `--dry-run` shows the files and writes nothing. If you edited a file, `update` asks before it replaces it. With nobody to ask, it keeps yours.
+`--app` takes `claude`, `codex`, `cursor`, `gemini`, `copilot` or `opencode`. `--pack` takes `core`, `filings-and-data`, `reference`, or `all`. `--dir <folder>` takes any other skills folder. `--dry-run` shows the files and writes nothing. If you edited a file, `update` asks before it replaces it. With nobody to ask, it keeps yours.
 
 <!-- npm:end -->
 </details>
@@ -133,11 +138,20 @@ We have not tested these steps or the answers in the Claude app. The menu names 
 Each answer in this section comes from a real run, on a slightly older version. The words change from one run to the next.
 
 <!-- skills:start (written by scripts/build.mjs) -->
-| Skill | Needs | Version |
-|---|---|---|
-| [`check-the-work`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/check-the-work) | Python 3.8 or later | 1.2.1 |
-| [`read-a-13f`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/read-a-13f) | Python 3.8 or later, and the internet to fetch filings | 1.3.5 |
-| [`danielscrivner`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/danielscrivner) | Node 20 or later, and the internet | 1.1.1 |
+| Skill | Layer | Needs | Version |
+|---|---|---|---|
+| [`investor-research-router`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/investor-research-router) | router | No runtime dependencies | 1.0.0 |
+| [`company-first-look`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/company-first-look) | workflow | Python 3.8 or later, and the internet to fetch SEC filings | 1.0.0 |
+| [`investigate-filing-footnotes`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/investigate-filing-footnotes) | workflow | Python 3.8 or later, and the internet to fetch SEC filings | 1.0.0 |
+| [`track-insiders-and-ownership`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/track-insiders-and-ownership) | data | Python 3.8 or later, and the internet to fetch SEC filings | 1.0.0 |
+| [`read-a-13f`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/read-a-13f) | data | Python 3.8 or later, and the internet to fetch filings | 1.4.0 |
+| [`financial-ratios`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/financial-ratios) | reference | No runtime dependencies | 1.0.0 |
+| [`valuation-methods`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/valuation-methods) | reference | No runtime dependencies | 1.0.0 |
+| [`accounting-red-flags`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/accounting-red-flags) | reference | No runtime dependencies | 1.0.0 |
+| [`write-like-bloomberg`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/write-like-bloomberg) | style | No runtime dependencies | 1.0.0 |
+| [`check-the-work`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/check-the-work) | gate | Python 3.8 or later | 2.0.0 |
+| [`review-investment-draft`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/review-investment-draft) | gate | No runtime dependencies | 1.0.0 |
+| [`danielscrivner`](https://github.com/daniel-scrivner/investor-skills/tree/main/skills/danielscrivner) | reference | Node 20 or later, and the internet | 1.1.2 |
 <!-- skills:end -->
 
 ### Check a draft before you send it

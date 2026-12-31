@@ -1,0 +1,258 @@
+[
+  {
+    "prompt": "Give me a first look at Costco using its last 5 years of 10-K filings.",
+    "expected": "company-first-look"
+  },
+  {
+    "prompt": "Build an institutional company primer on Microsoft: business model, moat, risks, and 5-year GAAP numbers.",
+    "expected": "company-first-look"
+  },
+  {
+    "prompt": "Pull 5 years of GAAP revenue, operating income, FCF, and ROIC for AAPL from SEC EDGAR.",
+    "expected": "company-first-look"
+  },
+  {
+    "prompt": "Walk me through Nvidia's unit economics, capital allocation, catalysts, and pre-mortem risks from its 10-K.",
+    "expected": "company-first-look"
+  },
+  {
+    "prompt": "Give me a quick 10-K overview and 5-year financial summary for Home Depot.",
+    "expected": "company-first-look"
+  },
+  {
+    "prompt": "Summarize Copart's business model, competitive moat, and 5-year GAAP financials.",
+    "expected": "company-first-look"
+  },
+  {
+    "prompt": "Audit Costco's 10-K footnotes on leases, taxes, and revenue recognition.",
+    "expected": "investigate-filing-footnotes"
+  },
+  {
+    "prompt": "Diff Item 1A Risk Factors in Meta's latest two 10-K filings year-over-year.",
+    "expected": "investigate-filing-footnotes"
+  },
+  {
+    "prompt": "Inspect debt covenants, maturity wall, and off-balance-sheet commitments in Boeing's 10-K footnotes.",
+    "expected": "investigate-filing-footnotes"
+  },
+  {
+    "prompt": "Check if Amazon changed its revenue recognition policy or PP&E useful lives in the latest 10-K notes.",
+    "expected": "investigate-filing-footnotes"
+  },
+  {
+    "prompt": "What changed in Alphabet's Item 1A risk factors and tax footnotes between FY2025 and FY2026?",
+    "expected": "investigate-filing-footnotes"
+  },
+  {
+    "prompt": "Audit contingencies, legal reserves, and operating lease liabilities in Starbucks's 10-K footnotes.",
+    "expected": "investigate-filing-footnotes"
+  },
+  {
+    "prompt": "Are insiders buying or selling Costco stock? Parse the raw Form 4 XML filings.",
+    "expected": "track-insiders-and-ownership"
+  },
+  {
+    "prompt": "Separate open-market Form 4 buys and sells from 10b5-1 plans and tax withholdings for NVDA.",
+    "expected": "track-insiders-and-ownership"
+  },
+  {
+    "prompt": "Who are the >5% and activist Schedule 13D/13G holders in Disney?",
+    "expected": "track-insiders-and-ownership"
+  },
+  {
+    "prompt": "Check for cluster insider buying by executives and directors in Form 4 filings for SCHW.",
+    "expected": "track-insiders-and-ownership"
+  },
+  {
+    "prompt": "List recent Schedule 13D activist filings and Form 4 insider trades for Starbucks.",
+    "expected": "track-insiders-and-ownership"
+  },
+  {
+    "prompt": "Did the CEO's Form 4 sale come from a pre-scheduled 10b5-1 plan or discretionary open-market selling?",
+    "expected": "track-insiders-and-ownership"
+  },
+  {
+    "prompt": "What did Berkshire Hathaway buy, sell, or trim in its latest SEC Form 13F?",
+    "expected": "read-a-13f"
+  },
+  {
+    "prompt": "Compare Duquesne Family Office's Q2 and Q3 13F holdings in shares and check for stock splits.",
+    "expected": "read-a-13f"
+  },
+  {
+    "prompt": "Did Bill Ackman's Pershing Square really dump Alphabet in the latest 13F headline?",
+    "expected": "read-a-13f"
+  },
+  {
+    "prompt": "Read Michael Burry's latest 13F and separate put options from common stock holdings.",
+    "expected": "read-a-13f"
+  },
+  {
+    "prompt": "Compare these two 13F XML tables and tell me what changed in share count.",
+    "expected": "read-a-13f"
+  },
+  {
+    "prompt": "Which superinvestor 13F positions actually grew after adjusting for stock splits?",
+    "expected": "read-a-13f"
+  },
+  {
+    "prompt": "What is the canonical formula and XBRL tag for ROIC and invested capital?",
+    "expected": "financial-ratios"
+  },
+  {
+    "prompt": "How should I compute enterprise value, FCF yield, and net debt to EBITDA for a SaaS company?",
+    "expected": "financial-ratios"
+  },
+  {
+    "prompt": "Which sector-specific financial ratios should I use for banks, REITs, and insurers?",
+    "expected": "financial-ratios"
+  },
+  {
+    "prompt": "Show me the exact formula for cash conversion cycle, interest coverage, and FFO.",
+    "expected": "financial-ratios"
+  },
+  {
+    "prompt": "Verify my ROIC and operating working capital ratio definitions against GAAP XBRL tags.",
+    "expected": "financial-ratios"
+  },
+  {
+    "prompt": "Value this business using an FCFF DCF, WACC, and terminal value sensitivity table.",
+    "expected": "valuation-methods"
+  },
+  {
+    "prompt": "Run a reverse DCF to see what growth rate the current stock price implies.",
+    "expected": "valuation-methods"
+  },
+  {
+    "prompt": "How should I estimate owner earnings and a sum-of-the-parts NAV valuation for a conglomerate?",
+    "expected": "valuation-methods"
+  },
+  {
+    "prompt": "Compare EV/EBITDA, EV/EBIT, P/E, and P/FCF valuation multiples after a price-blind business assessment.",
+    "expected": "valuation-methods"
+  },
+  {
+    "prompt": "Build a 5-year intrinsic value range using FCFE DCF and cross-check with exit multiples.",
+    "expected": "valuation-methods"
+  },
+  {
+    "prompt": "Screen this company for earnings manipulation using Beneish M-Score, Piotroski F-Score, and Altman Z-Score.",
+    "expected": "accounting-red-flags"
+  },
+  {
+    "prompt": "Check for cash-flow divergence, rising accruals, and aggressive revenue recognition red flags.",
+    "expected": "accounting-red-flags"
+  },
+  {
+    "prompt": "What accounting red flags point to channel stuffing, capitalized expenses, or off-balance-sheet traps?",
+    "expected": "accounting-red-flags"
+  },
+  {
+    "prompt": "Evaluate earnings quality and accruals ratio to see if reported net income is backed by operating cash flow.",
+    "expected": "accounting-red-flags"
+  },
+  {
+    "prompt": "Run a forensic accounting checklist for receivables growing faster than sales and shrinking reserves.",
+    "expected": "accounting-red-flags"
+  },
+  {
+    "prompt": "Rewrite this rough company brief in tight, Bloomberg-grade institutional style.",
+    "expected": "write-like-bloomberg"
+  },
+  {
+    "prompt": "Edit my earnings note so it leads with the answer, uses clean financial tables, and removes hype.",
+    "expected": "write-like-bloomberg"
+  },
+  {
+    "prompt": "Draft a concise institutional market update and investment memo from these verified notes.",
+    "expected": "write-like-bloomberg"
+  },
+  {
+    "prompt": "Tighten this equity research draft and format the financial table to Bloomberg house style.",
+    "expected": "write-like-bloomberg"
+  },
+  {
+    "prompt": "Polish this portfolio briefing for clarity, attribution, and disciplined financial prose.",
+    "expected": "write-like-bloomberg"
+  },
+  {
+    "prompt": "Fact-check this investment memo against the attached 10-K and earnings release, figure by figure.",
+    "expected": "check-the-work"
+  },
+  {
+    "prompt": "Verify every number and quote in this AI answer against the PDF filing and run the figure ledger.",
+    "expected": "check-the-work"
+  },
+  {
+    "prompt": "Check this draft against the Form 20-F IFRS report and flag any discrepancy over 1% or 5%.",
+    "expected": "check-the-work"
+  },
+  {
+    "prompt": "Audit the math, growth rates, and figure ledger in draft.md against primary sources.",
+    "expected": "check-the-work"
+  },
+  {
+    "prompt": "Did the author mix up net sales and total revenue with membership fees in this Costco draft?",
+    "expected": "check-the-work"
+  },
+  {
+    "prompt": "Run an independent recomputation check on our figure ledger before we publish.",
+    "expected": "check-the-work"
+  },
+  {
+    "prompt": "Run the final Editor-in-Chief publication gate on this investment memo and give an APPROVE or REVISE score.",
+    "expected": "review-investment-draft"
+  },
+  {
+    "prompt": "Score my company research brief 0 to 10 across accuracy, GAAP compliance, attribution, and tone.",
+    "expected": "review-investment-draft"
+  },
+  {
+    "prompt": "Act as Editor-in-Chief and tell me whether this equity brief is ready to publish or needs revision.",
+    "expected": "review-investment-draft"
+  },
+  {
+    "prompt": "Review this finished investment draft for publication quality and return APPROVE or REVISE.",
+    "expected": "review-investment-draft"
+  },
+  {
+    "prompt": "Grade this portfolio report on our 5-dimension editorial rubric before delivery.",
+    "expected": "review-investment-draft"
+  },
+  {
+    "prompt": "Search danielscrivner.com for guides on Warren Buffett and quote the key passages with links.",
+    "expected": "danielscrivner"
+  },
+  {
+    "prompt": "Look up Bill Ackman's Q3 2026 summary on danielscrivner.com.",
+    "expected": "danielscrivner"
+  },
+  {
+    "prompt": "Find transcripts and reading library notes about Charlie Munger on danielscrivner.com.",
+    "expected": "danielscrivner"
+  },
+  {
+    "prompt": "Cite Daniel Scrivner's website essays on capital allocation and superinvestors.",
+    "expected": "danielscrivner"
+  },
+  {
+    "prompt": "I want to do a full end-to-end public-equity research workflow on a stock — which skills should I run and in what order?",
+    "expected": "investor-research-router"
+  },
+  {
+    "prompt": "Help me research a public company from scratch using the right sequence of investing skills.",
+    "expected": "investor-research-router"
+  },
+  {
+    "prompt": "Route this general public-equity research request to the right investor skills.",
+    "expected": "investor-research-router"
+  },
+  {
+    "prompt": "Write a Python script to resize PNG images in a local folder.",
+    "expected": "none"
+  },
+  {
+    "prompt": "Plan a 5-day family vacation itinerary in Kyoto with restaurant ideas.",
+    "expected": "none"
+  }
+]

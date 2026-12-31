@@ -1,0 +1,40 @@
+{
+  "name": "investor-skills",
+  "version": "2.0.0",
+  "description": "Open-source Agent Skills for public-equity investors: SEC EDGAR filings, footnotes, insiders, 13Fs, valuation, forensic accounting, Bloomberg-grade editing, and fact-checking.",
+  "author": {
+    "name": "Daniel Scrivner",
+    "url": "https://www.danielscrivner.com"
+  },
+  "homepage": "https://www.danielscrivner.com/skills/",
+  "repository": "https://github.com/daniel-scrivner/investor-skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini",
+    "investing",
+    "13f",
+    "sec-filings",
+    "xbrl",
+    "fact-checking",
+    "equity-research"
+  ],
+  "skills": [
+    "skills/investor-research-router",
+    "skills/company-first-look",
+    "skills/investigate-filing-footnotes",
+    "skills/track-insiders-and-ownership",
+    "skills/read-a-13f",
+    "skills/financial-ratios",
+    "skills/valuation-methods",
+    "skills/accounting-red-flags",
+    "skills/write-like-bloomberg",
+    "skills/check-the-work",
+    "skills/review-investment-draft",
+    "skills/danielscrivner"
+  ]
+}

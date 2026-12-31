@@ -1,0 +1,1 @@
+**SEC fair access.** Every SEC EDGAR request must carry a real `User-Agent` header with your name and contact email (`--user-agent "Name you@example.com"`, `SEC_USER_AGENT`, or `~/.config/investor-skills/sec-contact`). Stay strictly under 10 requests per second (scripts pace at 0.15 s or more and back off on 429/503). Never guess or hardcode someone else's email.

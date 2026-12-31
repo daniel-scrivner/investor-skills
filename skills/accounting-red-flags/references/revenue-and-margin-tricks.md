@@ -1,0 +1,16 @@
+# Revenue Recognition & Margin Distortion Traps
+
+## 1. Aggressive Revenue Recognition (ASC 606 / IFRS 15)
+- **Channel stuffing & extended terms:** Pushing excess inventory onto distributors near quarter-end with relaxed payment terms or hidden right-of-return. *Diagnostic:* **DSO jumps** (`AR growing >> Revenue`), Q4 revenue concentration spikes abnormally, and subsequent-quarter sales slump or returns surge.
+- **Unbilled receivables / contract assets surge:** Recognizing revenue before the customer can even be billed (common in long-term defense, construction, enterprise software, and engineering contracts). *Diagnostic:* Track `Contract Assets / Revenue` (`us-gaap:ContractWithCustomerAssetNetCurrent`) YoY. Rapid growth signals aggressive percentage-of-completion or upfront multi-year recognition.
+- **Bill-and-hold & round-trip transactions:** Recording revenue for goods sitting in the seller's warehouse, or selling to a customer/partner while simultaneously investing in or buying from that same counterparty (check Related-Party and Strategic Investments footnotes).
+- **Gross vs. net revenue inflation:** Recording total Gross Merchandise Value (GMV) or pass-through billing as Revenue instead of the net fee/commission (principal vs. agent judgment under ASC 606). Artificially inflates Revenue while crushing Gross Margin.
+- **M&A stub-period & deferred-revenue haircut games:** Serial acquirers can mask declining organic revenue behind acquired top-line growth. Always strip out acquired revenue from MD&A or the Business Combinations footnote to compute **true organic growth**.
+
+## 2. Expense Shifting & Margin Inflation
+- **Capitalizing normal operating expenses:** Moving routine maintenance, internal-use software, customer-acquisition costs (sales commissions under ASC 340-40), or R&D off the income statement onto the balance sheet (PP&E or Capitalized Software / Other Assets).
+  - *Diagnostic:* Compare `Capitalized Software Additions` and `Deferred Commission Additions` as a % of R&D / S&M YoY. If capitalized costs rise faster than amortization, operating margins and EBITDA are artificially boosted.
+- **Stretching depreciable useful lives:** Extending server, aircraft, or machinery useful lives (e.g., from 4 years to 6 years) immediately cuts annual depreciation and boosts GAAP Operating Income without creating a single dollar of cash. *Diagnostic:* Check the Property, Plant & Equipment footnote for changes in estimated useful lives, and track `D&A / Gross PP&E` YoY.
+- **Serial "one-time" restructuring charges:** Taking restructuring, impairment, or "transformation" charges every single year while stripping them out of Non-GAAP EPS—or over-accruing restructuring reserves in a bad year ("big bath") and quietly releasing them into operating profit in future years.
+- **Under-provisioning reserves:** Reducing allowance for doubtful accounts (`Allowance / Gross AR`), warranty reserves (`Warranty Reserve / Sales`), or loan-loss reserves (banks) during a slowdown to hit quarterly EPS targets.
+- **LIFO liquidation (US GAAP):** Allowing LIFO inventory layers to shrink flushes old, low-cost inventory into COGS, creating a non-recurring, illusory gross-margin spike (disclosed in the Inventory footnote).
