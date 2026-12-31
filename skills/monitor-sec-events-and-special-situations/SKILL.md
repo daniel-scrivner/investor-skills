@@ -1,6 +1,6 @@
 ---
 name: monitor-sec-events-and-special-situations
-description: Use when scanning SEC EDGAR for material 8-K governance events (auditor changes, restatements, CEO/CFO turnover, M&A) or market-wide special situations (Form 10-12B spin-offs, S-4/DEFM14A mergers, SC TO-T tenders, SC 13E3 going-private, Chapter 11). Not for routine quarterly earnings.
+description: Use when scanning SEC EDGAR for material 8-K governance events (auditor changes, restatements, CEO/CFO turnover, M&A) or market-wide special situations (Form 10-12B spin-offs, S-4/DEFM14A mergers, SC TO-T tenders, SC 13E3 going-private, Chapter 11).
 license: MIT
 compatibility: Python 3.8+ (standard library only). Requires network access to sec.gov, data.sec.gov, and efts.sec.gov. No API keys required.
 metadata:

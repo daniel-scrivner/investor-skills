@@ -1,0 +1,4 @@
+interface:
+  display_name: "Annual Five Year Sector Model"
+  short_description: "Builds an annual bottom-up five-year expected-return model across sectors with per-company IRRs and a market aggregate."
+  default_prompt: "Use the annual-five-year-sector-model skill for this investing request."

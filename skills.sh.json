@@ -1,6 +1,6 @@
 {
   "name": "investor-skills",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "homepage": "https://www.danielscrivner.com/skills/",
   "repository": "https://github.com/daniel-scrivner/investor-skills",
   "packs": {
@@ -59,19 +59,20 @@
       "valuation-methods",
       "reverse-dcf",
       "build-valuation-comps",
-      "extract-company-segments"
+      "extract-company-segments",
+      "annual-five-year-sector-model"
     ]
   },
   "skills": [
     {
       "name": "investor-research-router",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "layer": "router",
       "packs": [
         "core"
       ],
       "path": "skills/investor-research-router",
-      "description": "Use when a user asks any public-equity research, macro, factor, portfolio, or Excel modeling question without naming a specific skill — routes across all 40 investor-skills in priority order. Not for non-investing tasks."
+      "description": "Use when a user asks any public-equity research, macro, factor, portfolio, or Excel modeling question without naming a specific skill — routes across all 41 investor-skills in priority order. Not for non-investing tasks."
     },
     {
       "name": "company-first-look",
@@ -82,7 +83,7 @@
         "filings-and-data"
       ],
       "path": "skills/company-first-look",
-      "description": "Use when asked for a first look at a public company, a 5-year GAAP financial summary from the 10-K and 10-Q, or an institutional company primer covering business model, unit economics, moat, catalysts, risks, and valuation expectations. Not for one-off stock price lookups or deep footnote diffs."
+      "description": "Use when asked for a first look at a public company, a 5-year GAAP financial summary from the 10-K and 10-Q, or an institutional company primer covering business model, unit economics, moat, catalysts, risks, and valuation expectations."
     },
     {
       "name": "read-a-quarter",
@@ -93,7 +94,7 @@
         "filings-and-data"
       ],
       "path": "skills/read-a-quarter",
-      "description": "Use when analyzing a quarterly earnings release, Form 10-Q, or Form 6-K — building a YoY and QoQ bridge, reconciling GAAP vs. non-GAAP results, checking cash-flow quality, comparing guidance vs. prior guidance, and listing management-call diligence questions. Not for 5-year primers."
+      "description": "Use when analyzing a quarterly earnings release, Form 10-Q, or Form 6-K — building a YoY and QoQ bridge, reconciling GAAP vs. non-GAAP results, checking cash-flow quality, comparing guidance vs. prior guidance, and listing management-call diligence questions."
     },
     {
       "name": "investigate-filing-footnotes",
@@ -133,7 +134,7 @@
         "filings-and-data"
       ],
       "path": "skills/check-dilution-and-capital-structure",
-      "description": "Use when auditing share-count dilution, SBC burden, buyback vs. issuance history, debt maturity wall, covenants, interest-rate sensitivity, ADR/dual-class/treasury reconciliation, cash runway, or SEC shelf/offering overhang (S-3, 424B5). Not for 13F holdings or basic 5-year summaries."
+      "description": "Use when auditing share-count dilution, SBC burden, buyback vs. issuance history, debt maturity wall, covenants, interest-rate sensitivity, ADR/dual-class/treasury reconciliation, cash runway, or SEC shelf/offering overhang (S-3, 424B5)."
     },
     {
       "name": "monitor-sec-events-and-special-situations",
@@ -143,7 +144,7 @@
         "filings-and-data"
       ],
       "path": "skills/monitor-sec-events-and-special-situations",
-      "description": "Use when scanning SEC EDGAR for material 8-K governance events (auditor changes, restatements, CEO/CFO turnover, M&A) or market-wide special situations (Form 10-12B spin-offs, S-4/DEFM14A mergers, SC TO-T tenders, SC 13E3 going-private, Chapter 11). Not for routine quarterly earnings."
+      "description": "Use when scanning SEC EDGAR for material 8-K governance events (auditor changes, restatements, CEO/CFO turnover, M&A) or market-wide special situations (Form 10-12B spin-offs, S-4/DEFM14A mergers, SC TO-T tenders, SC 13E3 going-private, Chapter 11)."
     },
     {
       "name": "track-insiders-and-ownership",
@@ -173,7 +174,7 @@
         "reference"
       ],
       "path": "skills/check-data-sources",
-      "description": "Use when choosing or auditing data sources for equity research — ranking primary filings vs. secondary feeds, checking free-data limits, survivorship bias, split adjustments, fiscal-year alignment, currency consistency, and data freshness. Not for running SEC pulls directly."
+      "description": "Use when choosing or auditing data sources for equity research — ranking primary filings vs. secondary feeds, checking free-data limits, survivorship bias, split adjustments, fiscal-year alignment, currency consistency, and data freshness."
     },
     {
       "name": "financial-ratios",
@@ -235,7 +236,7 @@
         "reference"
       ],
       "path": "skills/investing-glossary",
-      "description": "Use when defining, explaining, or verifying public-equity investing terminology, 3-statement line items, SEC filing types, data hygiene (13F lag, restatements, fiscal vs. calendar), factor models, market microstructure, or corporate actions. Not for pulling live SEC data."
+      "description": "Use when defining, explaining, or verifying public-equity investing terminology, 3-statement line items, SEC filing types, data hygiene (13F lag, restatements, fiscal vs. calendar), factor models, market microstructure, or corporate actions."
     },
     {
       "name": "investing-mental-models",
@@ -469,6 +470,16 @@
       ],
       "path": "skills/model-to-memo",
       "description": "Use when summarizing any Excel financial model (.xlsx) into a cited research memo — reading Named Ranges, Checks status, and the Sources ledger into a structured write-up with a What We Could Not Verify box. Not for building models."
+    },
+    {
+      "name": "annual-five-year-sector-model",
+      "version": "1.0.0",
+      "layer": "model",
+      "packs": [
+        "models"
+      ],
+      "path": "skills/annual-five-year-sector-model",
+      "description": "Build an annual bottom-up five-year expected-return model across sectors in Excel, with per-company IRRs, sector roll-ups and a market aggregate. Inspired by David Giroux's public talks; not his model."
     }
   ]
 }

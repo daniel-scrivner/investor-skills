@@ -31,7 +31,7 @@ test('Wave 3 Python scripts start cleanly with --help and zero network', () => {
 test('All 11 shipped Excel templates pass audit_model.py (when openpyxl is installed)', () => {
   if (spawnSync('python3', ['-c', 'import openpyxl']).status !== 0) return;
   const files = fs.readdirSync(path.join(root, 'templates/models')).filter((f) => f.endsWith('.xlsx')).sort();
-  assert.equal(files.length, 11, 'Expected 10 templates + Google Sheets copy = 11 .xlsx files');
+  assert.equal(files.length, 12, "Expected 11 templates + Google Sheets copy = 12 .xlsx files");
   for (const f of files) {
     const r = spawnSync('python3', [path.join(root, 'skills/audit-a-model/scripts/audit_model.py'), path.join(root, 'templates/models', f)], { encoding: 'utf8' });
     assert.equal(r.status, 0, f + ': ' + r.stdout + r.stderr);

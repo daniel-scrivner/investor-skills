@@ -1,5 +1,10 @@
 # Test results and limits
 
+## v3.1.0 (annual-five-year-sector-model, 41 skills, December 31, 2026)
+
+- Added `annual-five-year-sector-model` and `templates/models/five-year-sector-model.xlsx` (+ manifest), LibreOffice-recalculated with `ALL_CHECKS_PASS = TRUE` (9 of 9) and `audit_model.py` PASS (0 critical, 0 warnings).
+- EXAMPLE data only in the shipped template; utility FCF-basis IRRs are negative in the example (illustrative).
+
 ## v3.0.0 (Wave 3 — Complete 40-Skill Catalog + BASELINE_STANDARD v1.0, December 31, 2026)
 
 - **Complete 40-skill catalog:** Added all 14 Wave 3 skills (8 core research/macro/factor/portfolio/notebook/desk skills + 6 institutional Excel/model skills). `drafts/` is now empty.

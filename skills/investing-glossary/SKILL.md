@@ -1,6 +1,6 @@
 ---
 name: investing-glossary
-description: Use when defining, explaining, or verifying public-equity investing terminology, 3-statement line items, SEC filing types, data hygiene (13F lag, restatements, fiscal vs. calendar), factor models, market microstructure, or corporate actions. Not for pulling live SEC data.
+description: Use when defining, explaining, or verifying public-equity investing terminology, 3-statement line items, SEC filing types, data hygiene (13F lag, restatements, fiscal vs. calendar), factor models, market microstructure, or corporate actions.
 license: MIT
 compatibility: Portable Markdown. No runtime dependencies.
 metadata:
