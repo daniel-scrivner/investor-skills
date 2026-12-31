@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build Valuation Comps"
+  short_description: "Builds normalized peer valuation comps with GAAP/IFRS adjustments and comps.xlsx."
+  default_prompt: "Use the build-valuation-comps skill for this investing request."

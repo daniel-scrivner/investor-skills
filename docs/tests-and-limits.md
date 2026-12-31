@@ -1,5 +1,12 @@
 # Test results and limits
 
+## v2.1.0 (Wave 2 — 26 Skills Including Institutional Excel Models, December 31, 2026)
+
+- **Catalog expansion:** Added 14 new skills (10 core research + 4 institutional Excel model skills) and upgraded 7 Wave 1 skills, bringing the catalog to 26 skills with the new `models` pack.
+- **Excel model templates & LibreOffice verification:** Generated and recalculated all 4 templates (`templates/models/historicals-from-filings.xlsx`, `three-statement-model.xlsx`, `dcf-and-reverse-dcf.xlsx`, `comps.xlsx`) via LibreOffice headless; every workbook passes `audit-a-model` with 0 critical errors and `0.00` balance-sheet checks.
+- **Live SEC EDGAR smoke tests:** Verified `proxy_fetch.py`, `segments_extract.py`, `dilution_check.py`, and `sec_events.py` against live SEC EDGAR filings.
+- **Repo invariants, leak scan, unit tests & routing eval:** All checks pass across all 26 skills (>= 90% top-1 routing accuracy).
+
 ## v2.0.0 (Wave 1 — 12 Skills, December 31, 2026)
 
 - **Repo & manifest invariants (`npm run check`):** All 12 skills pass frontmatter, quoted version, MIT `LICENSE`, description length (<= 320 chars), catalog budget (<= 9,600 chars), zero `$<digit>`, zero load-time `!`cmd``, partial injection drift, orphan-reference, and multi-harness manifest sync checks.

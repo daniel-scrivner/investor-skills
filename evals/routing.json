@@ -121,7 +121,7 @@
   },
   {
     "prompt": "Run a reverse DCF to see what growth rate the current stock price implies.",
-    "expected": "valuation-methods"
+    "expected": "reverse-dcf"
   },
   {
     "prompt": "How should I estimate owner earnings and a sum-of-the-parts NAV valuation for a conglomerate?",
@@ -254,5 +254,173 @@
   {
     "prompt": "Plan a 5-day family vacation itinerary in Kyoto with restaurant ideas.",
     "expected": "none"
+  },
+  {
+    "prompt": "Dissect Apple's Q3 10-Q and earnings release with a GAAP vs non-GAAP bridge and guidance tracker.",
+    "expected": "read-a-quarter"
+  },
+  {
+    "prompt": "Analyze this quarterly earnings press release for QoQ trends, cash conversion, and add-back quality.",
+    "expected": "read-a-quarter"
+  },
+  {
+    "prompt": "Read Nvidia's latest Form 10-Q and compare updated full-year guidance against prior guidance.",
+    "expected": "read-a-quarter"
+  },
+  {
+    "prompt": "Read Costco's DEF 14A proxy statement and audit CEO compensation vs TSR and SBC burn rate.",
+    "expected": "read-a-proxy"
+  },
+  {
+    "prompt": "Check board independence, say-on-pay votes, and related-party transactions in the latest proxy filing.",
+    "expected": "read-a-proxy"
+  },
+  {
+    "prompt": "Audit executive pay-versus-performance and equity plan overhang from Disney's DEF 14A.",
+    "expected": "read-a-proxy"
+  },
+  {
+    "prompt": "Break down Microsoft's ASC 280 reportable operating segments and geographic revenue mix from its 10-K.",
+    "expected": "extract-company-segments"
+  },
+  {
+    "prompt": "Extract IFRS 8 segment revenue, operating margins, and customer concentration from ASML's 20-F.",
+    "expected": "extract-company-segments"
+  },
+  {
+    "prompt": "Did management redefine reportable segments or shift costs into Corporate Other in the latest 10-K?",
+    "expected": "extract-company-segments"
+  },
+  {
+    "prompt": "Audit share-count dilution, SBC burden, debt maturity wall, and S-3 shelf overhang for Palantir.",
+    "expected": "check-dilution-and-capital-structure"
+  },
+  {
+    "prompt": "Check interest-rate sensitivity, covenant headroom, and dual-class share reconciliation in the 10-K.",
+    "expected": "check-dilution-and-capital-structure"
+  },
+  {
+    "prompt": "Compute a dilution risk score and check active 424B5 ATM equity offerings and cash runway.",
+    "expected": "check-dilution-and-capital-structure"
+  },
+  {
+    "prompt": "Scan SEC EDGAR for recent 8-K auditor changes (Item 4.01), restatements (Item 4.02), and CEO turnover.",
+    "expected": "monitor-sec-events-and-special-situations"
+  },
+  {
+    "prompt": "Find live special situations on EDGAR: Form 10-12B spin-offs, SC TO-T tender offers, and going-private filings.",
+    "expected": "monitor-sec-events-and-special-situations"
+  },
+  {
+    "prompt": "Check Chapter 11 restructuring 8-Ks and S-4 merger filings across SEC EDGAR over the last 14 days.",
+    "expected": "monitor-sec-events-and-special-situations"
+  },
+  {
+    "prompt": "Audit these financial data sources for survivorship bias, split adjustments, and free-data limits.",
+    "expected": "check-data-sources"
+  },
+  {
+    "prompt": "Which primary regulatory filings should I rank above third-party aggregators for European and US stocks?",
+    "expected": "check-data-sources"
+  },
+  {
+    "prompt": "Check data hygiene, fiscal-vs-calendar alignment, and currency consistency across this research dataset.",
+    "expected": "check-data-sources"
+  },
+  {
+    "prompt": "Run a reverse DCF to solve for the 5-year FCF CAGR implied by Costco's current stock price and build dcf-and-reverse-dcf.xlsx.",
+    "expected": "reverse-dcf"
+  },
+  {
+    "prompt": "What revenue growth and EBIT margin expectations are already priced into this stock's market enterprise value?",
+    "expected": "reverse-dcf"
+  },
+  {
+    "prompt": "Build an expectations-investing reverse DCF workbook with a 5x5 WACC vs terminal growth sensitivity grid.",
+    "expected": "reverse-dcf"
+  },
+  {
+    "prompt": "Build a normalized peer valuation comps table (EV/EBITDA, EV/EBIT, P/FCF) with GAAP vs IFRS 16 lease adjustments and export comps.xlsx.",
+    "expected": "build-valuation-comps"
+  },
+  {
+    "prompt": "Compare this company's valuation multiples against 5 public peers with median, average, and exclusion codes.",
+    "expected": "build-valuation-comps"
+  },
+  {
+    "prompt": "Generate comps.xlsx normalizing unfunded pensions, multi-class shares, and LTM multiples across peers.",
+    "expected": "build-valuation-comps"
+  },
+  {
+    "prompt": "Define working capital, deferred revenue, Form 20-F, and survivorship bias in plain English.",
+    "expected": "investing-glossary"
+  },
+  {
+    "prompt": "What is the difference between a Form 10-K, Form 8-K, and Schedule 13D in SEC terminology?",
+    "expected": "investing-glossary"
+  },
+  {
+    "prompt": "Explain bid-ask spread, short interest, Sortino ratio, and ADR ratios from an investing glossary.",
+    "expected": "investing-glossary"
+  },
+  {
+    "prompt": "Apply Munger and Mauboussin mental models and moat frameworks to stress-test this investment thesis.",
+    "expected": "investing-mental-models"
+  },
+  {
+    "prompt": "Check our thesis for behavioral traps like anchoring and confirmation bias using classic investor checklists.",
+    "expected": "investing-mental-models"
+  },
+  {
+    "prompt": "Evaluate this CEO's capital-allocation archetype using Thorndike's Outsiders and Buffett frameworks.",
+    "expected": "investing-mental-models"
+  },
+  {
+    "prompt": "What institutional Excel formatting standard and color coding (blue inputs, black formulas, green links) should my model follow?",
+    "expected": "model-formatting-standard"
+  },
+  {
+    "prompt": "List the sign conventions, unit headers, and formula-hygiene formatting rules for financial Excel workbooks.",
+    "expected": "model-formatting-standard"
+  },
+  {
+    "prompt": "How should I format fonts, colors, and number styles in an institutional .xlsx valuation model?",
+    "expected": "model-formatting-standard"
+  },
+  {
+    "prompt": "Generate historicals-from-filings.xlsx with 5 years of GAAP historicals and XBRL tag provenance.",
+    "expected": "model-from-filings"
+  },
+  {
+    "prompt": "Build a 5-year historicals Excel workbook from SEC filing data with live margin, FCF, and ROIC formulas.",
+    "expected": "model-from-filings"
+  },
+  {
+    "prompt": "Turn these 5-year SEC XBRL historical actuals into a formatted .xlsx historicals tab.",
+    "expected": "model-from-filings"
+  },
+  {
+    "prompt": "Build a linked 3-statement Excel model (Income Statement, Balance Sheet, Cash Flow) with a 0.00 balance check.",
+    "expected": "build-three-statement-model"
+  },
+  {
+    "prompt": "Generate three-statement-model.xlsx with 3 historical years, a 5-year forecast cap, and dynamic cross-sheet links.",
+    "expected": "build-three-statement-model"
+  },
+  {
+    "prompt": "Construct an integrated three-statement financial projection workbook in Excel with an Assumptions tab.",
+    "expected": "build-three-statement-model"
+  },
+  {
+    "prompt": "Audit this Excel financial model (.xlsx) for #REF!, #DIV/0!, hardcoded overrides, and broken balance-sheet checks.",
+    "expected": "audit-a-model"
+  },
+  {
+    "prompt": "Run an automated workbook integrity audit on three-statement-model.xlsx before we deliver it.",
+    "expected": "audit-a-model"
+  },
+  {
+    "prompt": "Check my .xlsx valuation spreadsheet for formula errors, static non-formula cells, and missing unit headers.",
+    "expected": "audit-a-model"
   }
 ]

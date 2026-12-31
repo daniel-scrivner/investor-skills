@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audit A Model"
+  short_description: "Audits .xlsx models for formula errors, hardcodes, balance checks, and unit headers."
+  default_prompt: "Use the audit-a-model skill for this investing request."

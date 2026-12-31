@@ -6,7 +6,7 @@ license: MIT
   date: "2026-12-31"
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "1.0.0"
+  version: "1.1.0"
   date: "2026-12-31"
 ---
 
@@ -89,6 +89,10 @@ Issue `REVISE` if **any** of the following exist:
 4. **Release Blockers Found** (if any — must be fixed before shipping).
 5. **Substantive Recommendations** (1–3 highest-leverage analytical improvements: better primary sources, missing bear case, sharper valuation check — do not repeat minor copyedits here).
 6. **Edited Draft & Change Log** (if editing directly: return the clean, error-marker-free text plus a bulleted list of surgical edits made).
+
+## Causal, Consensus & Chart Checks (Wave 2)
+
+In addition to the five core dimensions, print separate 0–10 sub-scores for **Accuracy**, **GAAP/Filing Rigor**, **Causal & Consensus Discipline** (flag unsourced consensus claims and unsupported "because" statements), **Chart & Table Integrity** (every chart number must tie to the figure ledger), and **Clarity & Tone**. Any critical factual or GAAP defect forces `REVISE`.
 
 ## Shared Rules
 

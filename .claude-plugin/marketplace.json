@@ -1,6 +1,6 @@
 {
   "name": "investor-skills",
-  "description": "Open-source Agent Skills for public-equity investors: SEC EDGAR filings, footnotes, insiders, 13Fs, valuation, forensic accounting, Bloomberg-grade editing, and fact-checking.",
+  "description": "26 open-source Agent Skills for public-equity investors: SEC EDGAR filings, quarters, proxies, segments, dilution, special situations, 13Fs, valuation, institutional Excel models, Bloomberg-grade editing, and fact-checking.",
   "owner": {
     "name": "Daniel Scrivner"
   },
@@ -8,7 +8,7 @@
     {
       "name": "investor-skills",
       "source": "./",
-      "description": "Open-source Agent Skills for public-equity investors: SEC EDGAR filings, footnotes, insiders, 13Fs, valuation, forensic accounting, Bloomberg-grade editing, and fact-checking.",
+      "description": "26 open-source Agent Skills for public-equity investors: SEC EDGAR filings, quarters, proxies, segments, dilution, special situations, 13Fs, valuation, institutional Excel models, Bloomberg-grade editing, and fact-checking.",
       "category": "research"
     }
   ]

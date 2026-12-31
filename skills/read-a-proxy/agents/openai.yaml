@@ -1,0 +1,4 @@
+interface:
+  display_name: "Read A Proxy"
+  short_description: "Extracts DEF 14A executive compensation, pay-vs-performance, SBC overhang, and governance flags."
+  default_prompt: "Use the read-a-proxy skill for this investing request."

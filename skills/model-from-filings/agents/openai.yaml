@@ -1,0 +1,4 @@
+interface:
+  display_name: "Model From Filings"
+  short_description: "Generates 5-year GAAP historicals Excel workbooks (historicals-from-filings.xlsx) with XBRL tags."
+  default_prompt: "Use the model-from-filings skill for this investing request."

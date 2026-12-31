@@ -1,0 +1,4 @@
+interface:
+  display_name: "Monitor Sec Events And Special Situations"
+  short_description: "Scans 8-K governance events and market-wide spin-offs, tenders, mergers, and restructurings."
+  default_prompt: "Use the monitor-sec-events-and-special-situations skill for this investing request."

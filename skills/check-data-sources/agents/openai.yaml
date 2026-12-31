@@ -1,0 +1,4 @@
+interface:
+  display_name: "Check Data Sources"
+  short_description: "Audits data provenance, free-data limits, survivorship, splits, and currency hygiene."
+  default_prompt: "Use the check-data-sources skill for this investing request."

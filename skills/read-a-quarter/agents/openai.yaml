@@ -1,0 +1,4 @@
+interface:
+  display_name: "Read A Quarter"
+  short_description: "Dissects a 10-Q/6-K or earnings release with GAAP bridges, cash conversion, and guidance tracking."
+  default_prompt: "Use the read-a-quarter skill for this investing request."

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.8+. Works offline from two saved filings. To fetch them, the program needs sec.gov and data.sec.gov. The assistant may also look up a stock split on the web, if it has web access.
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "1.4.0"
+  version: "1.5.0"
   date: "2026-12-31"
 ---
 
@@ -70,6 +70,10 @@ Link each filing you opened. If you worked from a file, name the file. Never wri
 
 - SEC, [Frequently asked questions about Form 13F](https://www.sec.gov/rules-regulations/staff-guidance/division-investment-management-frequently-asked-questions/frequently-asked-questions-about-form-13f). Filings sent before 3 January 2023 are in thousands of dollars. Some managers still file that way. The script corrects it and says so, or says it cannot tell. Under 10,000 shares and under 200,000 dollars may be left out.
 - [A worked example](references/example.md): Berkshire, third quarter of 2026.
+
+## Multi-Manager Overlap
+
+When comparing two or more managers' 13F lists for shared conviction or crowding, run `thirteenf.py show <CIK>` for each manager on the same quarter-end date, match holdings by CUSIP (never by issuer name alone), separate common stock from options, and report each manager's share count and portfolio weight side by side.
 
 ## Shared Rules
 

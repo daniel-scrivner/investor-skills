@@ -6,7 +6,7 @@ license: MIT
   date: "2026-12-31"
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "1.0.0"
+  version: "1.1.0"
   date: "2026-12-31"
 ---
 
@@ -216,6 +216,10 @@ When reviewing a draft, score three dimensions (reserve 9–10 for work needing 
 ## Protected Sections
 
 When editing an existing research draft, never rewrite, soften, summarize away, or delete a **What we could not verify** box, a **Figure Ledger**, or a raw filing accession citation. Tighten surrounding prose, but leave verification disclosures intact.
+
+## Sourced Consensus & Ranked Risk Formatting
+
+Never write an unattributed "consensus expects" — always name the estimate source and date, or omit consensus and compare against prior-year actuals and management guidance. Present risks as a short, ranked bulleted list ordered from highest to lowest potential impact on cash flow or solvency.
 
 ## Shared Rules
 

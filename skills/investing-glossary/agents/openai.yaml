@@ -1,0 +1,4 @@
+interface:
+  display_name: "Investing Glossary"
+  short_description: "Plain-English reference for statements, SEC filings, corporate actions, factors, and macro."
+  default_prompt: "Use the investing-glossary skill for this investing request."

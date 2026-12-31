@@ -1,6 +1,6 @@
-# investor-skills (v2.0.0)
+# investor-skills (v2.1.0)
 
-> Open-source Agent Skills for public-equity investors: SEC EDGAR filings, footnotes, insiders, 13Fs, valuation, forensic accounting, Bloomberg-grade editing, and fact-checking.
+> 26 open-source Agent Skills for public-equity investors: SEC EDGAR filings, quarters, proxies, segments, dilution, special situations, 13Fs, valuation, institutional Excel models, Bloomberg-grade editing, and fact-checking.
 
 ## Docs
 - [README](https://github.com/daniel-scrivner/investor-skills/blob/main/README.md)
@@ -9,15 +9,29 @@
 - [Changelog](https://github.com/daniel-scrivner/investor-skills/blob/main/CHANGELOG.md)
 
 ## Skills
-- [investor-research-router](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/investor-research-router/SKILL.md): Routes any investing question to the right skill or ordered skill chain.
-- [company-first-look](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/company-first-look/SKILL.md): Builds a 5-year GAAP XBRL company brief and qualitative primer from SEC filings.
+- [investor-research-router](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/investor-research-router/SKILL.md): Routes any investing or modeling question to the right skill or skill chain.
+- [company-first-look](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/company-first-look/SKILL.md): Builds a 5-year GAAP/IFRS XBRL company brief and qualitative primer from SEC filings.
+- [read-a-quarter](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/read-a-quarter/SKILL.md): Dissects a 10-Q/6-K or earnings release with GAAP bridges, cash conversion, and guidance tracking.
 - [investigate-filing-footnotes](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/investigate-filing-footnotes/SKILL.md): Extracts 10-K footnotes and diffs Item 1A Risk Factors year-over-year.
-- [track-insiders-and-ownership](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/track-insiders-and-ownership/SKILL.md): Parses raw SEC Form 4 XML insider trades and lists Schedule 13D/13G holders.
-- [read-a-13f](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/read-a-13f/SKILL.md): Reads a fund's 13F filing and what changed, in shares.
+- [read-a-proxy](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/read-a-proxy/SKILL.md): Extracts DEF 14A executive compensation, pay-vs-performance, SBC overhang, and governance flags.
+- [extract-company-segments](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/extract-company-segments/SKILL.md): Extracts ASC 280 / IFRS 8 reportable operating segments and geographic revenue mix.
+- [check-dilution-and-capital-structure](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/check-dilution-and-capital-structure/SKILL.md): Audits share dilution, SBC, debt maturity wall, covenants, rate sensitivity, and SEC shelves.
+- [monitor-sec-events-and-special-situations](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/monitor-sec-events-and-special-situations/SKILL.md): Scans 8-K governance events and market-wide spin-offs, tenders, mergers, and restructurings.
+- [track-insiders-and-ownership](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/track-insiders-and-ownership/SKILL.md): Parses raw SEC Form 4 XML insider trades, cluster buys, and Schedule 13D/13G holders.
+- [read-a-13f](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/read-a-13f/SKILL.md): Reads a fund's 13F filing, share changes, split adjustments, and multi-manager overlap.
+- [check-data-sources](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/check-data-sources/SKILL.md): Audits data provenance, free-data limits, survivorship, splits, and currency hygiene.
 - [financial-ratios](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/financial-ratios/SKILL.md): 68 canonical public-equity ratios with XBRL tags and sector rules.
-- [valuation-methods](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/valuation-methods/SKILL.md): DCF, WACC, reverse DCF, owner earnings, NAV/SOTP, and multiples with price-blind assessment.
+- [valuation-methods](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/valuation-methods/SKILL.md): DCF, WACC, owner earnings, NAV/SOTP, and multiples with price-blind assessment.
+- [reverse-dcf](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/reverse-dcf/SKILL.md): Solves for market-implied growth and margin expectations and builds dcf-and-reverse-dcf.xlsx.
+- [build-valuation-comps](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/build-valuation-comps/SKILL.md): Builds normalized peer valuation comps with GAAP/IFRS adjustments and comps.xlsx.
 - [accounting-red-flags](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/accounting-red-flags/SKILL.md): Forensic accounting checklist, accruals, Beneish M-Score, Piotroski F-Score, Altman Z-Score.
+- [investing-glossary](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/investing-glossary/SKILL.md): Plain-English reference for statements, SEC filings, corporate actions, factors, and macro.
+- [investing-mental-models](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/investing-mental-models/SKILL.md): Moat frameworks, capital-allocation archetypes, behavioral-bias and investor checklists.
+- [model-formatting-standard](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/model-formatting-standard/SKILL.md): Institutional Excel color coding, dynamic-formula, unit-header, and recalculation standards.
+- [model-from-filings](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/model-from-filings/SKILL.md): Generates 5-year GAAP historicals Excel workbooks (historicals-from-filings.xlsx) with XBRL tags.
+- [build-three-statement-model](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/build-three-statement-model/SKILL.md): Builds linked 3-statement Excel models (three-statement-model.xlsx) with 0.00 balance checks.
+- [audit-a-model](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/audit-a-model/SKILL.md): Audits .xlsx models for formula errors, hardcodes, balance checks, and unit headers.
 - [write-like-bloomberg](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/write-like-bloomberg/SKILL.md): Drafts and edits investment memos, briefs, and tables in Bloomberg-grade house style.
-- [check-the-work](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/check-the-work/SKILL.md): Checks a draft against primary filings, PDFs, and 20-Fs with a figure ledger and 1%/5% tolerances.
-- [review-investment-draft](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/review-investment-draft/SKILL.md): Editor-in-Chief publication gate scoring memos 0–10 with APPROVE or REVISE.
+- [check-the-work](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/check-the-work/SKILL.md): Checks drafts and charts against primary filings, PDFs, and 20-Fs with a figure ledger.
+- [review-investment-draft](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/review-investment-draft/SKILL.md): Editor-in-Chief publication gate with 0–10 sub-scores and APPROVE / REVISE.
 - [danielscrivner](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/danielscrivner/SKILL.md): Searches, reads and quotes danielscrivner.com, with links.

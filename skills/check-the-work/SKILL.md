@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.8+ (standard library only). Optional pdftotext for PDF sources. No internet needed when sources are supplied.
 metadata:
   author: Daniel Scrivner, danielscrivner.com
-  version: "2.0.0"
+  version: "2.1.0"
   date: "2026-12-31"
 ---
 
@@ -57,6 +57,10 @@ The script checks that every printed number in `draft.md` appears in the ledger,
 ## References
 
 - [Worked example](references/example.md): Costco fiscal 2026 release audit.
+
+## Chart Figure-Ledger Verification
+
+When a draft includes charts, data visuals, or KPI callouts, every plotted series value, axis unit, period label, and annotation must appear in `ledger.json` and tie within 1% to its primary filing source. Flag any chart whose visual scale or omitted baseline distorts the underlying filing numbers.
 
 ## Shared Rules
 
