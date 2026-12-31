@@ -1,7 +1,7 @@
 # investor-skills v2–v3 build spec
 
 Status: approved plan, staged for the build. Base: `main` at v1.0.2 (3 skills: `check-the-work` 1.2.1, `read-a-13f` 1.3.5, `danielscrivner` 1.1.1).
-Target: 30 skills in three release waves, the engineering and discovery layer, and a free written course of 16 modules plus a capstone.
+Target: 40 skills in three release waves (the 30-skill plan plus 10 model and Excel skills approved on Dec 31, 2026), the engineering and discovery layer, and a free written course of 16 modules plus a capstone.
 
 This file is the complete build brief. `drafts/` holds 17 draft skill folders (47 files) written before the build. Drafts are starting material, not finished skills: they still need the conventions in section 6, the merges in section 3, and the checks in section 9.
 
@@ -34,7 +34,7 @@ These are the house standards. Shared partials (section 6.2) carry them into eve
 14. **Metric conventions.** ROIC uses average invested capital and an effective tax rate capped to 0–40% (statutory fallback when distorted). Enterprise value subtracts cash excluding restricted cash, and excludes operating lease liabilities by default unless stated otherwise. Pair FCFF with EV and WACC, FCFE with equity value and cost of equity. Report FCF after stock-based compensation when SBC is above 5% of revenue. Build share-count histories from filings that report both years, so splits do not distort them.
 15. **Horizon.** Forward-looking judgments are capped at five years.
 
-## 3. Final skill list (30 skills)
+## 3. Final skill list (40 skills: 30 core research skills plus 10 model and Excel skills)
 
 Layers: Discovery & Orchestration; Foundations & Reference; Data & Workflow; Quality Gates; Library.
 
@@ -57,7 +57,7 @@ Layers: Discovery & Orchestration; Foundations & Reference; Data & Workflow; Qua
 
 Wave 1 also ships the discovery stack, templates and partials, manifests, budgets and guards (section 6), plus release housekeeping (section 8).
 
-### 3.2 Wave 2 — v2.1.0 (10 new skills, 22 total)
+### 3.2 Wave 2 — v2.1.0 (10 new skills, 22 total; 26 with the 4 model skills in 3.3a)
 
 | # | Skill | Layer | Source in `drafts/` | Build notes |
 |---|---|---|---|---|
@@ -82,7 +82,7 @@ Wave 2 additions to skills shipped in Wave 1:
 
 Wave 2 also ships packs and lifecycle status, `changelog.d/` fragments, `doctor`, and a prompt/skill safety review (section 6).
 
-### 3.3 Wave 3 — v3.0.0 (8 new skills, 30 total)
+### 3.3 Wave 3 — v3.0.0 (8 new skills, 30 total; 40 with all 10 model skills in 3.3a)
 
 | # | Skill | Layer | Source in `drafts/` | Build notes |
 |---|---|---|---|---|
@@ -95,7 +95,28 @@ Wave 2 also ships packs and lifecycle status, `changelog.d/` fragments, `doctor`
 | 29 | `analyze-portfolio` | Data & Workflow | none (write from scratch) | See 4.11 |
 | 30 | `run-research-desk` | Discovery & Orchestration | none (write from scratch) | See 4.12 |
 
-Optional backlog, not in the 30: `xlsx-verify` (semantic spreadsheet checks). Build only if all 30 are done and reviewed.
+Optional backlog: `xlsx-verify` (semantic spreadsheet checks) is absorbed into `audit-a-model` (Wave 2).
+
+### 3.3a Model and Excel skills (approved Dec 31, 2026)
+
+Ten more skills build, audit and explain formula-driven `.xlsx` models from SEC filings, and four planned skills gain Excel output. Details, templates and rules are in section 13. Wave 1 is unchanged.
+
+| # | Skill | Layer | Wave | Build notes |
+|---|---|---|---|---|
+| 31 | `model-formatting-standard` | Foundations & Reference | Wave 2 | House modeling standard that every model skill imports; also ships as a shared partial. |
+| 32 | `model-from-filings` | Data & Workflow | Wave 2 | Historical financials from SEC XBRL into an Inputs/Historicals block, each cell cited. |
+| 33 | `build-three-statement-model` | Data & Workflow | Wave 2 | Linked income statement, balance sheet and cash-flow forecast, formula-only, with a Checks tab. |
+| 34 | `audit-a-model` | Quality Gates | Wave 2 | Audits any workbook. Absorbs the optional `xlsx-verify` backlog item. |
+| 35 | `build-scenarios-and-sensitivities` | Data & Workflow | Wave 3 | Scenario toggles, formula sensitivity grids, tornado ranking, what-you-need-to-believe solve. |
+| 36 | `build-returns-model` | Data & Workflow | Wave 3 | Sources and uses, debt schedule, IRR/MOIC returns and return decomposition. |
+| 37 | `build-earnings-model` | Data & Workflow | Wave 3 | Quarterly earnings model: history, estimates, guidance vs actual, beat/miss log. |
+| 38 | `build-five-year-forecast` | Data & Workflow | Wave 3 | Five-year driver-based forecast, capped at five years. |
+| 39 | `build-portfolio-tracker` | Data & Workflow | Wave 3 | Holdings, transactions, weights, returns and income tracker in Excel and Google Sheets. |
+| 40 | `model-to-memo` | Data & Workflow | Wave 3 | Turns a finished model into a sourced memo. |
+
+Excel-output upgrades: `valuation-methods`, `reverse-dcf` and `build-valuation-comps` in Wave 2; `extract-company-segments` in Wave 3.
+
+Counts: Wave 1 stays at 12. Wave 2 adds 14 skills (22 + 4 = 26 total). Wave 3 adds 14 skills (30 + 10 = 40 total).
 
 ### 3.4 Merges and naming (approved)
 
@@ -280,7 +301,7 @@ investor-skills/
 ### 6.4 Trigger-style descriptions
 - 320 characters or fewer. Start with the situations and phrases that should trigger the skill, in an investor's words. State boundaries with "Not for ..." where skills sit next to each other.
 - Reject vague openers such as "A helpful skill that".
-- Catalog budget: all descriptions together at most about 9,600 characters (about 2,400 tokens) at 30 skills.
+- Catalog budget: all descriptions together at most about 9,600 characters (about 2,400 tokens) at 40 skills.
 
 ### 6.5 Size and token budgets in `check.mjs`
 - `SKILL.md` at most 300 lines (warning) and 500 lines (failure).
@@ -318,8 +339,8 @@ investor-skills/
 | Release | Contents | Skill count |
 |---|---|---|
 | v2.0.0 | Wave 1: router, merges, reference skills, ownership and footnote skills, editor gate, upgraded shipped skills, discovery stack, templates, manifests, budgets, guards, housekeeping | 12 |
-| v2.1.0 | Wave 2: 10 new skills, Wave 2 additions to Wave 1 skills, packs, changelog.d, doctor | 22 |
-| v3.0.0 | Wave 3: 8 new skills, notebook, research desk, course complete | 30 |
+| v2.1.0 | Wave 2: 10 new skills, Wave 2 additions to Wave 1 skills, packs, changelog.d, doctor; plus 4 model skills and Excel output for `valuation-methods`, `reverse-dcf` and `build-valuation-comps` | 26 |
+| v3.0.0 | Wave 3: 8 new skills, notebook, research desk, course complete; plus 6 model skills and Excel output for `extract-company-segments` | 40 |
 
 Release steps per wave (done separately, not from the build branch): build generated files; run offline `npm test` and the leak scan; run the evals workflow; assemble the changelog; tag on GitHub; publish to npm through trusted publishing; update the website including `llms.txt`; confirm the same version and file hashes on GitHub, npm and the website.
 
@@ -358,6 +379,15 @@ Release steps per wave (done separately, not from the build branch): build gener
 - `check-dilution-and-capital-structure` lists maturities and computes covenant headroom where the credit agreement discloses it.
 - `--pack` installs only the pack's skills; `doctor` reports a missing SEC contact.
 
+Wave 2 model additions:
+
+- `model-formatting-standard`: style lint finds zero violations on generated models; input cells are the only blue cells; every sheet shares the same period columns.
+- `model-from-filings`: every historical input has a citation; values tie to SEC company facts within 1%; restated periods show both values; works offline on cached fixtures.
+- `build-three-statement-model`: LibreOffice recalculation shows zero errors; all Checks are TRUE in base, upside and downside; changing a driver flows through all three statements; no hardcoded numbers inside formulas.
+- `audit-a-model`: seeded-error fixtures detect every planted error type with no false pass, report cell addresses, and never modify the original file.
+- `valuation-methods` and `reverse-dcf` Excel output: the DCF ties to an independent Python calculation within 0.5%; sensitivity tables are formulas; WACC inputs carry dates.
+- `build-valuation-comps` Excel output: multiples recompute from inputs.
+
 ### 9.4 Wave 3 (v3.0.0)
 - Live macro and factor runs, with the factor attribution adding back to the total return.
 - `screen-wide-for-ideas` reproduces on a fixed universe with the same spec and config versions, and shows ranking changes under different weights.
@@ -367,12 +397,24 @@ Release steps per wave (done separately, not from the build branch): build gener
 - `map-themes-and-ecosystems` verifies three business relationships in both companies' filings.
 - The capstone brief scores at least 8.0 at editor review, and a fresh agent reproduces it end to end using only the router and installed skills.
 
+Wave 3 model additions:
+
+- `build-scenarios-and-sensitivities`: toggling scenarios recalculates all statements and keeps Checks TRUE; grid corners match the base case; the what-you-need-to-believe solve reproduces the target within tolerance.
+- `build-returns-model`: sources equal uses; debt balances never negative; bridge components sum to total value creation; XIRR matches a reference calculation.
+- `build-earnings-model`: Q4 equals the fiscal year minus nine months; quarterly sums equal annual; guidance ranges are cited to the release.
+- `build-five-year-forecast`: horizon no more than five years; historical drivers reconcile to filings; scenarios are ordered downside ≤ base ≤ upside on key outputs, or flagged.
+- `build-portfolio-tracker`: lots reconcile to positions; weights sum to 100%; returns match a reference calculation; Google Sheets formulas document GOOGLEFINANCE delay limits.
+- `extract-company-segments` Excel output: the sum-of-the-parts bridge ties to equity value, and segment totals reconcile to consolidated figures.
+- `model-to-memo`: memo figures match recalculated workbook values, and each carries its period and as-of date.
+- All ten template files are generated by our own skills, open without repair warnings, and recalculate without errors.
+
 ## 10. Public-safety, licensing and leak rules
 
 - Paid course material is never copied: no lesson prose, prompts, slides or member kits. Paraphrased ideas rewritten in this library's own framing are fine. Public MIT reference repositories may be reused with attribution.
 - `write-like-bloomberg` and `review-investment-draft` stay clean-room and cite public sources only.
 - Private scoring frameworks, private holdings, private knowledge indexes and collected private documents stay out of the public library.
 - Every release runs a leak scan (`scripts/leak-scan.mjs`, part of `npm test`) that blocks: private local paths; internal project, product and service names and endpoints from earlier private tools; brokerage account references; password-manager references; key-like strings; email addresses other than `@example.com`/`@example.org` placeholders and the GitHub noreply address; and shingle overlap with paid course archives.
+- No third-party workbook or template is committed or redistributed. Third-party templates without an open license (for example well-known valuation and LBO templates) may be linked from docs and course modules, not copied. MIT or Apache-2.0 code may inform or be adapted with attribution; unlicensed or proprietary material is study-only.
 - `drafts/` is excluded from the npm package (`files` in `package.json` lists only `cli/`, `skills/`, `docs/`, `skills.json`, `CHANGELOG.md`).
 
 ## 11. Course: AI for Public Investors
@@ -413,3 +455,114 @@ State these limits honestly in the relevant skills and in `docs/tests-and-limits
 - EDGAR has no push webhooks. Poll submissions, full-text search or RSS within the SEC rate cap.
 - Exact warrant, ratchet and lockup terms require reading offering exhibits. Capture share counts, SBC, runway and shelf filings, and link the exhibits.
 - Use the SEC company tickers JSON for name resolution; no paid name-resolution service.
+
+## 13. Model and Excel skills (approved Dec 31, 2026)
+
+These skills add what a general model-building model does not guarantee: deterministic XBRL inputs with cell-level citations, one formatting standard, formula-only construction, a Checks tab, seeded-error audits, and recalculation before delivery. All outputs are `.xlsx` files built with formulas, not hardcoded results. Every model output follows section 2: cited inputs, period and as-of dates, claim labels, a "What we could not verify" box where the output is written analysis, and no buy, sell or price-target language.
+
+### 13.1 Dependency
+
+- `openpyxl` is the **one optional dependency**. Model skills use it when installed. When it is absent, they either fall back to writing Office Open XML with the Python standard library (`zipfile` plus XML) or stop with a clear message telling the user how to install `openpyxl`. Non-model skills stay standard-library only.
+- `doctor` reports whether `openpyxl` is installed and, optionally, whether LibreOffice is available for recalculation.
+- Recalculation check: recalculate generated workbooks with LibreOffice in headless mode where available, and scan for error values. LibreOffice can rewrite Excel TABLE data tables, so sensitivity grids are built as formulas, never as TABLE data tables.
+- Offline tests use fixture workbooks and cached XBRL fixtures; no network in tier-1 CI.
+
+### 13.2 `BASELINE_STANDARD.md`
+
+A separate benchmark effort will produce `BASELINE_STANDARD.md`, the baseline quality standard for model outputs. It is not part of this staging. Once it lands in the repository, every model skill, template and model acceptance test must follow it. Where it conflicts with section 13, `BASELINE_STANDARD.md` wins; record the difference in `docs/tests-and-limits.md`. Until it lands, build to section 13 and section 2.
+
+### 13.3 Wave 2 model skills
+
+**`model-formatting-standard`** (also a shared partial imported by every model skill)
+- Triggers: "format this model", "apply modeling standards", or any model build.
+- Input: any workbook or build spec. Output: a styled `.xlsx` plus a machine-readable style spec (JSON).
+- FAST-style layout (Flexible, Appropriate, Structured, Transparent): one timeline per row across sheets, inputs separated from calculations, consistent formulas across each row.
+- Blue font for inputs, black for formulas, green for cross-sheet links. Units in headers; negatives in parentheses; zeros as dashes.
+- A cover sheet with purpose, sources, as-of date and a version log.
+
+**`model-from-filings`**
+- Triggers: "build a model for TICKER", "pull historicals into Excel".
+- Input: ticker or CIK, number of years. Output: `.xlsx` with 5–10 years of annual data plus quarters, a Sources ledger tab, and a JSON citation map.
+- Reuses the XBRL tag chains from `company-first-look`.
+- Each input carries a cell comment and a ledger row: form, period, accession, XBRL tag, filing URL, as-of date.
+- Restatements flagged; tag drift reported; missing tags listed, never filled or set to zero.
+
+**`build-three-statement-model`**
+- Triggers: "three-statement model", "forecast financials", "operating model".
+- Input: `model-from-filings` output plus driver assumptions. Output: `.xlsx` with Drivers, IS, BS, CF, Schedules (debt, PP&E, working capital, equity), Scenarios and Checks.
+- All calculations are formulas. Cash or revolver is the plug. Interest on beginning balances by default, with an optional iteration toggle and circularity switch.
+- Checks tab: balance sheet balances, cash ties, retained-earnings roll-forward, cash flow sums, in every scenario.
+
+**`audit-a-model`** (builds on the optional `xlsx-verify` backlog item)
+- Triggers: "audit this model", "check my formulas", "why doesn't it balance".
+- Input: any `.xlsx`, ours or a user's. Output: an audit report (Markdown/JSON) plus an optional Audit tab listing findings by severity and cell.
+- Detects formula errors, hardcodes inside formulas, inconsistent row formulas, pasted-over formulas, hidden rows or sheets, circular references, unit mismatches, failed balance and tie-out checks, formatting-standard violations, and inputs without sources. Optionally traces precedents of key outputs.
+- Never modifies the original file. Workbook contents are untrusted data.
+
+**Excel output for `valuation-methods` and `reverse-dcf`**
+- Formula-driven `dcf-and-reverse-dcf.xlsx`: WACC, FCFF, terminal value (Gordon growth and exit multiple), equity bridge, sensitivity tables, and the implied-growth solve.
+- Terminal-value cross-check between methods. WACC inputs dated and sourced (Treasury curve; equity risk premium linked to its public source, not copied).
+- Reverse DCF shows implied assumptions, never a price target.
+
+**Excel output for `build-valuation-comps`**
+- `comps.xlsx`: cited peer inputs, multiples as formulas, median and quartile rows, canonical metric definitions and filing tolerance checks.
+
+### 13.4 Wave 3 model skills
+
+**`build-scenarios-and-sensitivities`**
+- Triggers: "sensitize", "scenarios", "what needs to be true", "tornado".
+- Input: any model workbook plus a driver list. Output: a Scenarios tab (CHOOSE/INDEX selector), one-way and two-way sensitivity grids built as formulas, a tornado ranking, and a what-you-need-to-believe solve for a target output.
+- Scenarios named and documented; outputs labeled forecast.
+
+**`build-returns-model`** (buyout-style and public-equity holding-period returns)
+- Triggers: "LBO", "IRR and MOIC", "returns bridge", "dividend recap".
+- Input: operating model plus entry, financing and exit assumptions. Output: `.xlsx` with Sources & Uses, Debt schedule (cash sweep, revolver), Returns, an IRR/MOIC bridge (growth, margin, multiple, deleveraging, dividends), and sensitivities.
+- Supports add-on and dividend-recap cases. Attribution bridges sum to total return. No recommendation language.
+
+**`build-earnings-model`**
+- Triggers: "earnings model", "quarterly model", "preview earnings".
+- Input: XBRL quarterly facts plus 8-K earnings releases. Output: `.xlsx` with quarterly income statement, segment build, KPI rows, a consensus placeholder (user-entered), guidance vs actual, and an estimate-revision log.
+- Standalone quarters rebuilt from year-to-date figures; GAAP beside adjusted; pairs with `read-a-quarter`; every quarter cited to its filing.
+
+**`build-five-year-forecast`**
+- Triggers: "five-year forecast", "5-year plan", "long-range forecast".
+- Input: three-statement model plus driver assumptions. Output: `.xlsx` with driver tree, forecast statements, returns on capital, reinvestment, per-share outcomes and a scenario fan.
+- Drivers tied to history and segment data; fade to steady state explicit; forecast cells labeled forecast; links to `reverse-dcf` for implied expectations. Horizon capped at five years.
+
+**`build-portfolio-tracker`** (pairs with `analyze-portfolio`)
+- Triggers: "portfolio tracker", "track my holdings".
+- Input: holdings/transactions CSV (for example a brokerage export) plus user-entered or imported prices. Output: `.xlsx` with lots, positions, weights, realized and unrealized gains, dividends and allocation; plus a Google Sheets version using GOOGLEFINANCE.
+- No brokerage logins or keys. Prices are entered or imported by the user with as-of dates. Holdings stay local. No trade recommendations. `analyze-portfolio` adds shared-risk and stress views.
+
+**Excel output for `extract-company-segments`**
+- `sotp.xlsx`: segment economics and a sum-of-the-parts bridge; segment totals reconcile to consolidated figures.
+
+**`model-to-memo`**
+- Triggers: "summarize this model", "write up the model".
+- Input: a model workbook. Output: a memo with key outputs read from named ranges, scenario fan, sensitivities, an assumptions ledger and a "What we could not verify" box.
+- Every figure traced to a cell and its source; labeled reported, calculated or forecast; passes `check-the-work`; no buy/sell advice.
+
+### 13.5 Template files (ten, written from scratch)
+
+All ten are generated by our own skills and filled from SEC XBRL, with formulas and citations. No third-party workbook is committed or redistributed. Generated templates live under `templates/models/` (or `examples/models/`), are rebuilt by a script, and are checked for drift like other generated files.
+
+| Template | Generator skill(s) | Contents | Wave |
+|---|---|---|---|
+| `historicals-from-filings.xlsx` | `model-from-filings` | Cited XBRL historicals plus Sources ledger. | Wave 2 |
+| `three-statement-model.xlsx` | `build-three-statement-model` | Drivers, IS, BS, CF, schedules, scenarios, checks. | Wave 2 |
+| `dcf-and-reverse-dcf.xlsx` | `valuation-methods`, `reverse-dcf` | WACC, FCFF, terminal value cross-check, sensitivities, implied growth. | Wave 2 |
+| `comps.xlsx` | `build-valuation-comps` | Cited peer inputs, formula multiples, quartiles. | Wave 2 |
+| `earnings-model.xlsx` | `build-earnings-model` | Quarterly history, estimates, guidance vs actual, beat/miss log. | Wave 3 |
+| `five-year-forecast.xlsx` | `build-five-year-forecast` | Driver tree, five-year statements, returns on capital, scenario fan. | Wave 3 |
+| `returns-model.xlsx` | `build-returns-model` | Sources and uses, debt schedule, IRR/MOIC bridge, add-on and recap cases. | Wave 3 |
+| `sotp.xlsx` | `extract-company-segments` | Segment economics and sum-of-the-parts bridge. | Wave 3 |
+| `portfolio-tracker.xlsx` and a Google Sheets copy | `build-portfolio-tracker` | Lots, positions, weights, gains, income, allocation; GOOGLEFINANCE version. | Wave 3 |
+| Scenario-sensitivity pack | `build-scenarios-and-sensitivities` | Scenario selector, formula sensitivity grids, tornado, what-you-need-to-believe solve. | Wave 3 |
+
+Binary `.xlsx` files are committed only if generated by this repository's own code; record the generator command beside them.
+
+### 13.6 Routing and packs
+
+- Model skills get trigger-style descriptions like every other skill, and routing eval prompts (for example "build a three-statement model for Costco", "audit this spreadsheet", "track my holdings").
+- Add a `models` pack containing the ten model skills plus the four skills with Excel output, alongside `core`, `filings-and-data`, `reference` and `all`.
+- The router sends model requests to `model-from-filings` first, then the build skill, then `audit-a-model`, then `model-to-memo` when a write-up is asked for.
