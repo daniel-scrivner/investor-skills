@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """build_dcf_rdcf.py: Zero-key SEC XBRL -> FAST-compliant DCF + Reverse DCF Model (.xlsx)."""
+import sys
+sys.dont_write_bytecode = True
 import argparse, datetime as dt, json, shutil, subprocess, sys, tempfile
 from pathlib import Path
 try:
