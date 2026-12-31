@@ -1,21 +1,61 @@
 {
   "name": "investor-skills",
-  "version": "1.0.2",
-  "description": "Skills for AI apps that read company filings: check a draft against its sources, read a 13F, and search danielscrivner.com.",
-  "keywords": ["agent-skills", "skills", "claude-code", "codex", "cursor", "investing", "13f", "sec-filings", "fact-checking"],
+  "version": "2.0.0",
+  "description": "Open-source Agent Skills for public-equity investors: SEC EDGAR filings, footnotes, insiders, 13Fs, valuation, forensic accounting, Bloomberg-grade editing, and fact-checking.",
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini",
+    "investing",
+    "13f",
+    "sec-filings",
+    "xbrl",
+    "fact-checking",
+    "equity-research"
+  ],
   "homepage": "https://www.danielscrivner.com/skills/",
-  "repository": { "type": "git", "url": "git+https://github.com/daniel-scrivner/investor-skills.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/daniel-scrivner/investor-skills.git"
+  },
   "bugs": "https://github.com/daniel-scrivner/investor-skills/issues",
   "license": "MIT",
-  "author": { "name": "Daniel Scrivner", "url": "https://www.danielscrivner.com" },
+  "author": {
+    "name": "Daniel Scrivner",
+    "url": "https://www.danielscrivner.com"
+  },
   "type": "module",
-  "bin": { "investor-skills": "cli/cli.mjs" },
-  "files": ["cli/", "skills/", "docs/", "skills.json", "CHANGELOG.md"],
-  "engines": { "node": ">=22" },
+  "bin": {
+    "investor-skills": "cli/cli.mjs"
+  },
+  "files": [
+    "cli/",
+    "skills/",
+    "docs/",
+    "hooks/",
+    "skills.json",
+    "CHANGELOG.md",
+    "AGENTS.snippet.md",
+    "llms.txt",
+    "skills.sh.json",
+    ".claude-plugin/",
+    ".cursor-plugin/",
+    ".codex-plugin/",
+    "gemini-extension.json"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
-    "test": "node scripts/check.mjs && node --test tests/*.test.mjs",
-    "prepack": "node scripts/check.mjs"
+    "leak-scan": "node scripts/leak-scan.mjs",
+    "eval-routing": "node scripts/eval-routing.mjs",
+    "changelog": "node scripts/changelog.mjs",
+    "test": "node scripts/check.mjs && node scripts/leak-scan.mjs && node --test tests/*.test.mjs && node scripts/eval-routing.mjs",
+    "prepack": "node scripts/check.mjs && node scripts/leak-scan.mjs"
   }
 }

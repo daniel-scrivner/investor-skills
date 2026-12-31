@@ -1,8 +1,153 @@
 {
   "npm": true,
+  "packs": {
+    "core": [
+      "investor-research-router",
+      "company-first-look",
+      "write-like-bloomberg",
+      "check-the-work",
+      "review-investment-draft"
+    ],
+    "filings-and-data": [
+      "company-first-look",
+      "investigate-filing-footnotes",
+      "track-insiders-and-ownership",
+      "read-a-13f",
+      "check-the-work"
+    ],
+    "reference": [
+      "financial-ratios",
+      "valuation-methods",
+      "accounting-red-flags",
+      "write-like-bloomberg",
+      "review-investment-draft",
+      "danielscrivner"
+    ]
+  },
   "skills": [
-    {"name":"check-the-work","line":"Checks a draft against its sources, figure by figure.","needs":"Python 3.8 or later"},
-    {"name":"read-a-13f","line":"Reads a fund's 13F filing and what changed, in shares.","needs":"Python 3.8 or later, and the internet to fetch filings"},
-    {"name":"danielscrivner","line":"Searches, reads and quotes danielscrivner.com, with links.","needs":"Node 20 or later, and the internet"}
+    {
+      "name": "investor-research-router",
+      "layer": "router",
+      "packs": [
+        "core"
+      ],
+      "status": "stable",
+      "line": "Routes any investing question to the right skill or ordered skill chain.",
+      "needs": "No runtime dependencies"
+    },
+    {
+      "name": "company-first-look",
+      "layer": "workflow",
+      "packs": [
+        "core",
+        "filings-and-data"
+      ],
+      "status": "stable",
+      "line": "Builds a 5-year GAAP XBRL company brief and qualitative primer from SEC filings.",
+      "needs": "Python 3.8 or later, and the internet to fetch SEC filings"
+    },
+    {
+      "name": "investigate-filing-footnotes",
+      "layer": "workflow",
+      "packs": [
+        "filings-and-data"
+      ],
+      "status": "stable",
+      "line": "Extracts 10-K footnotes and diffs Item 1A Risk Factors year-over-year.",
+      "needs": "Python 3.8 or later, and the internet to fetch SEC filings"
+    },
+    {
+      "name": "track-insiders-and-ownership",
+      "layer": "data",
+      "packs": [
+        "filings-and-data"
+      ],
+      "status": "stable",
+      "line": "Parses raw SEC Form 4 XML insider trades and lists Schedule 13D/13G holders.",
+      "needs": "Python 3.8 or later, and the internet to fetch SEC filings"
+    },
+    {
+      "name": "read-a-13f",
+      "layer": "data",
+      "packs": [
+        "filings-and-data"
+      ],
+      "status": "stable",
+      "line": "Reads a fund's 13F filing and what changed, in shares.",
+      "needs": "Python 3.8 or later, and the internet to fetch filings"
+    },
+    {
+      "name": "financial-ratios",
+      "layer": "reference",
+      "packs": [
+        "reference"
+      ],
+      "status": "stable",
+      "line": "68 canonical public-equity ratios with XBRL tags and sector rules.",
+      "needs": "No runtime dependencies"
+    },
+    {
+      "name": "valuation-methods",
+      "layer": "reference",
+      "packs": [
+        "reference"
+      ],
+      "status": "stable",
+      "line": "DCF, WACC, reverse DCF, owner earnings, NAV/SOTP, and multiples with price-blind assessment.",
+      "needs": "No runtime dependencies"
+    },
+    {
+      "name": "accounting-red-flags",
+      "layer": "reference",
+      "packs": [
+        "reference"
+      ],
+      "status": "stable",
+      "line": "Forensic accounting checklist, accruals, Beneish M-Score, Piotroski F-Score, Altman Z-Score.",
+      "needs": "No runtime dependencies"
+    },
+    {
+      "name": "write-like-bloomberg",
+      "layer": "style",
+      "packs": [
+        "core",
+        "reference"
+      ],
+      "status": "stable",
+      "line": "Drafts and edits investment memos, briefs, and tables in Bloomberg-grade house style.",
+      "needs": "No runtime dependencies"
+    },
+    {
+      "name": "check-the-work",
+      "layer": "gate",
+      "packs": [
+        "core",
+        "filings-and-data"
+      ],
+      "status": "stable",
+      "line": "Checks a draft against primary filings, PDFs, and 20-Fs with a figure ledger and 1%/5% tolerances.",
+      "needs": "Python 3.8 or later"
+    },
+    {
+      "name": "review-investment-draft",
+      "layer": "gate",
+      "packs": [
+        "core",
+        "reference"
+      ],
+      "status": "stable",
+      "line": "Editor-in-Chief publication gate scoring memos 0–10 with APPROVE or REVISE.",
+      "needs": "No runtime dependencies"
+    },
+    {
+      "name": "danielscrivner",
+      "layer": "reference",
+      "packs": [
+        "reference"
+      ],
+      "status": "stable",
+      "line": "Searches, reads and quotes danielscrivner.com, with links.",
+      "needs": "Node 20 or later, and the internet"
+    }
   ]
 }

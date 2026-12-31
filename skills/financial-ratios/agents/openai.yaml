@@ -1,0 +1,4 @@
+interface:
+  display_name: "Financial Ratios"
+  short_description: "68 canonical public-equity ratios with XBRL tags and sector rules."
+  default_prompt: "Use the financial-ratios skill for this investing request."

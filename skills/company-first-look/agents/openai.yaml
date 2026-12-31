@@ -1,0 +1,4 @@
+interface:
+  display_name: "Company First Look"
+  short_description: "Builds a 5-year GAAP XBRL company brief and qualitative primer from SEC filings."
+  default_prompt: "Use the company-first-look skill for this investing request."

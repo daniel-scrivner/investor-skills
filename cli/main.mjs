@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { RECEIPT, catalog, packageInfo, look, write, remove, installed } from './files.mjs';
 
 const HELP = `investor-skills: skills for AI apps that read company filings.
@@ -11,8 +12,13 @@ const HELP = `investor-skills: skills for AI apps that read company filings.
   npx investor-skills update [name]      show what a newer version would change, then ask
   npx investor-skills remove <name>      take a skill out again
   npx investor-skills list               list the skills and where they are installed
+  npx investor-skills init-agents        insert or update the fenced routing snippet in AGENTS.md
+  npx investor-skills doctor             check Node, installed skills, SEC contact, or --check-file <path>
 
   --app <name>    claude, codex, cursor, gemini, copilot or opencode. More than one: claude,codex
+  --pack <name>   install a pack: core, filings-and-data, reference, or all
+  --file <path>   target file for init-agents (default: AGENTS.md)
+  --check-file <p> scan a local SKILL.md for unsafe patterns in doctor
   --dir <folder>  any other skills folder, such as .claude/skills in a project
   --dry-run       show every file, write nothing
   --yes, -y       go ahead without asking. A file you edited is still kept
@@ -39,7 +45,7 @@ class Stop extends Error {
 }
 
 function parse(argv) {
-  const o = { names: [], app: [], dir: '', dry: false, yes: false, all: false, help: false, version: false };
+  const o = { names: [], app: [], pack: '', file: 'AGENTS.md', checkFile: '', dir: '', dry: false, yes: false, all: false, help: false, version: false };
   const value = (i, flag) => {
     // An empty value, as from a shell variable that is not set, must not end up meaning "every folder".
     if (argv[i + 1] === undefined || argv[i + 1].startsWith('-') || !argv[i + 1].replace(/[\s,]/g, '')) throw new Stop(`${flag} needs a value.`, 2);
@@ -51,6 +57,9 @@ function parse(argv) {
     const a = argv[i];
     if (a === '--app') o.app.push(...value(i++, a).split(',').map((s) => s.trim().toLowerCase()).filter(Boolean));
     else if (a === '--dir') o.dir = value(i++, a);
+    else if (a === '--pack') o.pack = value(i++, a).toLowerCase();
+    else if (a === '--file') o.file = value(i++, a);
+    else if (a === '--check-file') o.checkFile = value(i++, a);
     else if (a === '--dry-run') o.dry = true;
     else if (a === '--yes' || a === '-y') o.yes = true;
     else if (a === '--all') o.all = true;
@@ -170,8 +179,60 @@ export async function run(argv, { home = os.homedir(), env = process.env, cwd = 
       }
       case 'list': case 'ls': return list(), 0;
       case 'add': case 'install': {
-        if (!o.names.length && !o.all) throw new Stop(`Say which skill, or --all. There are: ${skills.map((s) => s.name).join(', ')}.`, 2);
-        return await add(o.all ? skills : pick([...new Set(o.names)]));
+        const pkgRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+        const rawList = JSON.parse(fs.readFileSync(path.join(pkgRoot, 'skills.json'), 'utf8'));
+        const packs = rawList.packs || {};
+        let targetNames = [...o.names];
+        if (o.pack) {
+          if (o.pack === 'all') return await add(skills);
+          if (!Object.hasOwn(packs, o.pack)) throw new Stop(`Unknown pack "${o.pack}". Available: ${Object.keys(packs).join(', ')}, all.`, 2);
+          targetNames.push(...packs[o.pack]);
+        }
+        if (!targetNames.length && !o.all) throw new Stop(`Say which skill, --pack <name>, or --all. There are: ${skills.map((s) => s.name).join(', ')}.`, 2);
+        return await add(o.all ? skills : pick([...new Set(targetNames)]));
+      }
+      case 'init-agents': {
+        const pkgRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+        const snippet = fs.readFileSync(path.join(pkgRoot, 'AGENTS.snippet.md'), 'utf8').trim();
+        const target = path.resolve(cwd, o.file);
+        const start = '<!-- investor-skills:start -->';
+        const end = '<!-- investor-skills:end -->';
+        const block = `${start}\n${snippet}\n${end}`;
+        const cur = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '';
+        const re = new RegExp(`${start}[\\s\\S]*?${end}`);
+        const next = re.test(cur) ? cur.replace(re, block) : (cur ? `${cur.trimEnd()}\n\n${block}\n` : `${block}\n`);
+        if (o.dry) { out(`Dry run. Would update ${short(target)}.`); return 0; }
+        fs.mkdirSync(path.dirname(target), { recursive: true });
+        fs.writeFileSync(target, next, 'utf8');
+        out(`Updated ${short(target)} with investor-skills routing snippet.`);
+        return 0;
+      }
+      case 'doctor': {
+        if (o.checkFile) {
+          const p = path.resolve(cwd, o.checkFile);
+          if (!fs.existsSync(p)) throw new Stop(`File not found: ${p}`, 1);
+          const text = fs.readFileSync(p, 'utf8');
+          const issues = [];
+          if (/\$\d/.test(text.replace(/`[^`]*`/g, ''))) issues.push('Contains "$" followed by a digit (Claude Code positional-arg hazard)');
+          if (/!`[^`]+`/.test(text)) issues.push('Contains load-time shell command !`...`');
+          if (/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/.test(text)) issues.push('Contains invisible Unicode control characters');
+          if (issues.length) { for (const i of issues) out('WARN: ' + i); return 1; }
+          out(`doctor --check-file: ${short(p)} passed static safety checks.`);
+          return 0;
+        }
+        out(`investor-skills doctor (v${packageInfo.version})`);
+        out(`  Node.js: ${process.version}`);
+        out(`  Detected apps: ${found.length ? found.map((id) => known[id].label).join(', ') : 'none in ' + short(home)}`);
+        const contactPath = path.join(home, '.config', 'investor-skills', 'sec-contact');
+        const hasEnv = Boolean(env.SEC_USER_AGENT);
+        const hasFile = fs.existsSync(contactPath);
+        out(`  SEC contact: ${hasEnv ? 'SEC_USER_AGENT set' : hasFile ? 'saved in ' + short(contactPath) : 'not configured (set SEC_USER_AGENT or run thirteenf.py --contact)'}`);
+        let count = 0;
+        for (const f of everywhere) {
+          for (const s of skills) if (installed(f.dir, s.name)) count++;
+        }
+        out(`  Installed skill copies: ${count}`);
+        return 0;
       }
       case 'update': case 'sync': {
         const chosen = o.names.length ? pick([...new Set(o.names)]) : skills, jobs = [];

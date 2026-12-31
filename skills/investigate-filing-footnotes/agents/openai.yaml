@@ -1,0 +1,4 @@
+interface:
+  display_name: "Investigate Filing Footnotes"
+  short_description: "Extracts 10-K footnotes and diffs Item 1A Risk Factors year-over-year."
+  default_prompt: "Use the investigate-filing-footnotes skill for this investing request."

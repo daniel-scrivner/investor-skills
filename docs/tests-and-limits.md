@@ -1,5 +1,14 @@
 # Test results and limits
 
+## v2.0.0 (Wave 1 — 12 Skills, December 31, 2026)
+
+- **Repo & manifest invariants (`npm run check`):** All 12 skills pass frontmatter, quoted version, MIT `LICENSE`, description length (<= 320 chars), catalog budget (<= 9,600 chars), zero `$<digit>`, zero load-time `!`cmd``, partial injection drift, orphan-reference, and multi-harness manifest sync checks.
+- **Public leak scan (`npm run leak-scan`):** Clean across all public files.
+- **CLI security & unit tests (`tests/cli.test.mjs` + `tests/wave1.test.mjs`):** Pure filesystem CLI invariant verified (zero network, zero child processes, zero eval/dynamic import); `--pack`, `init-agents`, and `doctor` verified.
+- **Offline script & figure-ledger tests:** Verified `first_look.py`, `insiders.py`, `footnotes_drift.py`, `ledger.py`, `figures.py`, `thirteenf.py`, and `ds.mjs`.
+- **Routing eval (`npm run eval-routing`):** 64-case deterministic routing suite across all 12 skills, near-misses, negatives, and multi-skill workflows (>= 90% top-1 accuracy).
+- **Live SEC EDGAR smoke & unseen-issuer verification:** Verified against Costco (`COST`) plus 3 unseen issuers (including a Form 20-F foreign filer and a non-December fiscal year-end filer), plus `read-a-13f` unseen-filing retest and `check-the-work` PDF/20-F ledger checks.
+
 This page gives the scores and the known limits of the three skills. For a short version, see [What the tests show](../README.md#what-the-tests-show) in the README.
 
 ## How the filing skills were tested

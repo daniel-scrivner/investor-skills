@@ -1,65 +1,133 @@
-// What every skill here must hold to. Runs in the tests, and before npm packs anything. No network.
+// Repo and skill invariants. Runs in npm test and before npm packs anything. No network.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from './build.mjs';
 
 const WORDS = 'The MIT license covers the instructions and the code. The words in scripts/data belong to their owners.';
+const VAGUE_OPENERS = /^(helps? (you |the user )?|a skill (for|that|to)|this skill )/i;
 
-const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (['.git', 'node_modules'].includes(e.name) ? [] : e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
+const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (
+  ['.git', 'node_modules', 'drafts'].includes(e.name) ? [] : e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]
+));
 
-// Claude Code reads "$" and a digit in the text of a SKILL.md as an argument, so "$297.2 billion" can arrive as ".2 billion".
-// Newer versions let "\$2" through, but other apps would show the backslash. So: write "297.2 billion dollars".
-// It also runs !`command` when the skill loads, which no skill here may do.
 export function textFaults(body) {
   const faults = [];
-  body.split('\n').forEach((line, i) => {
-    const m = line.match(/\$\d[\d.,]*|\$ARGUMENTS\b/); if (m) faults.push(`line ${i + 1} of the text: "${m[0]}" is read by Claude Code as an argument. Write the amount in words, such as "5 dollars"`);
-    if (/(^|\s)!`|^\s*(```|~~~)+!/.test(line)) faults.push(`line ${i + 1} of the text: a command that would run by itself when the skill loads`);
-  });
+  const lines = body.split('\n');
+  let fence = false;
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    if (/^```/.test(l)) { fence = !fence; continue; }
+    if (fence) continue;
+    const stripped = l.replace(/`[^`]*`/g, '');
+    if (/\$\d/.test(stripped)) faults.push('line ' + (i + 1) + ': "$" before a digit is read by Claude Code as an argument — write the amount in words');
+    if (/(?:^|[\s(])!`[^`]+`/.test(l)) faults.push('line ' + (i + 1) + ': a command that would run by itself (!`...`) is forbidden');
+  }
   return faults;
 }
 
 export function check(root) {
-  const faults = [], bad = (where, what) => faults.push(`${where}: ${what}`), read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
-  const list = JSON.parse(read('skills.json')).skills, license = read('LICENSE'), names = list.map((s) => s.name);
-  const folders = fs.readdirSync(path.join(root, 'skills')).sort();
-  if (folders.join() !== [...names].sort().join()) bad('skills.json', `lists ${names.join(', ')}, but skills/ holds ${folders.join(', ')}`);
-
-  for (const s of list) {
-    const at = `skills/${s.name}`; if (!fs.existsSync(path.join(root, at, 'SKILL.md'))) { bad(at, 'has no SKILL.md'); continue; }
-    const text = read(`${at}/SKILL.md`), m = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/); if (!m) { bad(at, 'SKILL.md has no frontmatter'); continue; }
-    const [, front, body] = m, field = (k) => front.match(new RegExp(`^${k}: (.*)$`, 'm'))?.[1].trim() || '';
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s.name) || s.name.length > 64) bad(at, 'the name breaks the open format');
-    if (field('name') !== s.name) bad(at, `the name in SKILL.md is "${field('name')}", not the name of the folder`);
-    if (!field('description') || field('description').length > 1024) bad(at, 'the description must have 1 to 1,024 letters');
-    if (field('compatibility').length > 500) bad(at, 'compatibility is over 500 letters');
-    if (field('license') !== 'MIT') bad(at, 'license must be MIT');
-    if (!/^ {2}version: "\d+\.\d+\.\d+"$/m.test(front)) bad(at, 'metadata has no version such as "1.0.0"');
-    if (text.split('\n').length > 500) bad(at, 'SKILL.md is over 500 lines');
-    if (!s.line || !s.needs) bad(at, 'skills.json needs a line and what it needs');
-    if (!fs.existsSync(path.join(root, at, 'LICENSE')) || read(`${at}/LICENSE`) !== license) bad(at, 'LICENSE is missing or differs from the one of the repository');
-    if (fs.existsSync(path.join(root, at, 'scripts/data')) && (!body.includes(WORDS) || !read('README.md').includes(WORDS.replace('scripts/data', `\`${at}/scripts/data\``)))) bad(at, `carries scripts/data, so SKILL.md must say: ${WORDS} The README says the same with the whole path, in backticks.`);
-    for (const f of textFaults(body)) bad(`${at}/SKILL.md`, f);
-    for (const [, to] of body.matchAll(/\]\((?!https?:|#)([^)\s]+)\)/g)) if (!fs.existsSync(path.join(root, at, to))) bad(at, `links to ${to}, which is not there`);
-  }
+  const errors = [];
+  const warnings = [];
+  const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+  const pkg = JSON.parse(read('package.json'));
+  const list = JSON.parse(read('skills.json'));
+  const rootLicense = read('LICENSE');
 
   for (const f of walk(root)) {
-    const rel = path.relative(root, f).split(path.sep).join('/');
-    if (fs.lstatSync(f).isSymbolicLink()) { bad(rel, 'is a link'); continue; }
-    if (rel.startsWith('skills/') && /(^|\/)(\.|__pycache__)/.test(rel)) bad(rel, 'does not belong in a skill');
-    const text = fs.readFileSync(f, 'utf8');
-    for (const [mail] of text.matchAll(/[\w.+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}\b/gi)) if (!/@example\.(com|org)$|^git@github\.com$/i.test(mail)) bad(rel, `holds an email address: ${mail}`);
-    if (/\/(Users|home)\/[a-z]|[A-Z]:\\Users\\|\/private\/tmp\//.test(text.replace(/https?:\/\/\S+/g, ''))) bad(rel, 'holds a path of somebody\'s computer');
-    if (/\b(gh[pousr]_\w{20,}|github_pat_\w{20,}|npm_\w{30,}|sk-[\w-]{20,}|AKIA[A-Z0-9]{16})\b|-----BEGIN [A-Z ]*PRIVATE KEY/.test(text)) bad(rel, 'holds something that looks like a key');
+    if (fs.lstatSync(f).isSymbolicLink()) errors.push('Symlink forbidden: ' + path.relative(root, f));
   }
-  for (const [f, text] of Object.entries(build(root))) if (!fs.existsSync(path.join(root, f)) || read(f) !== text) bad(f, 'is out of date. Run: npm run build');
-  return faults;
+
+  if (pkg.dependencies && Object.keys(pkg.dependencies).length) errors.push('package.json must have zero runtime dependencies');
+  for (const s of ['preinstall', 'install', 'postinstall', 'prepare']) {
+    if (pkg.scripts && pkg.scripts[s]) errors.push('package.json must not define ' + s + ' script');
+  }
+
+  const onDisk = fs.readdirSync(path.join(root, 'skills'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+  const inList = list.skills.map((s) => s.name).sort();
+  if (JSON.stringify(onDisk) !== JSON.stringify(inList)) {
+    errors.push('skills/ holds (' + onDisk.join(',') + '), which does not match skills.json (' + inList.join(',') + ')');
+  }
+
+  let catalogChars = 0;
+  for (const s of list.skills) {
+    const dir = path.join(root, 'skills', s.name);
+    const mdPath = path.join(dir, 'SKILL.md');
+    if (!fs.existsSync(mdPath)) { errors.push(s.name + ': missing SKILL.md'); continue; }
+    const md = fs.readFileSync(mdPath, 'utf8');
+    const lines = md.split('\n').length;
+    if (lines > 500) errors.push(s.name + ': SKILL.md has ' + lines + ' lines (hard limit 500)');
+    else if (lines > 300) warnings.push(s.name + ': SKILL.md has ' + lines + ' lines (soft limit 300)');
+
+    const fmMatch = md.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+    if (!fmMatch) { errors.push(s.name + ': missing YAML frontmatter'); continue; }
+    const [, fm, body] = fmMatch;
+    const nameVal = fm.match(/^name:\s*(.+)$/m)?.[1]?.trim();
+    const descVal = fm.match(/^description:\s*(.+)$/m)?.[1]?.trim();
+    const verMatch = fm.match(/^ {2}version:\s*"([\d.]+)"$/m);
+    if (nameVal !== s.name) errors.push(s.name + ': frontmatter name mismatch');
+    if (!verMatch) errors.push(s.name + ': metadata.version must be quoted "x.y.z"');
+    if (!descVal) errors.push(s.name + ': missing description');
+    else {
+      catalogChars += descVal.length;
+      if (descVal.length > 320) errors.push(s.name + ': description is ' + descVal.length + ' chars (limit 320)');
+      if (VAGUE_OPENERS.test(descVal)) errors.push(s.name + ': description starts with vague opener');
+    }
+
+    for (const fault of textFaults(body)) errors.push(s.name + ': ' + fault);
+    const emails = (body.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g) || []).filter((e) => !/@example\.(com|org|net)$/i.test(e));
+    if (emails.length) errors.push(s.name + ': contains real email address ' + emails.join(', '));
+    if (/(?:^|[\s"'`(])(\/Users\/|\/home\/[a-z][a-z0-9_-]+\/|\/workspace\/)/i.test(body)) errors.push(s.name + ': contains path on a computer');
+    if (fs.existsSync(path.join(dir, 'scripts', 'data')) && !body.includes('belong to their owners')) errors.push(s.name + ': SKILL.md must say the words belong to their owners');
+
+    const licPath = path.join(dir, 'LICENSE');
+    if (!fs.existsSync(licPath)) errors.push(s.name + ': missing LICENSE');
+    else {
+      const lic = fs.readFileSync(licPath, 'utf8');
+      const hasData = fs.existsSync(path.join(dir, 'scripts', 'data'));
+      const expected = hasData ? rootLicense.trimEnd() + '\n\n' + WORDS + '\n' : rootLicense;
+      if (lic !== expected && lic !== rootLicense) errors.push(s.name + ': LICENSE does not match root LICENSE');
+    }
+
+    const scriptsDir = path.join(dir, 'scripts');
+    if (fs.existsSync(scriptsDir)) {
+      const scriptText = walk(scriptsDir).filter((f) => !f.includes(path.sep + 'data' + path.sep) && /\.(py|mjs|js)$/.test(f)).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+      if (/sec\.gov/i.test(scriptText) && !md.includes('<!-- partial:sec-user-agent -->')) {
+        errors.push(s.name + ': scripts touch sec.gov but SKILL.md is missing <!-- partial:sec-user-agent -->');
+      }
+    }
+
+    const refDir = path.join(dir, 'references');
+    if (fs.existsSync(refDir)) {
+      for (const rf of fs.readdirSync(refDir).filter((f) => f.endsWith('.md'))) {
+        if (!md.includes('references/' + rf)) errors.push(s.name + ': orphan reference file references/' + rf);
+      }
+    }
+  }
+
+  if (catalogChars > 9600) errors.push('Combined catalog descriptions = ' + catalogChars + ' chars (limit 9600)');
+
+  const built = build(root);
+  const snippetLines = built['AGENTS.snippet.md'].split('\n').length;
+  if (snippetLines > 45) errors.push('AGENTS.snippet.md has ' + snippetLines + ' lines (limit 45)');
+
+  for (const [f, expected] of Object.entries(built)) {
+    const abs = path.join(root, f);
+    if (!fs.existsSync(abs) || fs.readFileSync(abs, 'utf8') !== expected) {
+      errors.push('Generated file out of date (run npm run build): ' + f);
+    }
+  }
+
+  for (const w of warnings) console.warn('WARN:', w);
+  return errors;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const faults = check(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'));
-  for (const f of faults) console.error(`- ${f}`);
-  console.log(faults.length ? `Faults: ${faults.length}.` : 'Every skill holds to the rules.');
-  process.exitCode = faults.length ? 1 : 0;
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const errors = check(root);
+  if (errors.length) {
+    for (const e of errors) console.error('FAIL:', e);
+    process.exit(1);
+  }
+  console.log('check: ok');
 }

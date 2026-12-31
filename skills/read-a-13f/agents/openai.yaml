@@ -1,0 +1,4 @@
+interface:
+  display_name: "Read A 13f"
+  short_description: "Reads a fund's 13F filing and what changed, in shares."
+  default_prompt: "Use the read-a-13f skill for this investing request."

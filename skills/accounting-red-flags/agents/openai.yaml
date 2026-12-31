@@ -1,0 +1,4 @@
+interface:
+  display_name: "Accounting Red Flags"
+  short_description: "Forensic accounting checklist, accruals, Beneish M-Score, Piotroski F-Score, Altman Z-Score."
+  default_prompt: "Use the accounting-red-flags skill for this investing request."

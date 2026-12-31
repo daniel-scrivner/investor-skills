@@ -1,0 +1,20 @@
+{
+  "name": "investor-skills",
+  "version": "2.0.0",
+  "description": "Open-source Agent Skills for public-equity investors: SEC EDGAR filings, footnotes, insiders, 13Fs, valuation, forensic accounting, Bloomberg-grade editing, and fact-checking.",
+  "contextFileName": "AGENTS.snippet.md",
+  "skills": [
+    "skills/investor-research-router",
+    "skills/company-first-look",
+    "skills/investigate-filing-footnotes",
+    "skills/track-insiders-and-ownership",
+    "skills/read-a-13f",
+    "skills/financial-ratios",
+    "skills/valuation-methods",
+    "skills/accounting-red-flags",
+    "skills/write-like-bloomberg",
+    "skills/check-the-work",
+    "skills/review-investment-draft",
+    "skills/danielscrivner"
+  ]
+}

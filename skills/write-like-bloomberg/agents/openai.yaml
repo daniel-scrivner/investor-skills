@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Like Bloomberg"
+  short_description: "Drafts and edits investment memos, briefs, and tables in Bloomberg-grade house style."
+  default_prompt: "Use the write-like-bloomberg skill for this investing request."

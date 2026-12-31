@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.0.0] - 2026-12-31
+
+### Added
+- **Wave 1 (9 new skills, 12 total):** `investor-research-router`, `company-first-look`, `investigate-filing-footnotes`, `track-insiders-and-ownership`, `financial-ratios`, `valuation-methods`, `accounting-red-flags`, `write-like-bloomberg`, and `review-investment-draft`.
+- **Upgraded `check-the-work` to v2.0.0:** Added independent figure-ledger verifier (`scripts/ledger.py`), 1%/5% filing tolerance rules, mandatory "What we could not verify" box, and PDF / 20-F IFRS guidance.
+- **Upgraded `read-a-13f` to v1.4.0:** Extended `scripts/splits.csv` through December 8, 2026 with verified Q4 2026 splits and added guidance for non-US funds' home-market disclosures.
+- **Synced `danielscrivner` to v1.1.2.**
+- **Multi-harness discovery & build pipeline:** Shared partials (`templates/partials/`), `AGENTS.snippet.md`, `llms.txt`, `skills.sh.json`, `.cursor-plugin/plugin.json`, `.codex-plugin/plugin.json`, `gemini-extension.json`, per-skill `agents/openai.yaml`, opt-in `hooks/`, `scripts/leak-scan.mjs`, and `evals/routing.json`.
+- **CLI upgrades:** Added `--pack <core|filings-and-data|reference|all>`, `init-agents`, and `doctor [--check-file <path>]` while preserving zero dependencies and zero network access.
+
 This file lists the changes that you notice when you use the skills.
 
 The package has one version. Each skill also has its own version, which stands in its `SKILL.md` file. Dates are in US Mountain Time.

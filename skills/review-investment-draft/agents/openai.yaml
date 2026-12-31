@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Investment Draft"
+  short_description: "Editor-in-Chief publication gate scoring memos 0–10 with APPROVE or REVISE."
+  default_prompt: "Use the review-investment-draft skill for this investing request."

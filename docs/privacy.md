@@ -1,40 +1,28 @@
-# Privacy
+# Privacy and Network Policy
 
-This page lists what each program sends, where it goes, and what stays on your computer.
+**Zero telemetry.** `investor-skills` collects no analytics, sends no usage pings, phone-home requests, or crash reports, and includes zero third-party npm dependencies.
 
-Your AI app is separate from the skills. It sends what it reads to its own maker, as it does without a skill.
+## Installer (`cli/`)
 
-## The `check-the-work` skill
+The `npx investor-skills` CLI uses only Node.js built-in filesystem and path modules (`node:fs`, `node:path`, `node:os`). It never opens a network connection, never spawns child processes, and runs no `install` or `postinstall` lifecycle scripts.
 
-- The program sends nothing. It only reads the files that you name.
-- If you give it no sources, your AI app may look for the filings on the web.
+## Per-Skill Network Behavior (v2.0.0)
 
-## The `read-a-13f` skill
+| Skill | Network endpoints contacted | Local files written |
+|---|---|---|
+| `investor-research-router` | None (offline Markdown) | None |
+| `company-first-look` | `sec.gov`, `data.sec.gov` (with user-supplied `User-Agent`) | None (stdout only) |
+| `investigate-filing-footnotes` | `sec.gov`, `data.sec.gov` (with user-supplied `User-Agent`) | None (stdout only) |
+| `track-insiders-and-ownership` | `sec.gov`, `data.sec.gov` (with user-supplied `User-Agent`) | None (stdout only) |
+| `read-a-13f` | `sec.gov`, `data.sec.gov` (none when run on local `.xml` files) | Optional `~/.config/investor-skills/sec-contact` only after explicit `--contact` |
+| `financial-ratios` | None (offline Markdown) | None |
+| `valuation-methods` | None (offline Markdown) | None |
+| `accounting-red-flags` | None (offline Markdown) | None |
+| `write-like-bloomberg` | None (offline Markdown) | None |
+| `check-the-work` | None (offline Python) | None |
+| `review-investment-draft` | None (offline Markdown) | None |
+| `danielscrivner` | `www.danielscrivner.com` (falls back to bundled offline data) | None |
 
-- If both filings are in your folder, the program sends nothing.
-- To get a filing, the program asks sec.gov and data.sec.gov. The SEC wants a contact with each request, so the skill asks you for an email address.
-- The program sends that address only to the SEC. The skill tells the AI never to guess an address, or to take one from your files.
-- The program keeps the address on your computer, in `~/.config/investor-skills/sec-contact`.
-- If the list of splits does not hold a split, your AI app may look for it on the web.
+## SEC Contact Privacy
 
-To delete the saved address, run this command. It works from any folder:
-
-```bash
-rm ~/.config/investor-skills/sec-contact
-```
-
-## The `danielscrivner` skill
-
-- The program asks for public pages of www.danielscrivner.com, under the name `danielscrivner-skill`.
-- It does not send your question or your search words.
-- It keeps each page for one hour in `~/.cache/danielscrivner-site`.
-
-## The installers
-
-The `investor-skills` installer on npm is part of this project. It sends nothing. `npx` downloads it from the npm registry.
-
-The `skills` command comes from Vercel, not from this project. It reports installs to skills.sh. To turn the reports off, put a setting in front of the command:
-
-```bash
-DISABLE_TELEMETRY=1 npx skills add daniel-scrivner/investor-skills
-```
+SEC EDGAR requires a descriptive `User-Agent` header (`Name you@example.com`). Supply it via `--user-agent` or `SEC_USER_AGENT`. For `read-a-13f`, `--contact` stores your email locally at `~/.config/investor-skills/sec-contact` and `--forget` deletes it. Your contact is sent only to `sec.gov` and `data.sec.gov`.
