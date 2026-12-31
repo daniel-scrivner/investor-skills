@@ -1,6 +1,6 @@
 ---
 name: company-first-look
-description: Use when asked for a first look at a public company, a 5-year GAAP financial summary from the 10-K and 10-Q, or an institutional company primer covering business model, unit economics, moat, catalysts, risks, and valuation expectations. Not for one-off stock price lookups or deep footnote diffs.
+description: Use when asked for a first look at a public company, a 5-year GAAP financial summary from the 10-K and 10-Q, or an institutional company primer covering business model, unit economics, moat, catalysts, risks, and valuation expectations.
 license: MIT
 compatibility: Python 3.8+ (standard library only). Requires network access to sec.gov and data.sec.gov. No API keys required.
 metadata:

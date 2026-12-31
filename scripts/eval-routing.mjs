@@ -46,6 +46,7 @@ const SIGNALS = {
   'build-returns-model': ['returns-model.xlsx', 'lbo', 'sources & uses', 'irr/moic', 'buyout returns', 'dividend recap'],
   'build-earnings-model': ['earnings-model.xlsx', 'beat/miss', 'earnings preview', 'estimate-revision'],
   'build-five-year-forecast': ['five-year-forecast.xlsx', 'long-range operating forecast', 'roic compounding', 'growth fade'],
+  'annual-five-year-sector-model': ['five-year-sector-model', 'five-year sector model', 'sector roll-up', 'market aggregate', 'bottom-up market', 'giroux', 'across sectors', 'by sector', 'utilities, energy and real estate'],
   'build-portfolio-tracker': ['portfolio-tracker.xlsx', 'googlefinance', 'holdings tracker', 'zero brokerage logins'],
   'model-to-memo': ['summarize three-statement-model.xlsx', 'named ranges', 'write up this excel', 'model-to-memo'],
   'accounting-red-flags': ['manipulation', 'beneish', 'piotroski', 'altman', 'accruals', 'channel stuffing', 'forensic', 'earnings quality', 'red flags', 'divergence'],

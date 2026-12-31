@@ -1,6 +1,6 @@
 ---
 name: read-a-quarter
-description: Use when analyzing a quarterly earnings release, Form 10-Q, or Form 6-K — building a YoY and QoQ bridge, reconciling GAAP vs. non-GAAP results, checking cash-flow quality, comparing guidance vs. prior guidance, and listing management-call diligence questions. Not for 5-year primers.
+description: Use when analyzing a quarterly earnings release, Form 10-Q, or Form 6-K — building a YoY and QoQ bridge, reconciling GAAP vs. non-GAAP results, checking cash-flow quality, comparing guidance vs. prior guidance, and listing management-call diligence questions.
 license: MIT
 compatibility: Portable Markdown. Works offline on supplied filings or paired with company-first-look.
 metadata:

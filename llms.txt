@@ -1,6 +1,6 @@
-# investor-skills (v3.0.0)
+# investor-skills (v3.1.0)
 
-> 40 open-source Agent Skills for public-equity investors: SEC EDGAR filings, international issuers, macro, factors, screening, notebooks, portfolio analysis, 10 BASELINE_STANDARD Excel models, Bloomberg-grade editing, and fact-checking.
+> 41 open-source Agent Skills for public-equity investors: SEC EDGAR filings, international issuers, macro, factors, screening, notebooks, portfolio analysis, 10 BASELINE_STANDARD Excel models, Bloomberg-grade editing, and fact-checking.
 
 ## Docs
 - [README](https://github.com/daniel-scrivner/investor-skills/blob/main/README.md)
@@ -49,3 +49,4 @@
 - [build-five-year-forecast](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/build-five-year-forecast/SKILL.md): Builds 5-year operating forecasts with growth fade, ROIC compounding, and scenario fans.
 - [build-portfolio-tracker](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/build-portfolio-tracker/SKILL.md): Builds local Excel and Google Sheets (GOOGLEFINANCE) portfolio trackers with zero logins.
 - [model-to-memo](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/model-to-memo/SKILL.md): Reads Named Ranges, Checks, and Sources from any .xlsx model into a cited research memo.
+- [annual-five-year-sector-model](https://github.com/daniel-scrivner/investor-skills/blob/main/skills/annual-five-year-sector-model/SKILL.md): Builds an annual bottom-up five-year expected-return model across sectors with per-company IRRs and a market aggregate.

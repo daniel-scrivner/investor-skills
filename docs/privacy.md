@@ -6,7 +6,7 @@
 
 The `npx investor-skills` CLI uses only Node.js built-in filesystem and path modules (`node:fs`, `node:path`, `node:os`). It never opens a network connection, never spawns child processes, and runs no `install` or `postinstall` lifecycle scripts.
 
-## Per-Skill Network Behavior (v3.0.0)
+## Per-Skill Network Behavior (v3.1.0)
 
 | Skill | Network endpoints contacted | Local files written |
 |---|---|---|
@@ -32,7 +32,7 @@ The `npx investor-skills` CLI uses only Node.js built-in filesystem and path mod
 | `factor-exposure-and-return-decomposition` | Public Ken French factor library + public price data | None (stdout only) |
 | `maintain-research-notebook` | None (offline Python) | Local `./research/<TICKER>/` Markdown files only |
 | `analyze-portfolio` | None (offline Python, local CSV only, never uploaded) | None (stdout only) |
-| `model-from-filings`, `build-valuation-comps`, `build-scenarios-and-sensitivities`, `build-returns-model`, `build-earnings-model`, `build-five-year-forecast`, `build-portfolio-tracker`, `audit-a-model`, `model-to-memo` | None (offline Python / optional `openpyxl`) | User-specified `.xlsx` + `.manifest.json` only |
+| `model-from-filings`, `build-valuation-comps`, `build-scenarios-and-sensitivities`, `build-returns-model`, `build-earnings-model`, `build-five-year-forecast`, `annual-five-year-sector-model`, `build-portfolio-tracker`, `audit-a-model`, `model-to-memo` | None (offline Python / optional `openpyxl`) | User-specified `.xlsx` + `.manifest.json` only |
 | `screen-wide-for-ideas`, `map-themes-and-ecosystems`, `research-international-companies`, `run-research-desk` | None directly (orchestrate/reference skills) | None |
 
 ## SEC Contact Privacy

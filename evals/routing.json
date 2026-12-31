@@ -236,7 +236,7 @@
     "expected": "danielscrivner"
   },
   {
-    "prompt": "I want to do a full end-to-end public-equity research workflow on a stock — which skills should I run and in what order?",
+    "prompt": "I want to do a full end-to-end public-equity research workflow on a stock \u2014 which skills should I run and in what order?",
     "expected": "investor-research-router"
   },
   {
@@ -534,5 +534,21 @@
   {
     "prompt": "Write up this Excel valuation model into a Markdown memo with every number traced to its cell and Sources ledger.",
     "expected": "model-to-memo"
+  },
+  {
+    "prompt": "Build an annual bottom-up five-year sector model with per-company five-year IRRs, sector roll-ups and a bottom-up market aggregate expected return.",
+    "expected": "annual-five-year-sector-model"
+  },
+  {
+    "prompt": "Create five-year-sector-model.xlsx ranking sectors and companies by expected five-year IRR, like the annual bottom-up review Giroux describes publicly.",
+    "expected": "annual-five-year-sector-model"
+  },
+  {
+    "prompt": "Once a year, estimate each company's five-year IRR from year-5 earnings power, exit P/E and dividends, then compare sectors and the market.",
+    "expected": "annual-five-year-sector-model"
+  },
+  {
+    "prompt": "Roll up expected five-year returns by sector, treating utilities, energy and real estate together, and rank companies by base, bear and bull IRR.",
+    "expected": "annual-five-year-sector-model"
   }
 ]

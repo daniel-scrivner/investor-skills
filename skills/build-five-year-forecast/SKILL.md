@@ -19,7 +19,7 @@ Construct a five-year operating forecast and capital-compounding workbook (`five
 python3 scripts/five_year_xlsx.py --out five-year-forecast.xlsx
 ```
 
-Link outputs to `reverse-dcf` to compare forecast assumptions against market-implied expectations, and audit with `audit-a-model`.
+Link outputs to `reverse-dcf` to compare forecast assumptions against market-implied expectations, and audit with `audit-a-model`. For a cross-company, cross-sector comparison of five-year expected returns (per-company IRRs, sector roll-ups, market aggregate), use `annual-five-year-sector-model` instead; use this forecast to inform its growth assumptions, deriving year-5 diluted EPS separately and justifying the exit P/E independently.
 
 ## Shared Rules
 

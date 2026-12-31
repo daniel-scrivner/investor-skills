@@ -1,6 +1,6 @@
 ---
 name: check-data-sources
-description: Use when choosing or auditing data sources for equity research — ranking primary filings vs. secondary feeds, checking free-data limits, survivorship bias, split adjustments, fiscal-year alignment, currency consistency, and data freshness. Not for running SEC pulls directly.
+description: Use when choosing or auditing data sources for equity research — ranking primary filings vs. secondary feeds, checking free-data limits, survivorship bias, split adjustments, fiscal-year alignment, currency consistency, and data freshness.
 license: MIT
 compatibility: Portable Markdown. No runtime dependencies.
 metadata:

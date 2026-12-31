@@ -56,7 +56,8 @@
       "valuation-methods",
       "reverse-dcf",
       "build-valuation-comps",
-      "extract-company-segments"
+      "extract-company-segments",
+      "annual-five-year-sector-model"
     ]
   },
   "skills": [
@@ -262,7 +263,7 @@
       ],
       "status": "stable",
       "line": "Generates 5-year GAAP historicals Excel workbooks (historicals-from-filings.xlsx) with XBRL tags.",
-      "needs": "Python 3.8+ with optional openpyxl"
+      "needs": "Python 3.8+ with openpyxl 3.1+ for generation"
     },
     {
       "name": "build-three-statement-model",
@@ -272,7 +273,7 @@
       ],
       "status": "stable",
       "line": "Builds linked 3-statement Excel models (three-statement-model.xlsx) with 0.00 balance checks.",
-      "needs": "Python 3.8+ with optional openpyxl"
+      "needs": "Python 3.8+ with openpyxl 3.1+ for generation"
     },
     {
       "name": "audit-a-model",
@@ -282,7 +283,7 @@
       ],
       "status": "stable",
       "line": "Audits .xlsx models for formula errors, hardcodes, balance checks, and unit headers.",
-      "needs": "Python 3.8+ with optional openpyxl"
+      "needs": "Python 3.8+ with openpyxl 3.1+ for generation"
     },
     {
       "name": "write-like-bloomberg",
@@ -314,7 +315,7 @@
         "reference"
       ],
       "status": "stable",
-      "line": "Editor-in-Chief publication gate with 0–10 sub-scores and APPROVE / REVISE.",
+      "line": "Editor-in-Chief publication gate with 0\u201310 sub-scores and APPROVE / REVISE.",
       "needs": "No runtime dependencies"
     },
     {
@@ -415,7 +416,7 @@
       ],
       "status": "stable",
       "line": "Builds Bear/Base/Bull CHOOSE scenario selectors, formula sensitivity grids, and tornado rankings.",
-      "needs": "Python 3.8+ with optional openpyxl"
+      "needs": "Python 3.8+ with openpyxl 3.1+ for generation"
     },
     {
       "name": "build-returns-model",
@@ -425,7 +426,7 @@
       ],
       "status": "stable",
       "line": "Builds LBO and holding-period returns models (Sources & Uses, debt schedule, IRR/MOIC bridge).",
-      "needs": "Python 3.8+ with optional openpyxl"
+      "needs": "Python 3.8+ with openpyxl 3.1+ for generation"
     },
     {
       "name": "build-earnings-model",
@@ -435,7 +436,7 @@
       ],
       "status": "stable",
       "line": "Builds quarterly earnings models with standalone quarters, GAAP bridges, and guidance vs. actual.",
-      "needs": "Python 3.8+ with optional openpyxl"
+      "needs": "Python 3.8+ with openpyxl 3.1+ for generation"
     },
     {
       "name": "build-five-year-forecast",
@@ -445,7 +446,7 @@
       ],
       "status": "stable",
       "line": "Builds 5-year operating forecasts with growth fade, ROIC compounding, and scenario fans.",
-      "needs": "Python 3.8+ with optional openpyxl"
+      "needs": "Python 3.8+ with openpyxl 3.1+ for generation"
     },
     {
       "name": "build-portfolio-tracker",
@@ -455,7 +456,7 @@
       ],
       "status": "stable",
       "line": "Builds local Excel and Google Sheets (GOOGLEFINANCE) portfolio trackers with zero logins.",
-      "needs": "Python 3.8+ with optional openpyxl"
+      "needs": "Python 3.8+ with openpyxl 3.1+ for generation"
     },
     {
       "name": "model-to-memo",
@@ -465,7 +466,17 @@
       ],
       "status": "stable",
       "line": "Reads Named Ranges, Checks, and Sources from any .xlsx model into a cited research memo.",
-      "needs": "Python 3.8+ with optional openpyxl"
+      "needs": "Python 3.8+ with openpyxl 3.1+ for generation"
+    },
+    {
+      "name": "annual-five-year-sector-model",
+      "layer": "model",
+      "packs": [
+        "models"
+      ],
+      "status": "stable",
+      "line": "Builds an annual bottom-up five-year expected-return model across sectors with per-company IRRs and a market aggregate.",
+      "needs": "Python 3.8+ with openpyxl 3.1+ for generation"
     }
   ]
 }

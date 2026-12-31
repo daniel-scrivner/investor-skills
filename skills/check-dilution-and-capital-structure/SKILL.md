@@ -1,6 +1,6 @@
 ---
 name: check-dilution-and-capital-structure
-description: Use when auditing share-count dilution, SBC burden, buyback vs. issuance history, debt maturity wall, covenants, interest-rate sensitivity, ADR/dual-class/treasury reconciliation, cash runway, or SEC shelf/offering overhang (S-3, 424B5). Not for 13F holdings or basic 5-year summaries.
+description: Use when auditing share-count dilution, SBC burden, buyback vs. issuance history, debt maturity wall, covenants, interest-rate sensitivity, ADR/dual-class/treasury reconciliation, cash runway, or SEC shelf/offering overhang (S-3, 424B5).
 license: MIT
 compatibility: Python 3.8+ (standard library only). Requires network access to sec.gov and data.sec.gov. No API keys required.
 metadata:
